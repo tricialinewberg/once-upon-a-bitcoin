@@ -1,6 +1,6 @@
 # Além das Páginas · roteiro PT-BR
 
-As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e o convite estão no ar localmente. As práticas e o encerramento são roteiro para produção futura.
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A prática com carteira e o encerramento são roteiro para produção futura.
 
 ## Abertura
 
@@ -84,27 +84,53 @@ Que tal fazer parte dela?
 
 Vamos descobrir como tudo isso funciona na prática.
 
-## Percurso prático planejado
+## Entendendo o Bitcoin · em execução
 
-No balcão de prática, o Pix movimenta reais entre contas, principalmente no Brasil. Bitcoin tem unidade e rede próprias. Os dois funcionam continuamente. Ao usar bitcoin, considere as oscilações de preço, as taxas e como proteger seu acesso. Bitcoin é uma criptomoeda com história, rede e regras próprias. Outros criptoativos podem ter objetivos, emissão e segurança diferentes.
+### Duas redes, duas unidades
 
-### network · Um registro compartilhado entre pares
+Talvez você esteja se perguntando: como tudo isso funciona? E como eu poderia usar essa tecnologia?
 
-A folha se abre e revela computadores em diferentes lugares. Eles seguem regras compartilhadas, sem uma empresa responsável por todo o sistema. Bitcoin é dinheiro digital que pode ser enviado, recebido e guardado sem banco central. Nós independentes recebem e compartilham dados e verificam registros e regras. Mineradores usam computação e energia para propor novos blocos. Os blocos ligados formam um registro público de transações confirmadas e ajudam a evitar gasto duplo.
+Antes de criar sua primeira carteira, há algumas coisas para compreender. Vamos descobri-las juntos?
 
-Você pode guardar e movimentar bitcoin sob seu controle, mesmo entre países, sem precisar de autorização bancária ou de uma corretora. A rede não exige que você entregue nome, CPF ou endereço para criar sua carteira. Serviços de compra podem exigir identificação, e os registros na rede principal são públicos e rastreáveis. O celular guarda acesso às chaves que a carteira gerencia. O bitcoin está registrado na rede. Se o aparelho quebrar, um backup completo e uma carteira compatível podem restaurar o acesso.
+Bitcoin é dinheiro digital para enviar, receber e guardar valor. Pix transfere reais entre contas. Bitcoin tem unidade, rede e regras próprias. Outros criptoativos podem ter objetivos, emissão e segurança diferentes.
 
-### mint · Partes de uma moeda
+### Uma rede de pares
 
-Uma moeda se desdobra em unidades cada vez menores. Um bitcoin corresponde a cem milhões de satoshis. Você pode trabalhar com uma fração, como com centavos de real. Valores mínimos dependem dos serviços e das taxas. O limite aproximado de emissão é de 21 milhões de bitcoins. A mineração emite novos bitcoins e a quantidade nova por bloco cai pela metade a cada 210 mil blocos, cerca de quatro anos.
+Siga o registro entre computadores. Nós independentes compartilham dados diretamente e verificam as mesmas regras. Nenhum banco central ou empresa controla a rede inteira.
 
-A balança do mercado se inclina, enquanto o registro continua recebendo entradas. Oferta, demanda, economia e expectativas mudam o preço, às vezes depressa. Uma queda por si só não indica falha da rede. Escassez, tempo e preços passados não garantem ganho. HODL é um termo usado para guardar bitcoin por longo prazo e pode descrever uma postura diante de oscilações. Entenda o que compra e os riscos. Preserve o dinheiro das despesas essenciais, evite decisões por medo, pressão ou euforia e rejeite promessas de lucro garantido.
+Os nós verificam se quem enviou tem autorização e se a mesma saída já foi gasta. Transações confirmadas entram em blocos ligados que compõem um registro público.
 
-### vault · Quem pode abrir?
+### Do trabalho ao bloco
 
-Há duas portas. Numa, a plataforma guarda a chave, autoriza a saída e pode ser útil para comprar ou vender. Invasão, falência, bloqueio de saque e perda de acesso à conta são riscos. Proteja a conta e considere de quem depende. Na outra, você usa sua carteira para autorizar. Um bloqueio na plataforma não impede movimentar o que já está sob seu controle. Na autocustódia, cuidar das chaves, do backup, da segurança e da conferência das transações é sua responsabilidade.
+Mineradores usam computação e energia para encontrar uma prova de trabalho e propor um bloco. Cada nó verifica a proposta por conta própria. Um bloco inválido é rejeitado mesmo que tenha prova de trabalho.
 
-Para receber, você pode compartilhar um endereço em texto ou QR, considerando sua privacidade. A chave privada autoriza movimentações. As palavras de recuperação podem restaurar muitas carteiras. Chave e palavras ficam em segredo.
+As regras permitem emitir novos bitcoins por bloco até um limite aproximado de 21 milhões. A cada 210.000 blocos, cerca de quatro anos, a nova emissão por bloco cai pela metade. É o halving que vimos na história.
+
+### Partes de um bitcoin
+
+Um bitcoin tem 100 milhões de satoshis, como uma unidade que se divide em partes muito menores. Você pode usar uma fração. Os mínimos dependem do serviço e das taxas.
+
+### Preço e rede
+
+O preço pode mudar rapidamente com oferta, procura, economia e expectativas. Uma queda de preço não implica falha na rede. Mesmo com oferta limitada, o preço pode cair por muito tempo.
+
+HODL é um termo da comunidade para guardar bitcoin por longo prazo. Tempo e histórico não garantem recuperação. Entenda o que compra, conheça os riscos, separe o dinheiro de despesas essenciais, evite medo, pressão ou euforia e desconfie de lucro garantido.
+
+### Uma rede sem fronteiras
+
+Pessoas em diferentes lugares mantêm nós, mineram, desenvolvem carteiras e compartilham conhecimento. Para usar a rede, você precisa de acesso à tecnologia, mas ela não exige uma conta bancária local.
+
+Com as próprias chaves, você pode autorizar pagamentos, inclusive entre países. A rede não pede nome, documento ou endereço pessoal. Serviços de compra podem pedir identificação e os registros na rede principal são públicos e rastreáveis.
+
+### Quem controla as chaves?
+
+Uma corretora pode ajudar a comprar ou vender, mas guarda as chaves e autoriza saques. Invasões, falência, bloqueios e perda de acesso à conta são riscos. Proteja a conta se usar esse serviço.
+
+Na autocustódia você autoriza. Um bloqueio da corretora não impede movimentações já sob seu controle. A carteira gerencia chaves, enquanto o bitcoin permanece registrado na rede. Você cuida das chaves, do backup, dos golpes e da revisão das transações.
+
+Se o aparelho falhar, um backup completo e uma carteira compatível podem restaurar o acesso. O próximo passo é entender sua primeira carteira. Você pode aprender e praticar sem comprar bitcoin.
+
+## Prática com carteira · planejada
 
 ### workbench · O que deve sobreviver ao aparelho?
 

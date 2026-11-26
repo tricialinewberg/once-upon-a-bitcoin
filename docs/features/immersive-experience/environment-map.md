@@ -15,8 +15,14 @@ The camera follows one route from the opening book into Bitcoin’s history. Scr
 | 2022 | A custody cabinet with closed doors contrasts with the independent network line crossing the display. | Live |
 | 2024 | A measured block and paired issuance stacks show the fourth halving. | Live |
 | Invitation | The desk rail opens into linked peers. The reader moves from history toward practice. | Live |
-| Network and mint | Linked nodes, receipt rails, symbolic coin and satoshi converter. Compare Pix, distinguish consensus from mining, and separate price from issuance. | Planned |
-| Vault and workbench | Two custody doors, keys, masked recovery card and paper/metal comparison. Practice restoration decisions with no secret input. | Planned |
+| Payment rails | Paired receipts distinguish Pix and Bitcoin. | Live |
+| Peer network | Linked independent peers pass a fictional record and identify a duplicate attempt. | Live |
+| Mining and issuance | Mining equipment proposes a block alongside a linked chain and illustrative issuance stacks. | Live |
+| Divisibility | One marked coin sits alongside multiple small units. The converter gives the exact unit relation. | Live |
+| Market and ledger | A hypothetical market marker changes height while the blockchain stays linked. | Live |
+| Community | A globe links symbolic peers across borders. Points are illustrative. | Live |
+| Custody | A key moves between a custodial safe and a personal wallet. The route ends at the introduction to a first wallet. | Live |
+| Workbench | Masked recovery card and paper/metal comparison. Practice restoration decisions with no secret input. | Planned |
 | Practice counter | Generic wallet mockup, two fictional network paths and a receipt. Reuse the calculator and guided transfer semantics, with approved Bitkit links. | Planned |
 | Lookout | Suspicious messages, device safety, address verification and seven safe habits. Never link to a fictional attacker. | Planned |
 | Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the ten-point readiness check, eleven FAQs, invitation to the original chapters and localized credits. | Planned |

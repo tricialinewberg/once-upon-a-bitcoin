@@ -4,6 +4,8 @@ import type { DiscoveryId } from './discoveries'
 import { historyStart, historyStep, practiceStart, stationZ } from './history-story'
 import { attachWorldInteraction, type Projection, type WorldObject } from './world-interaction'
 import type { makeHistoryWorld } from './history-world'
+import type { makePracticeWorld } from './practice-world'
+import { practicalStart, practicalStep } from './practice-story'
 
 const smooth = (t:number) => T.MathUtils.smoothstep(t,0,1)
 const firstStation=stationZ(0)
@@ -64,7 +66,9 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0
   let inspection:WorldObject|undefined,inspectionMix=0,inspecting=false
   let world:ReturnType<typeof makeHistoryWorld>|undefined
+  let practice:ReturnType<typeof makePracticeWorld>|undefined
   let requested=false,disposed=false
+  let practiceRequested=false
 
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
@@ -80,6 +84,16 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
   }
+  function loadPractice() {
+    if(!world||practiceRequested)return
+    const objects=world.objects
+    practiceRequested=true
+    void import('./practice-world').then(({makePracticeWorld})=>{
+      if(disposed)return
+      practice=makePracticeWorld(scene,objects)
+      schedule()
+    }).catch(()=>{if(!disposed)onLost()})
+  }
   function draw(now:number) {
     frame=0
     if(document.hidden || !visible){lastDraw=0;return}
@@ -87,7 +101,8 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     lastDraw=now
     current=Math.abs(current-desired)<.0008?desired:T.MathUtils.lerp(current,desired,1-Math.exp(-elapsed/(coarse?42:63)))
     if(desired>.018&&!first)loadHistory()
-    const view=world?current:Math.min(current,.105)
+    if(desired>.976)loadPractice()
+    const view=world?practice?current:Math.min(current,1):Math.min(current,.105)
     const open=smooth((view-.009)/.077)
     hinge.rotation.z=-Math.PI*(1-open)
     hinge.position.y=.39*(1-open)
@@ -97,9 +112,12 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     contact.position.x=-.3*(1-open)
 
     const historical=Math.max(0,(view-historyStart)/historyStep)
-    const index=Math.min(9,Math.floor(historical))
-    const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):historical-index
-    const moving=index===9?0:smooth((local-.69)/.31)
+    const extension=Math.max(0,(view-practicalStart)/practicalStep)
+    // Keep the existing invitation pose, then travel to the first practical station.
+    const entry=smooth((view-practicalStart)/.034)
+    const index=view<=practicalStart?Math.min(9,Math.floor(historical)):10+Math.min(6,Math.floor(extension))
+    const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):index>=10?Math.min(1,extension-(index-10)):historical-index
+    const moving=index===9||index===16?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
     if(view<=historyStart){
       openingRoute.getPoint(view/historyStart,camera.position)
       openingGaze.getPoint(view/historyStart,gaze)
@@ -110,12 +128,17 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       const withdraw=index===9?.48*smooth(local):0
       position.set(1.72-withdraw*.38,1.51+withdraw*.28,z+2.46-approach*(1-moving)+withdraw)
       target.set(T.MathUtils.lerp(side,-side,moving),1.06,z)
+      if(index===10){
+        position.lerpVectors(new T.Vector3(1.72-.48*.38,1.51+.48*.28,stationZ(9)+2.94),position,entry)
+        target.lerpVectors(new T.Vector3(.49,1.06,stationZ(9)),target,entry)
+      }
       camera.position.copy(position)
       gaze.copy(target)
     }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
     fog.color.copy(atmosphere)
-    world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118)
+    world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118&&index<=10)
+    practice?.show(Math.max(0,index-10+(moving>.48?1:0)),view>practicalStart)
     const targetMix=inspecting?1:0
     inspectionMix=Math.abs(inspectionMix-targetMix)<.008?targetMix:T.MathUtils.lerp(inspectionMix,targetMix,1-Math.exp(-elapsed/55))
     if(inspection&&inspectionMix){
@@ -172,8 +195,9 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   }
   return {
     update(next:number){if(!inspecting){desired=next;schedule()}},
-    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);schedule()},
+    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);schedule()},
     restore(){inspecting=false;interaction.lock(false);schedule()},
+    simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);schedule()},
     dispose,
   }
 }

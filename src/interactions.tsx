@@ -22,7 +22,7 @@ export function Timeline({lang}: Props) {
 }
 
 const valid = (value: string) => /^\d{1,16}$/.test(value) && BigInt(value) <= 2100000000000000n
-export function Calculator({lang, fee = false}: Props & {fee?: boolean}) {
+export function Calculator({lang, fee = false, embedded = false}: Props & {fee?: boolean; embedded?: boolean}) {
   const [value,setValue] = useActivityState(fee ? 'fee-amount' : 'satoshis',fee ? '10000' : '1000')
   const [rate,setRate] = useActivityState('fee-rate',5)
   const t = (copy: Copy) => pick(lang,copy)
@@ -33,7 +33,7 @@ export function Calculator({lang, fee = false}: Props & {fee?: boolean}) {
   const charge = BigInt(rate * 140)
   const id = fee ? 'amount' : 'satoshis'
   return <div className="lab" data-position={id}>
-    <h3>{fee ? t(['Simule uma transferência','Simulate a transfer']) : t(['Explore pequenas quantidades de Bitcoin','Explore small amounts of bitcoin'])}</h3>
+    {!embedded&&<h3>{fee ? t(['Simule uma transferência','Simulate a transfer']) : t(['Explore pequenas quantidades de Bitcoin','Explore small amounts of bitcoin'])}</h3>}
     <label htmlFor={id}>{fee ? t(['Quanto deseja enviar? (satoshis)','How much would you like to send? (satoshis)']) : 'Satoshis (sats)'}</label>
     <input id={id} value={value} inputMode="numeric" maxLength={16} onChange={e => setValue(e.target.value)}
       aria-invalid={!accepted} aria-describedby={accepted ? undefined : id + '-error'} />

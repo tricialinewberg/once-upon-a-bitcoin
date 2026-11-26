@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
 import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
+import { experienceEnd, practical, practicalPosition, practicalStep } from './practice-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import type { mountMarket } from './market'
@@ -12,13 +13,16 @@ import './experience.css'
 type Director = ReturnType<typeof mountMarket>
 type Visual = 'loading' | 'ready' | 'fallback'
 const reducedQuery = '(prefers-reduced-motion: reduce)'
-type Beat = {at:number;line:Copy;event?:typeof history[number]}
+type Beat = {at:number;line:Copy;event?:typeof history[number];title?:Copy}
 const beats:Beat[] = [
   ...opening.map((line,index)=>({at:index*historyStart/opening.length,line})),
   ...history.flatMap((event,index)=>event.narration.map((line,part)=>({
     at:historyPosition(index)+part*historyStep/event.narration.length,line,event,
   }))),
   ...invitation.map((line,index)=>({at:practiceStart+index*(1-practiceStart)/invitation.length,line})),
+  ...practical.flatMap((section,index)=>section.lines.map((line,part)=>({
+    at:practicalPosition(index)+part*practicalStep/section.lines.length,line,title:section.title,
+  }))),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
 
@@ -77,8 +81,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const bounds=element.getBoundingClientRect()
       const length=Math.max(1,element.offsetHeight-(host.current?.clientHeight ?? innerHeight))
       const next=Math.max(0,Math.min(1,-bounds.top/length))
-      const nextBeat=getBeat(next)
-      const discovery=discoveryAt(next)
+      const nextBeat=getBeat(next*experienceEnd)
+      const discovery=discoveryAt(next*experienceEnd)
       const end=next>=.985
       if(nextBeat!==cueRef.current.beat)stop.current()
       if(nextBeat!==cueRef.current.beat||discovery!==cueRef.current.discovery||end!==cueRef.current.end){
@@ -87,7 +91,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       }
       if(Math.abs(next-position.current)>.0001){
         position.current=next
-        director.current?.update(next)
+        director.current?.update(next*experienceEnd)
       }
       if(progressBar.current)progressBar.current.value=Math.round(next*100)
     }
@@ -111,7 +115,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       void import('./market').then(({mountMarket})=>{
         if(!mounted)return
         const started=performance.now()
-        director.current=mountMarket(element,position.current,()=>{
+        director.current=mountMarket(element,position.current*experienceEnd,()=>{
           if(!mounted)return
           director.current?.dispose()
           director.current=null
@@ -167,12 +171,13 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     window.scrollTo({top:0,behavior:'instant'})
   }
 
-  return <main id="main" ref={root} className="experience" tabIndex={-1}>
+  return <main id="main" ref={root} className="experience" style={{minHeight:`${100+1030*experienceEnd}svh`}} tabIndex={-1}>
     <div className="experience-viewport" data-visual={reduced?'still':visual}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
         {prologue?<img src="/hero-closed.webp" alt="" width="1344" height="646" />:beat.event&&
           <div className="experience-reading-title"><span>{beat.event.year}</span><strong>{t(beat.event.title)}</strong></div>}
+        {beat.title&&<div className="experience-reading-title"><strong>{t(beat.title)}</strong></div>}
       </div>}
       <div className="experience-top">
         <span className="experience-brand">once upon a <strong>bitcoin.</strong></span>
@@ -219,6 +224,9 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
                 {event.year===2009&&<p><a href={earlyEconomySource[1]} target="_blank" rel="noreferrer">{earlyEconomySource[0]}</a></p>}
               </section>)}
               {invitation.map(line=><p key={line[0]}>{t(line)}</p>)}
+              {practical.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
+                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+              </section>)}
             </div>
           </details>
         </div>
@@ -226,7 +234,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         <span className="experience-scroll-hint">{cue.end?<Link to="/chapter/1">{t(['Explore os capítulos','Explore the chapters'])}</Link>:<>{t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></>}</span>
       </div>
     </div>
-    {selected&&<DiscoveryDialog id={selected} lang={lang} onDismiss={dismissDiscovery}/>}
+    {selected&&<DiscoveryDialog id={selected} lang={lang} onDismiss={dismissDiscovery}
+      onState={value=>director.current?.simulate(selected,value)}/>}
   </main>
 }
 

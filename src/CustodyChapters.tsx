@@ -24,7 +24,7 @@ function Guidance({ title, secure, avoid, children }: { title: string; secure?: 
   </div>
 }
 
-const models: { title: Copy; details: Copy[] }[] = [
+export const models: { title: Copy; details: Copy[] }[] = [
   {
     title: ['A chave está com a corretora.','The exchange holds the key.'],
     details: [

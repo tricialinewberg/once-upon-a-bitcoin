@@ -1,6 +1,6 @@
 # Beyond the Pages · English script
 
-These headings are production cues. The experience runs without visible chapter breaks. The opening, history and invitation run in the local build. Practice and the ending are scripted for future implementation.
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. Wallet practice and the ending are scripted for future implementation.
 
 ## Opening
 
@@ -84,27 +84,53 @@ What if you could become part of it?
 
 Let's discover how it all works in practice.
 
-## Planned practical journey
+## Understanding Bitcoin · live
 
-At the practice counter, Pix moves Brazilian reais between accounts, mainly within Brazil. Bitcoin has a unit and network of its own. Both operate around the clock. Consider price swings, fees and how you will protect access. Bitcoin is a cryptocurrency with a history, network and rules of its own. Other cryptoassets can differ in purpose, issuance and security.
+### Two networks, two units
 
-### network · A record shared among peers
+You may be wondering how it all works and how you could use it.
 
-The sheet opens onto computers in different places. They follow shared rules without one company overseeing the system. Bitcoin is digital money that can be sent, received and held without a central bank. Independent nodes receive and share data and verify records and rules. Miners use computing power and energy to propose new blocks. Linked blocks keep a public record of confirmed transactions and help prevent double spending.
+Before creating your first wallet, there are a few things worth understanding. Let’s discover them together.
 
-You can hold and move bitcoin you control across borders without needing authorization from a bank or exchange. The network does not require your name, ID or address to create your wallet. Buying services may require identification, and base-layer records are public and traceable. The phone gives you access to keys managed by the wallet. The bitcoin is recorded on the network. If the device breaks, a complete backup and compatible wallet may restore access.
+Bitcoin is digital money you can send, receive and hold. Pix transfers Brazilian reais between accounts. Bitcoin has its own unit, network and rules. Other cryptoassets can differ in purpose, issuance and security.
 
-### mint · Smaller than a coin
+### A network of peers
 
-One coin divides into smaller and smaller units. A bitcoin equals a hundred million satoshis. You can use a fraction, much as you use cents rather than a whole dollar. Minimum amounts depend on services and fees. The approximate issuance limit is 21 million bitcoin. Mining issues new bitcoin, and the amount issued per block halves every 210,000 blocks, roughly every four years.
+Follow the record between computers. Independent nodes share data peer to peer and check the same rules. No central bank or company controls the whole network.
 
-The market scale tilts while the record continues to take entries. Supply, demand, economic conditions and expectations move the price, sometimes quickly. A drop alone does not mean the network has failed. Scarcity, time and past prices guarantee no gains. HODL is a term for holding bitcoin over the long term and can describe an attitude toward price swings. Understand what you buy and its risks. Keep money for essential expenses separate, avoid decisions driven by fear, pressure or excitement, and reject promises of guaranteed returns.
+Nodes check that the sender has authorization and that the same output hasn’t already been spent. Confirmed transactions go into linked blocks that form a public record.
 
-### vault · Who can open it?
+### From work to block
 
-There are two doors. At the first, a platform holds the key, authorizes withdrawals, and can help you buy or sell. Hacks, business failure, freezes and losing access to your account are risks. Protect the account and consider who you depend on. At the other door, you authorize using your wallet. A platform freeze does not stop you moving bitcoin already under your control. With self-custody, you take responsibility for your keys, backup, scam prevention and transaction checks.
+Miners use computing power and energy to find proof of work and propose a block. Each node checks the proposal independently. An invalid block is rejected even if it has proof of work.
 
-To receive, you can share an address in text or QR form while considering privacy. A private key authorizes spending. Recovery words can restore many wallets. Keep the key and words secret.
+The rules allow newly issued bitcoin per block up to an approximate limit of 21 million. Every 210,000 blocks, roughly four years, that new issuance per block halves. This is the halving we saw in the story.
+
+### Parts of a bitcoin
+
+One bitcoin is divided into 100 million satoshis. You can use a fraction, much as you use cents. Minimum amounts depend on the service and fees.
+
+### Price and network
+
+Supply, demand, the economy and expectations can move the price quickly. A price drop does not imply a network failure. Prices can fall for a long time even with limited supply.
+
+HODL is a community term for holding bitcoin long term. Time and price history guarantee no recovery. Understand what you buy and its risks, keep essential-expense money separate, avoid acting on fear, pressure or excitement, and reject guaranteed returns.
+
+### A network across borders
+
+People in different places run nodes, mine, build wallets and share knowledge. You need access to the technology to use the network, but the network does not require a local bank account.
+
+With your own keys, you can authorize payments, including across borders. The network does not ask for your name, ID or home address. Buying services may require identification, and mainnet records are public and traceable.
+
+### Who controls the keys?
+
+An exchange can help with buying or selling, but it holds the keys and authorizes withdrawals. Hacks, failure, freezes and losing access to your account are risks. Protect the account if you use a service.
+
+In self-custody, you authorize transactions. An exchange freeze cannot stop you moving bitcoin you already control. Your wallet manages keys, while bitcoin remains recorded on the network. You protect your keys and backup, watch for scams and review transactions.
+
+If the device fails, a complete backup and a compatible wallet may restore access. The next step is understanding your first wallet. You can learn and practice without buying bitcoin.
+
+## Further wallet practice · planned
 
 ### workbench · What must outlast the phone?
 

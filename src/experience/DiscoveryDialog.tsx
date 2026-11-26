@@ -2,6 +2,9 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { milestones } from '../chapter-history'
 import { lesson, pick, type Copy, type Language } from '../content'
 import { discoveries, type DiscoveryId } from './discoveries'
+import { Calculator } from '../interactions'
+import { models } from '../CustodyChapters'
+import { inline } from '../editorial'
 
 type Localize=(copy:Copy)=>string
 
@@ -54,14 +57,14 @@ const entries:{heading:Copy;body:Copy}[]=[
   {heading:['Verificar','Verify'],body:['Se a mesma saída já foi gasta, os nós rejeitam uma nova tentativa de gastá-la. Os blocos confirmados ajudam a verificar o histórico.','If an output has already been spent, nodes reject another attempt to spend it. Confirmed blocks help verify the record.']},
 ]
 
-function Ledger({t}:{t:Localize}) {
+function Ledger({t,onState}:{t:Localize;onState:(value:number)=>void}) {
   const [selected,setSelected]=useState(0)
   const entry=entries[selected]
   return <>
     <p>{t(['Bitcoin é dinheiro digital com uma rede própria. O saldo é registrado na rede. A carteira gerencia as chaves que autorizam movimentações.',
       'Bitcoin is digital money with its own network. Balances are recorded on the network. Wallets manage the keys that authorize spending.'])}</p>
     <div className="discovery-choices" role="group" aria-label={t(['Etapa do registro fictício','Fictional ledger step'])}>
-      {entries.map((item,i)=><button type="button" key={i} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{t(item.heading)}</button>)}
+      {entries.map((item,i)=><button type="button" key={i} aria-pressed={selected===i} onClick={()=>{setSelected(i);onState(i)}}>{t(item.heading)}</button>)}
     </div>
     <div className="discovery-paper" aria-live="polite" aria-atomic="true">
       <h3>{t(entry.heading)}</h3><p>{t(entry.body)}</p>
@@ -75,7 +78,34 @@ function Ledger({t}:{t:Localize}) {
   </>
 }
 
-export function DiscoveryDialog({id,lang,onDismiss}:{id:DiscoveryId;lang:Language;onDismiss:()=>void}) {
+const simulations = {
+  issuance: [
+    {label:['Proposta','Proposal'],body:['O minerador propõe um bloco fictício após encontrar uma prova de trabalho. Os nós ainda precisam verificar todas as regras.','A miner proposes a fictional block after finding proof of work. Nodes still have to verify every rule.']},
+    {label:['Bloco válido','Valid block'],body:['Se o bloco cumprir as regras, os nós podem adicioná-lo ao histórico. A nova emissão é limitada pelas regras, separadamente das taxas.','If the block follows the rules, nodes can add it to their history. The rules limit newly issued bitcoin separately from fees.']},
+    {label:['Após o halving','After halving'],body:['Neste exemplo, a emissão por bloco cai de quatro unidades ilustrativas para duas. As regras reduzem a emissão de novos bitcoins pela metade a cada 210.000 blocos.','In this example, issuance per block falls from four illustrative units to two. The rules halve newly issued bitcoin every 210,000 blocks.']},
+  ],
+  scale: [
+    {label:['Referência','Reference'],body:['Índice ilustrativo: 100. A rede segue verificando blocos. O número não é uma cotação.','Illustrative index: 100. The network keeps verifying blocks. The number is not a price quote.']},
+    {label:['Menor demanda','Lower demand'],body:['Índice ilustrativo: 70. A atividade de verificação pode continuar apesar da queda.','Illustrative index: 70. Verification can continue even as the index falls.']},
+    {label:['Maior demanda','Higher demand'],body:['Índice ilustrativo: 130. Um aumento não garante ganhos ou recuperação futura.','Illustrative index: 130. A rise does not guarantee gains or future recovery.']},
+  ],
+} satisfies Record<string,{label:Copy;body:Copy}[]>
+
+function Simulation({id,t,onState}:{id:'issuance'|'scale'|'keys';t:Localize;onState:(value:number)=>void}) {
+  const [active,setActive]=useState(0)
+  const options:Copy[]=id==='keys'?[['Corretora','Exchange'],['Autocustódia','Self-custody']]:simulations[id].map(item=>item.label)
+  return <>
+    <div className="discovery-choices" role="group" aria-label={t(discoveries[id].title)}>
+      {options.map((label,i)=><button key={label[0]} type="button" aria-pressed={i===active} onClick={()=>{setActive(i);onState(i)}}>{t(label)}</button>)}
+    </div>
+    <div className="discovery-paper" aria-live="polite" aria-atomic="true">
+      {id==='keys'?<><h3>{t(models[active].title)}</h3>{models[active].details.map(copy=><p key={copy[0]}>{inline(t(copy))}</p>)}</>:
+        <p>{t(simulations[id][active].body)}</p>}
+    </div>
+  </>
+}
+
+export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang:Language;onDismiss:()=>void;onState:(value:number)=>void}) {
   const dialog=useRef<HTMLDialogElement>(null)
   const title=useId()
   const t:Localize=copy=>pick(lang,copy)
@@ -94,7 +124,8 @@ export function DiscoveryDialog({id,lang,onDismiss}:{id:DiscoveryId;lang:Languag
         </button>
       </div>
       <p>{t(discoveries[id].description)}</p>
-      {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:<Ledger t={t}/>}
+      {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:id==='ledger'?<Ledger t={t} onState={onState}/>:
+        id==='coin'?<Calculator lang={lang} embedded/>:<Simulation id={id} t={t} onState={onState}/>}
     </div>
   </dialog>
 }

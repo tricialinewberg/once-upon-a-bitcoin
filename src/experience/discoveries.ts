@@ -1,7 +1,8 @@
 import type { Copy } from '../content'
 import { historyStart, historyStep } from './history-story'
+import { practicalPosition, practicalStep } from './practice-story'
 
-export type DiscoveryId = 'receipts' | 'archive' | 'ledger'
+export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys'
 
 export const discoveries = {
   receipts: {
@@ -19,8 +20,32 @@ export const discoveries = {
     title:['Quem confere o registro?','Who checks the ledger?'],
     description:['Um registro fictício mostra o que os computadores podem conferir por conta própria.','A fictional record shows what computers can check for themselves.'],
   },
+  issuance: {
+    label:['Conferir blocos e emissão','Inspect blocks and issuance'],
+    title:['Do bloco à emissão','From block to issuance'],
+    description:['Explore uma proposta fictícia e compare a nova emissão antes e depois do halving.','Explore a fictional proposal and compare new issuance before and after a halving.'],
+  },
+  coin: {
+    label:['Converter satoshis','Convert satoshis'],
+    title:['Partes de um bitcoin','Parts of one bitcoin'],
+    description:['Explore a unidade em pequenas quantidades.','Explore the unit in small amounts.'],
+  },
+  scale: {
+    label:['Comparar preço e rede','Compare price and network'],
+    title:['O mercado e o registro','The market and the record'],
+    description:['Comparação ilustrativa, sem cotações ou previsões.','Illustrative comparison with no quotes or forecasts.'],
+  },
+  keys: {
+    label:['Comparar o controle','Compare control'],
+    title:['Quem autoriza?','Who authorizes?'],
+    description:['Compare quem controla as chaves e o que acontece quando uma corretora bloqueia saques.','Compare who holds the keys and what happens when an exchange freezes withdrawals.'],
+  },
 } satisfies Record<DiscoveryId,{label:Copy;title:Copy;description:Copy}>
 
 export function discoveryAt(progress:number): DiscoveryId|null {
-  return progress>=historyStart+.014 && progress<=historyStart+historyStep-.012?'archive':null
+  if(progress>=historyStart+.014 && progress<=historyStart+historyStep-.012)return 'archive'
+  const index=Math.floor((progress-practicalPosition(0))/practicalStep)
+  const local=progress-practicalPosition(index)
+  const ids: (DiscoveryId|null)[]=['receipts','ledger','issuance','coin','scale',null,'keys']
+  return local>.012&&local<.089?ids[index]??null:null
 }
