@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, matchPath, useLocation, useNavigationType } from 'react-router-dom'
@@ -21,7 +21,12 @@ import { ChapterFive } from './ChapterFive'
 import { ChapterSix, ChapterSeven } from './FinalChapters'
 import { ChapterTwo } from './ChapterTwo'
 import { chapterEmphasis } from './chapter-history'
+import { ChapterAudio } from './ChapterAudio'
+import './feature-navigation.css'
 
+const Experience = lazy(() => import('./experience/Experience'))
+const experienceTitle: Copy = ['Além das Páginas','Beyond the Pages']
+const experienceLabel: Copy = ['Experiência 3D','3D Experience']
 const chapterId = (index: number) => 'capitulo-' + (index + 1)
 const chapterPath = (index: number) => '/chapter/' + (index + 1)
 function clearTouchPress(event: ReactPointerEvent<HTMLAnchorElement>) {
@@ -47,6 +52,8 @@ function App() {
   const previousChapter = useRef(-1)
   const pageScroll = useRef(new Map<string,number>())
   const current = chapters.findIndex((_,index) => matchPath(chapterPath(index),location.pathname))
+  const experience = Boolean(matchPath('/experience',location.pathname))
+  const chapterContent = useRef<HTMLElement>(null)
   const [lang,setLang] = useState<Language>(() => {
     try {return localStorage.getItem('language') === 'en' ? 'en' : 'pt'}
     catch {return 'pt'}
@@ -68,13 +75,13 @@ function App() {
     document.documentElement.lang = locale(lang)
     const tagline = t(['Conhecimento é a chave','Knowledge is the key'])
     const active = chapters[current]
-    const description = active ? t(active.description) :
+    const description = experience ? t(['Uma história ilustrada sobre Bitcoin e autocustódia.','An illustrated story about Bitcoin and self-custody.']) : active ? t(active.description) :
       t(['Aprenda Bitcoin e autocustódia em sete capítulos interativos.','Learn Bitcoin and self-custody in seven interactive chapters.'])
-    document.title = active ? t(active.title) + ' · Once Upon a Bitcoin' : 'Once Upon a Bitcoin · ' + tagline
+    document.title = experience ? t(experienceTitle) + ' · Once Upon a Bitcoin' : active ? t(active.title) + ' · Once Upon a Bitcoin' : 'Once Upon a Bitcoin · ' + tagline
     document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title)
     document.querySelector('meta[name="description"]')?.setAttribute('content',description)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content',description)
-    const canonical = 'https://once-upon-a-bitcoin.vercel.app' + (active ? chapterPath(current) : '/')
+    const canonical = 'https://once-upon-a-bitcoin.vercel.app' + (experience ? '/experience' : active ? chapterPath(current) : '/')
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonicalLink) {
       canonicalLink = document.createElement('link')
@@ -97,7 +104,7 @@ function App() {
       reading.current = null
     }
     try {localStorage.setItem('language',lang)} catch { /* Preference is optional. */ }
-  },[lang,current])
+  },[lang,current,experience])
 
   useLayoutEffect(() => {
     const previous = window.history.scrollRestoration
@@ -241,12 +248,13 @@ function App() {
     </Link>
   }
   function chapter(index: number, children: ReactNode) {
-    return <section key={index} className={`chapter chapter-${index+1}`} id={chapterId(index)} tabIndex={-1} aria-labelledby={`title-${index}`}>
+    return <section ref={chapterContent} key={index} className={`chapter chapter-${index+1}`} id={chapterId(index)} tabIndex={-1} aria-labelledby={`title-${index}`}>
       <div className="wrap">
         <header className="chapter-head">
 
           <h1 id={`title-${index}`} tabIndex={-1}><Emphasis text={t(chapters[index].title)} phrase={t(chapterEmphasis[index])} /></h1>
           <p className="intro">{t(chapters[index].description)}</p>
+          <ChapterAudio key={lang} lang={lang} chapter={chapterContent} />
         </header>
         {children}
         <nav className="chapter-nav" aria-label={t(['Navegação do capítulo','Chapter navigation']) + ' ' + chapters[index].numeral}>
@@ -286,11 +294,13 @@ function App() {
               <div className="index-rows">{chapters.map((_,i) => chapterLink(i,'index'))}</div>
               <div className="index-utilities">
                 <Link className="text-link mobile-custody" to={custodyPath} onClick={navigate}>{t(['Autocustódia','Self-custody'])}</Link>
+                <Link className="text-link mobile-experience" to="/experience" aria-current={experience?'page':undefined} onClick={navigate}>{t(experienceLabel)}</Link>
                 <Link className="text-link" to={faqPath} onClick={navigate}>{t(['Perguntas frequentes','Frequently asked questions'])}</Link>
               </div>
             </nav>
           </div>
           <Link to={custodyPath} onClick={navigate} className="custody-shortcut">{t(['Autocustódia','Self-custody'])}</Link>
+          <Link to="/experience" onClick={navigate} aria-current={experience?'page':undefined} className="experience-shortcut">{t(experienceLabel)}</Link>
           <div className="language" data-active={lang} role="group" aria-label={t(['Idioma','Language'])}>
             <button lang="pt-BR" aria-label="PT — Português" aria-pressed={lang === 'pt'} onClick={() => changeLanguage('pt')}>PT</button>
             <button lang="en" aria-label="EN — English" aria-pressed={lang === 'en'} onClick={() => changeLanguage('en')}>EN</button>
@@ -348,6 +358,7 @@ function App() {
       <Route path={chapterPath(4)} element={chapter(4,<ChapterFive lang={lang} />)} />
       <Route path={chapterPath(5)} element={chapter(5,<ChapterSix lang={lang} />)} />
       <Route path={chapterPath(6)} element={chapter(6,<ChapterSeven lang={lang} />)} />
+      <Route path="/experience" element={<Suspense fallback={<p className="wrap" role="status">{t(['Carregando experiência…','Loading experience…'])}</p>}><Experience lang={lang} /></Suspense>} />
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </main>

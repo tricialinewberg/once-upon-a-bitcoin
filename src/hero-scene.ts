@@ -51,7 +51,7 @@ function coverMesh(material: T.Material) {
   return cover
 }
 
-function makeBook() {
+export function makeBook() {
   const book = new T.Group()
   const hinge = new T.Group()
   const leaves: T.Group[] = []

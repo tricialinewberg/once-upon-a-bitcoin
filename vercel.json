@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/experience",
+      "destination": "/index.html"
+    },
+    {
       "source": "/chapter/:number",
       "destination": "/index.html"
     }
