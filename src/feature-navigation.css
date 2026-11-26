@@ -1,12 +1,33 @@
 .chapter-audio { margin-top: .45rem; }
 .audio-trigger { display: inline-flex; gap: .5rem; align-items: center; border: 0; background: transparent; color: var(--action); padding-inline: .65rem; font-size: .875rem; font-weight: 650; text-underline-offset: .23em; text-decoration: underline; }
-.audio-panel { margin: .35rem auto 0; width: min(100%, 32rem); padding: .85rem; text-align: start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.audio-panel .controls { margin: 0 0 .6rem; }
-.audio-options { display: flex; flex-wrap: wrap; gap: .55rem .8rem; }
-.audio-options label { flex: 1 1 8rem; min-width: 0; display: grid; gap: .2rem; font-size: .82rem; font-weight: 650; }
-.audio-options select { width: 100%; min-height: 44px; font: inherit; background: var(--surface); color: inherit; border: 1px solid var(--muted); border-radius: .45rem; padding-inline: .35rem; }
-.audio-panel progress { width: 100%; height: .6rem; margin-top: .6rem; }
-.audio-help { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.audio-panel { margin: .35rem auto 0; width: min(100%, 33rem); padding: clamp(.75rem,3vw,1.15rem); text-align: start; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+.audio-mast { display: grid; grid-template-columns: 3.25rem minmax(0,1fr); column-gap: .75rem; align-items: center; }
+.audio-play { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; color: var(--ink); background: var(--brand); border: 1px solid #dc7e0d; border-radius: 50%; }
+.audio-play svg { width: 1.4rem; height: 1.4rem; }
+.audio-now { min-width: 0; }
+.audio-state { color: var(--action); font-size: .7rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.audio-section-name { font: 650 1.06rem/1.25 var(--heading); overflow-wrap: anywhere; }
+.audio-tools { grid-column: 2; display: flex; justify-content: flex-end; }
+.audio-icon-button { display: grid; place-items: center; width: 2.75rem; border: 0; background: transparent; color: inherit; border-radius: 50%; }
+.audio-icon-button:disabled { opacity: .55; }
+.audio-meter { display: grid; gap: .25rem; margin-block: .6rem; color: var(--muted); font-size: .74rem; }
+.audio-meter progress { width: 100%; height: .31rem; border: 0; border-radius: 999px; overflow: hidden; background: var(--border); appearance: none; }
+.audio-meter progress::-webkit-progress-bar { background: var(--border); }
+.audio-meter progress::-webkit-progress-value { background: var(--action); }
+.audio-meter progress::-moz-progress-bar { background: var(--action); }
+.audio-options { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .25rem .8rem; align-items: start; padding-top: .4rem; border-top: 1px solid var(--border); }
+.audio-speed { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 650; }
+.audio-speed select { min-height: 44px; font: inherit; background: var(--surface); color: inherit; border: 0; border-bottom: 1px solid var(--border); padding-inline: .3rem; }
+.audio-sections { min-width: 0; }
+.audio-sections[open] { grid-column: 1 / -1; }
+.audio-sections summary { color: var(--action); font-size: .8rem; }
+.audio-sections fieldset { width: 100%; }
+.audio-sections fieldset label { display: flex; align-items: center; min-height: 44px; gap: .45rem; padding: .3rem; border-top: 1px solid var(--border); font-size: .82rem; cursor: pointer; }
+.audio-sections input { accent-color: var(--action); flex: none; }
+.audio-sections span { overflow-wrap: anywhere; }
+.audio-help { color: var(--muted); font-size: .78rem; line-height: 1.45; margin-top: .45rem; }
+@media (min-width: 48rem) { .audio-mast { grid-template-columns: 3.25rem minmax(0,1fr) auto; } .audio-tools { grid-column: auto; } }
+@media (hover:hover) and (pointer:fine) { .audio-play:hover { background: color-mix(in srgb,var(--brand) 90%,white); } .audio-icon-button:not(:disabled,:focus-visible):hover { outline: 1px solid var(--border); outline-offset: -3px; } }
 .experience-shortcut { display: none; }
 @media (width > 48rem) {
   .experience-shortcut { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: .9375rem; font-weight: 620; }

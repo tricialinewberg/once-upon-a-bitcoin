@@ -265,6 +265,11 @@ function App() {
     </section>
   }
 
+  if (experience) return <Suspense fallback={<main id="main" className="experience-load" role="status"
+    style={{minHeight:'100svh',display:'grid',placeItems:'center',background:'#211b17',color:'var(--canvas)'}}>
+    {t(['Carregando experiência…','Loading experience…'])}
+  </main>}><Experience lang={lang} onLanguage={changeLanguage} /></Suspense>
+
   const hero = read(1)
   const heroBlocks = hero.split('\n\n')
   const headline = heroBlocks[1].slice(2).replace(/\.$/,'!').split(/(?<=\.) /)
@@ -358,7 +363,6 @@ function App() {
       <Route path={chapterPath(4)} element={chapter(4,<ChapterFive lang={lang} />)} />
       <Route path={chapterPath(5)} element={chapter(5,<ChapterSix lang={lang} />)} />
       <Route path={chapterPath(6)} element={chapter(6,<ChapterSeven lang={lang} />)} />
-      <Route path="/experience" element={<Suspense fallback={<p className="wrap" role="status">{t(['Carregando experiência…','Loading experience…'])}</p>}><Experience lang={lang} /></Suspense>} />
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </main>

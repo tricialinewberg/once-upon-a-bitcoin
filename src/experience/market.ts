@@ -3,9 +3,36 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { makeBook } from '../hero-scene'
 
-type Presentation = {scene:number;opening:number;paused:boolean;skipOpening:boolean;cue:number}
+
 const material = (color:number,roughness=.8) => new T.MeshStandardMaterial({color,roughness})
 const cubic = (x:number) => T.MathUtils.smoothstep(x,0,1)
+
+function surfaceTexture(kind:'timber'|'plaster') {
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=128
+  const ctx=canvas.getContext('2d')!
+  let seed=2057
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  ctx.fillStyle='#eeeeea'
+  ctx.fillRect(0,0,128,128)
+  for(let i=0;i<3000;i++){
+    ctx.fillStyle=i%2?'rgba(82,75,68,.12)':'rgba(255,253,247,.48)'
+    ctx.fillRect(random()*128,random()*128,kind==='timber'?2+random()*12:.5+random()*2.4,.5+random()*1.4)
+  }
+  if(kind==='timber'){
+    ctx.lineWidth=.6
+    for(let y=4;y<128;y+=4){
+      ctx.strokeStyle=y%3?'rgba(44,32,22,.13)':'rgba(255,255,255,.39)'
+      ctx.beginPath()
+      ctx.moveTo(0,y)
+      ctx.bezierCurveTo(27,y-8,78,y+8,128,y)
+      ctx.stroke()
+    }
+  }
+  const texture=new T.CanvasTexture(canvas)
+  texture.colorSpace=T.SRGBColorSpace
+  return texture
+}
 
 function mergeStaticMarket(market:T.Group,animated:T.Mesh[]) {
   const batches = new Map<T.Material,T.BufferGeometry[]>()
@@ -38,6 +65,8 @@ function makeMarket() {
   const linen=material(0xe9cfa5), rust=material(0x87432d), sage=material(0x566757)
   const bread=material(0xc98b47), scoring=material(0xeed3a0), apple=material(0x9c462e)
   const clay=material(0xa35f42), stone=material(0xc6a178), grout=material(0x94765b)
+  wood.map=endgrain.map=surfaceTexture('timber')
+  stone.map=grout.map=surfaceTexture('plaster')
   const planks=new T.BoxGeometry(1,1,1)
   const pebble=new RoundedBoxGeometry(1,1,1,1,.15)
   const flag=new T.PlaneGeometry(1,1)
@@ -119,25 +148,98 @@ function makeMarket() {
   return {market,cloth}
 }
 
-export function mountMarket(host:HTMLDivElement,initial:Presentation,onLost:()=>void,onFirstFrame:()=>void) {
+function makeMarketStreet() {
+  const group = new T.Group()
+  const plaster = material(0xc29a73)
+  const lime = material(0xd4b694)
+  const cedar = material(0x614432)
+  const tile = material(0x784836)
+  const edge = material(0x9b664b)
+  const glass = material(0x342b24)
+  const brass = material(0xb27d40,.43)
+  plaster.map=lime.map=edge.map=surfaceTexture('plaster')
+  cedar.map=tile.map=surfaceTexture('timber')
+  const block = new T.BoxGeometry(1,1,1)
+  const stone = new RoundedBoxGeometry(1,1,1,1,.13)
+  const cover = new T.Shape()
+  cover.moveTo(-.53,0);cover.lineTo(.53,0);cover.lineTo(0,.55);cover.closePath()
+  const roof = new T.ExtrudeGeometry(cover,{depth:.85,steps:1,bevelEnabled:false})
+  roof.translate(0,0,-.425)
+
+  function place(parent:T.Group,geometry:T.BufferGeometry,mat:T.Material,x:number,y:number,z:number,sx=1,sy=1,sz=1) {
+    const item=new T.Mesh(geometry,mat)
+    item.position.set(x,y,z);item.scale.set(sx,sy,sz);parent.add(item)
+    return item
+  }
+  function house(x:number,z:number,width:number,height:number,rotation:number,wall:T.Material) {
+    const house=new T.Group()
+    house.position.set(x,.24,z)
+    house.rotation.y=rotation
+    group.add(house)
+    place(house,block,wall,0,height/2,0,width,height,.82)
+    place(house,roof,wall,0,height,0,width,.7,1)
+    for (const side of [-1,1]) {
+      const slab=place(house,block,tile,side*.253*width,height+.2,0,.66*width,.06,1.02)
+      slab.rotation.z=-side*Math.atan2(.4,width*.53)
+      for(let i=0;i<6;i++){
+        const ridge=place(house,block,i%2?tile:edge,side*.25*width,height+.224,.43-i*.17,.62*width,.018,.035)
+        ridge.rotation.z=slab.rotation.z
+      }
+      place(house,block,cedar,side*(width/2-.06),height*.51,.42,.065,height,.04)
+      place(house,block,cedar,side*width*.23,height*.66,.434,.30,.39,.065)
+      place(house,block,glass,side*width*.23,height*.66,.473,.246,.33,.018)
+      place(house,block,cedar,side*width*.23,height*.66,.485,.027,.34,.026)
+      place(house,block,cedar,side*width*.23,height*.66,.486,.244,.027,.026)
+    }
+    for(const y of [.12,height*.49,height-.05])place(house,block,cedar,0,y,.43,width,.05,.041)
+    place(house,block,cedar,0,.32,.433,.28,.64,.073)
+    place(house,block,brass,.095,.29,.473,.024,.025,.025)
+  }
+  house(-1.84,-1.62,1.15,1.35,.27,plaster)
+  house(1.72,-1.73,1.3,1.58,-.2,lime)
+  house(-.55,-3.6,1.22,1.45,-.09,lime)
+  house(1.15,-3.9,1.18,1.32,.12,plaster)
+  house(-2.54,-3.05,1.43,1.57,.22,lime)
+  house(2.74,-3.22,1.36,1.41,-.23,plaster)
+  for(let row=0;row<12;row++)for(let col=0;col<4;col++){
+    const x=(col-1.5)*.25+Math.sin(row*4+col)*.023
+    const z=-1.06-row*.22
+    place(group,stone,(row+col)%4===0?plaster:lime,x,.259,z,.229,.034,.196).rotation.y=.12*Math.sin(row+col*3)
+  }
+  const arch = new T.TorusGeometry(.72,.086,6,20,Math.PI)
+  place(group,arch,edge,0,1.29,-4.95,1,1,1)
+  for(const side of [-1,1])place(group,block,edge,side*.72,.76,-4.95,.18,1.08,.23)
+  mergeStaticMarket(group,[])
+  return group
+}
+export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void) {
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   const coarse=matchMedia('(pointer: coarse)').matches
-  renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.2:1.6))
+  renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.05:1.45))
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.16
   const canvas=renderer.domElement
   host.append(canvas)
   canvas.addEventListener('webglcontextlost',onLost,{once:true})
   const scene=new T.Scene()
-  const camera=new T.PerspectiveCamera(31,1,.1,30)
+  const camera=new T.PerspectiveCamera(36,1,.034,36)
   const key=new T.DirectionalLight(0xffe4bf,2.25)
   key.position.set(-3,6,4)
   const fill=new T.DirectionalLight(0xffd4ad,.78)
   fill.position.set(4,1,-3)
   scene.add(key,fill,new T.HemisphereLight(0xffeed8,0x745142,2.05))
   const {book,hinge}=makeBook()
-  const {market,cloth}=makeMarket()
-  scene.add(book,market)
+  scene.add(book)
+  let market:T.Group|undefined
+  let street:T.Group|undefined
+  let cloth:T.Mesh[]=[]
+  const soil = new T.MeshStandardMaterial({color:0x937158,roughness:.96,transparent:true,opacity:0,depthWrite:false})
+  const ground = new T.Mesh(new T.PlaneGeometry(60,60),soil)
+  ground.rotation.x=-Math.PI/2
+  ground.position.y=-.035
+  ground.renderOrder=-1
+  scene.add(ground)
+  scene.fog=new T.FogExp2(0x956f52,.09)
   const bitmap=document.createElement('canvas')
   bitmap.width=bitmap.height=128
   const ctx=bitmap.getContext('2d')!
@@ -151,37 +253,89 @@ export function mountMarket(host:HTMLDivElement,initial:Presentation,onLost:()=>
   contact.position.y=-.075
   scene.add(contact)
   const grounding=new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false})
-  for(const x of [-.98,.99]){
-    const spot=new T.Mesh(new T.PlaneGeometry(1.25,.86),grounding)
-    spot.rotation.x=-Math.PI/2;spot.position.set(x,.322,-.26);market.add(spot)
+  function prepareStreet() {
+    if(market)return
+    ({market,cloth}=makeMarket())
+    street=makeMarketStreet()
+    scene.add(market,street)
+    for(const x of [-.98,.99]){
+      const spot=new T.Mesh(new T.PlaneGeometry(1.25,.86),grounding)
+      spot.rotation.x=-Math.PI/2;spot.position.set(x,.322,-.26);market.add(spot)
+    }
+    for(const [x,z] of [[-1.84,-1.62],[1.72,-1.73],[-.55,-3.6],[1.15,-3.9],[-2.54,-3.05],[2.74,-3.22]]){
+      const spot=new T.Mesh(new T.PlaneGeometry(2.2,2),grounding)
+      spot.rotation.x=-Math.PI/2;spot.position.set(x,.236,z);street.add(spot)
+    }
   }
-  let state=initial,elapsed=initial.skipOpening?1.75:0,frame=0,last=0,cameraOffset=0,first=true
-  let visible=true
+  const points = [
+    [1.98,2.13,3.62],
+    [.94,2.42,3.36],
+    [.25,2.6,2.62],
+    [-.38,1.06,1.86],
+    [-.12,.84,.95],
+    [.24,.90,.17],
+    [.12,1.04,-.30],
+  ]
+  const targets = [
+    [-.30,.06,0],
+    [0,.19,0],
+    [0,.30,-.15],
+    [-.62,.63,-.31],
+    [-.80,.55,-.28],
+    [.66,.61,-.43],
+    [0,.87,-2.72],
+  ]
+  const curve=(points:number[][])=>new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)))
+  const route=curve(points)
+  const interest=curve(targets)
+  const gaze=new T.Vector3()
+  const dusk=new T.Color(0x3c2921), sunlit=new T.Color(0xb59371)
+  const atmosphere=dusk.clone()
+  scene.background=atmosphere
+  let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
   }
   function draw(now:number) {
     frame=0
-    if(document.hidden || !visible){last=0;return}
-    if(!state.paused && last)elapsed+=Math.min(.05,(now-last)/1000)
-    last=now
-    const open=state.scene ? cubic(elapsed/1.57) : 0
-    const reveal=state.scene ? cubic((elapsed-.56)/1.1) : 0
+    if(document.hidden || !visible){lastDraw=0;return}
+    const elapsed = lastDraw ? Math.min(240,now-lastDraw) : 16
+    lastDraw=now
+    current=Math.abs(current-desired)<.0008?desired:T.MathUtils.lerp(current,desired,1-Math.exp(-elapsed/(coarse?40:60)))
+    const open=cubic((current-.04)/.28)
+    const reveal=cubic((current-.15)/.22)
+    const enter=cubic((current-.30)/.32)
+    if(desired>.06)prepareStreet()
     hinge.rotation.z=-Math.PI*(1-open)
     hinge.position.y=.39*(1-open)
-    market.visible=reveal>0
-    market.scale.y=Math.max(.001,reveal)
-    market.position.y=.25*(1-reveal)
-    book.position.x=-.66*(1-open)
-    contact.position.x=-.35*(1-open)
-    if(!state.paused)cameraOffset=T.MathUtils.lerp(cameraOffset,state.cue===1?.19:0,.09)
-    camera.position.set(2.4-1.1*open+cameraOffset,4.0+.6*open,5.35-.05*open)
-    camera.lookAt(cameraOffset,.22+.15*open,0)
-    for(const [i,awning] of cloth.entries())awning.rotation.y=reveal*.12*Math.sin(elapsed*2+i)
+    if(market){
+      market.visible=reveal>.005
+      market.scale.y=Math.max(.001,reveal)
+      market.position.y=.17*(1-reveal)
+    }
+    if(street){
+      street.visible=enter>.005
+      street.scale.y=Math.max(.001,enter)
+      street.position.y=-.25*(1-enter)
+    }
+    soil.opacity=enter
+    ground.visible=enter>.005
+    ground.position.y=T.MathUtils.lerp(-.035,.225,enter)
+    atmosphere.copy(dusk).lerp(sunlit,enter)
+    scene.fog!.color.copy(atmosphere)
+    book.position.x=-.55*(1-open)
+    contact.position.x=-.3*(1-open)
+    route.getPoint(current,camera.position)
+    interest.getPoint(current,gaze)
+    camera.fov=camera.aspect<.76?56:36
+    camera.updateProjectionMatrix()
+    camera.lookAt(gaze)
+    for(const [i,awning] of cloth.entries())awning.rotation.y=reveal*.19*Math.sin(current*21+i)
     renderer.render(scene,camera)
-    canvas.dataset.opening=open.toFixed(3)
+    canvas.dataset.progress=current.toFixed(3)
     if(first){first=false;onFirstFrame()}
-    if(state.scene&&!state.paused&&(elapsed<1.75||!coarse))schedule()
+    if(current!==desired)schedule()
+    else lastDraw=0
   }
   const resize=new ResizeObserver(()=>{
     if(!host.clientWidth||!host.clientHeight)return
@@ -191,9 +345,9 @@ export function mountMarket(host:HTMLDivElement,initial:Presentation,onLost:()=>
     schedule()
   })
   resize.observe(host)
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;schedule()})
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()})
   observer.observe(host)
-  const visibility=()=>{last=0;schedule()}
+  const visibility=()=>schedule()
   document.addEventListener('visibilitychange',visibility)
   function dispose(){
     resize.disconnect();observer.disconnect()
@@ -208,7 +362,8 @@ export function mountMarket(host:HTMLDivElement,initial:Presentation,onLost:()=>
       }
     })
     geometries.forEach(item=>item.dispose());materials.forEach(item=>item.dispose());textures.forEach(item=>item.dispose())
+    if(!market)grounding.dispose()
     renderer.dispose();renderer.forceContextLoss();canvas.remove()
   }
-  return {update(next:Presentation){if(next.opening!==state.opening){elapsed=next.skipOpening?1.75:0;last=0;cameraOffset=0}state=next;schedule()},dispose}
+  return {update(next:number){desired=next;schedule()},dispose}
 }
