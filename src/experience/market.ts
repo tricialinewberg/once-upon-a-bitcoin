@@ -2,6 +2,9 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { makeBook } from '../hero-scene'
+import { makeAnnex } from './annex'
+import { marketEnd, type DiscoveryId } from './discoveries'
+import { attachWorldInteraction, type Projection, type WorldObject } from './world-interaction'
 
 
 const material = (color:number,roughness=.8) => new T.MeshStandardMaterial({color,roughness})
@@ -212,8 +215,11 @@ function makeMarketStreet() {
   mergeStaticMarket(group,[])
   return group
 }
-export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void) {
+export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void,
+  onActivate:(id:DiscoveryId)=>void,onProjection:(value:Projection)=>void) {
+  const rendererStart=performance.now()
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+  performance.measure('experience-renderer',{start:rendererStart,end:performance.now()})
   const coarse=matchMedia('(pointer: coarse)').matches
   renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.05:1.45))
   renderer.toneMapping=T.ACESFilmicToneMapping
@@ -223,15 +229,19 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   canvas.addEventListener('webglcontextlost',onLost,{once:true})
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(36,1,.034,36)
+  const interaction=attachWorldInteraction(host,camera,onActivate,onProjection)
   const key=new T.DirectionalLight(0xffe4bf,2.25)
   key.position.set(-3,6,4)
   const fill=new T.DirectionalLight(0xffd4ad,.78)
   fill.position.set(4,1,-3)
   scene.add(key,fill,new T.HemisphereLight(0xffeed8,0x745142,2.05))
+  const bookStart=performance.now()
   const {book,hinge}=makeBook()
+  performance.measure('experience-book-build',{start:bookStart,end:performance.now()})
   scene.add(book)
   let market:T.Group|undefined
   let street:T.Group|undefined
+  let annex:T.Group|undefined
   let cloth:T.Mesh[]=[]
   const soil = new T.MeshStandardMaterial({color:0x937158,roughness:.96,transparent:true,opacity:0,depthWrite:false})
   const ground = new T.Mesh(new T.PlaneGeometry(60,60),soil)
@@ -288,11 +298,21 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   const curve=(points:number[][])=>new T.CatmullRomCurve3(points.map(([x,y,z])=>new T.Vector3(x,y,z)))
   const route=curve(points)
   const interest=curve(targets)
+  const annexRoute=curve([
+    points[6],[.23,1.06,-1.16],[.30,1.19,-2.41],[.37,1.10,-4.05],
+    [.06,1.12,-5.40],[.02,1.13,-6.56],[.06,1.12,-7.60],[.10,1.12,-8.35],
+  ])
+  const annexInterest=curve([
+    targets[6],[.20,.93,-3.24],[.18,.99,-4.70],[.12,1.06,-5.70],
+    [.61,.95,-6.12],[-.59,.96,-7.60],[.09,1.02,-8.64],[.66,.96,-9.04],
+  ])
   const gaze=new T.Vector3()
+  const closer=new T.Vector3()
   const dusk=new T.Color(0x3c2921), sunlit=new T.Color(0xb59371)
   const atmosphere=dusk.clone()
   scene.background=atmosphere
   let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0
+  let inspection:WorldObject|undefined,inspectionMix=0,inspecting=false
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
   }
@@ -302,10 +322,20 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     const elapsed = lastDraw ? Math.min(240,now-lastDraw) : 16
     lastDraw=now
     current=Math.abs(current-desired)<.0008?desired:T.MathUtils.lerp(current,desired,1-Math.exp(-elapsed/(coarse?40:60)))
-    const open=cubic((current-.04)/.28)
-    const reveal=cubic((current-.15)/.22)
-    const enter=cubic((current-.30)/.32)
-    if(desired>.06)prepareStreet()
+    const marketProgress=Math.min(current/marketEnd,1)
+    const open=cubic((marketProgress-.04)/.28)
+    const reveal=cubic((marketProgress-.15)/.22)
+    const enter=cubic((marketProgress-.30)/.32)
+    if(desired>marketEnd*.06)prepareStreet()
+    if(desired>marketEnd && !annex){
+      const started=performance.now()
+      const extension=makeAnnex()
+      annex=extension.group
+      scene.add(annex)
+      interaction.load(extension.objects,extension.blockers)
+      performance.measure('experience-annex-build',{start:started,end:performance.now()})
+    }
+    if(annex)annex.visible=current>marketEnd
     hinge.rotation.z=-Math.PI*(1-open)
     hinge.position.y=.39*(1-open)
     if(market){
@@ -325,16 +355,34 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     scene.fog!.color.copy(atmosphere)
     book.position.x=-.55*(1-open)
     contact.position.x=-.3*(1-open)
-    route.getPoint(current,camera.position)
-    interest.getPoint(current,gaze)
+    if(current<=marketEnd){
+      route.getPoint(marketProgress,camera.position)
+      interest.getPoint(marketProgress,gaze)
+    }else{
+      const progress=(current-marketEnd)/(1-marketEnd)
+      annexRoute.getPoint(progress,camera.position)
+      annexInterest.getPoint(progress,gaze)
+    }
+    const targetMix=inspecting?1:0
+    inspectionMix=Math.abs(inspectionMix-targetMix)<.008?targetMix:T.MathUtils.lerp(inspectionMix,targetMix,1-Math.exp(-elapsed/55))
+    if(inspection&&inspectionMix){
+      gaze.lerp(inspection.anchor,inspectionMix*.82)
+      closer.subVectors(inspection.anchor,camera.position).multiplyScalar(inspectionMix*.13)
+      camera.position.add(closer)
+    }else if(!inspecting)inspection=undefined
     camera.fov=camera.aspect<.76?56:36
     camera.updateProjectionMatrix()
     camera.lookAt(gaze)
-    for(const [i,awning] of cloth.entries())awning.rotation.y=reveal*.19*Math.sin(current*21+i)
+    for(const [i,awning] of cloth.entries())awning.rotation.y=reveal*.19*Math.sin(marketProgress*21+i)
+    const renderStart=first?performance.now():0
     renderer.render(scene,camera)
+    interaction.project(current)
     canvas.dataset.progress=current.toFixed(3)
-    if(first){first=false;onFirstFrame()}
-    if(current!==desired)schedule()
+    if(first){
+      performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
+      first=false;onFirstFrame()
+    }
+    if(current!==desired||inspectionMix!==targetMix)schedule()
     else lastDraw=0
   }
   const resize=new ResizeObserver(()=>{
@@ -350,6 +398,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   const visibility=()=>schedule()
   document.addEventListener('visibilitychange',visibility)
   function dispose(){
+    interaction.dispose()
     resize.disconnect();observer.disconnect()
     cancelAnimationFrame(frame)
     document.removeEventListener('visibilitychange',visibility)
@@ -365,5 +414,10 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     if(!market)grounding.dispose()
     renderer.dispose();renderer.forceContextLoss();canvas.remove()
   }
-  return {update(next:number){desired=next;schedule()},dispose}
+  return {
+    update(next:number){if(!inspecting){desired=next;schedule()}},
+    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);schedule()},
+    restore(){inspecting=false;interaction.lock(false);schedule()},
+    dispose,
+  }
 }
