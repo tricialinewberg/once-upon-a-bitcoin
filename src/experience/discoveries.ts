@@ -1,10 +1,13 @@
 import type { Copy } from '../content'
 import { historyStart, historyStep } from './history-story'
 import { practicalPosition, practicalStep } from './practice-story'
+import { walletPosition, walletStart, walletStep } from './wallet-story'
+import { walletDiscoveries, type WalletDiscoveryId } from './WalletDiscovery'
 
-export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys'
+export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys' | WalletDiscoveryId
 
 export const discoveries = {
+  ...walletDiscoveries,
   receipts: {
     label:['Comparar recibos','Compare receipts'],
     title:['Duas formas de pagar','Two ways to pay'],
@@ -44,6 +47,12 @@ export const discoveries = {
 
 export function discoveryAt(progress:number): DiscoveryId|null {
   if(progress>=historyStart+.014 && progress<=historyStart+historyStep-.012)return 'archive'
+  if(progress>=walletStart){
+    const index=Math.floor((progress-walletStart)/walletStep)
+    const local=progress-walletPosition(index)
+    const ids: WalletDiscoveryId[]=['wallet','labels','backup','materials','incident','setup']
+    return local>.022&&local<.104?ids[index]??null:null
+  }
   const index=Math.floor((progress-practicalPosition(0))/practicalStep)
   const local=progress-practicalPosition(index)
   const ids: (DiscoveryId|null)[]=['receipts','ledger','issuance','coin','scale',null,'keys']

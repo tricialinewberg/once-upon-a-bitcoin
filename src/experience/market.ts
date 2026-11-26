@@ -6,6 +6,8 @@ import { attachWorldInteraction, type Projection, type WorldObject } from './wor
 import type { makeHistoryWorld } from './history-world'
 import type { makePracticeWorld } from './practice-world'
 import { practicalStart, practicalStep } from './practice-story'
+import { walletStart, walletStep, walletStory } from './wallet-story'
+import type { makeWalletWorld } from './wallet-world'
 
 const smooth = (t:number) => T.MathUtils.smoothstep(t,0,1)
 const firstStation=stationZ(0)
@@ -48,7 +50,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   contact.rotation.x=-Math.PI/2
   contact.position.y=-.075
   scene.add(contact)
-  const dusk=new T.Color(0x3c2921), archive=new T.Color(0x625040), digital=new T.Color(0x304747)
+  const dusk=new T.Color(0x3c2921), archive=new T.Color(0x625040), digital=new T.Color(0x304747), workbench=new T.Color(0x4d4137)
   const atmosphere=dusk.clone()
   const fog=new T.FogExp2(atmosphere,.105)
   scene.background=atmosphere
@@ -67,8 +69,10 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   let inspection:WorldObject|undefined,inspectionMix=0,inspecting=false
   let world:ReturnType<typeof makeHistoryWorld>|undefined
   let practice:ReturnType<typeof makePracticeWorld>|undefined
+  let wallet:ReturnType<typeof makeWalletWorld>|undefined
   let requested=false,disposed=false
   let practiceRequested=false
+  let walletRequested=false
 
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
@@ -94,6 +98,16 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
   }
+  function loadWallet(){
+    if(!world||!practice||walletRequested)return
+    const objects=world.objects
+    walletRequested=true
+    void import('./wallet-world').then(({makeWalletWorld})=>{
+      if(disposed)return
+      wallet=makeWalletWorld(scene,objects)
+      schedule()
+    }).catch(()=>{if(!disposed)onLost()})
+  }
   function draw(now:number) {
     frame=0
     if(document.hidden || !visible){lastDraw=0;return}
@@ -102,7 +116,8 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     current=Math.abs(current-desired)<.0008?desired:T.MathUtils.lerp(current,desired,1-Math.exp(-elapsed/(coarse?42:63)))
     if(desired>.018&&!first)loadHistory()
     if(desired>.976)loadPractice()
-    const view=world?practice?current:Math.min(current,1):Math.min(current,.105)
+    if(desired>walletStart-.032)loadWallet()
+    const view=world?practice?wallet?current:Math.min(current,walletStart):Math.min(current,1):Math.min(current,.105)
     const open=smooth((view-.009)/.077)
     hinge.rotation.z=-Math.PI*(1-open)
     hinge.position.y=.39*(1-open)
@@ -113,11 +128,13 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
 
     const historical=Math.max(0,(view-historyStart)/historyStep)
     const extension=Math.max(0,(view-practicalStart)/practicalStep)
+    const walletProgress=Math.max(0,(view-walletStart)/walletStep)
+    const walletIndex=Math.min(walletStory.length-1,Math.floor(walletProgress))
     // Keep the existing invitation pose, then travel to the first practical station.
     const entry=smooth((view-practicalStart)/.034)
-    const index=view<=practicalStart?Math.min(9,Math.floor(historical)):10+Math.min(6,Math.floor(extension))
-    const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):index>=10?Math.min(1,extension-(index-10)):historical-index
-    const moving=index===9||index===16?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
+    const index=view<=practicalStart?Math.min(9,Math.floor(historical)):view<=walletStart?10+Math.min(6,Math.floor(extension)):17+walletIndex
+    const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):index>=17?Math.min(1,walletProgress-walletIndex):index>=10?Math.min(1,extension-(index-10)):historical-index
+    const moving=index===9||index===16||index===16+walletStory.length?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
     if(view<=historyStart){
       openingRoute.getPoint(view/historyStart,camera.position)
       openingGaze.getPoint(view/historyStart,gaze)
@@ -132,13 +149,21 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
         position.lerpVectors(new T.Vector3(1.72-.48*.38,1.51+.48*.28,stationZ(9)+2.94),position,entry)
         target.lerpVectors(new T.Vector3(.49,1.06,stationZ(9)),target,entry)
       }
+      if(index===17){
+        const arrival=smooth((view-walletStart)/.045)
+        position.lerpVectors(new T.Vector3(1.72,1.51,stationZ(16)+2.31),position,arrival)
+        target.lerpVectors(new T.Vector3(-.49,1.06,stationZ(16)),target,arrival)
+      }
       camera.position.copy(position)
       gaze.copy(target)
     }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
+    atmosphere.lerp(workbench,smooth((view-walletStart)/.16))
     fog.color.copy(atmosphere)
     world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118&&index<=10)
-    practice?.show(Math.max(0,index-10+(moving>.48?1:0)),view>practicalStart)
+    practice?.show(Math.max(0,Math.min(6,index-10+(moving>.48?1:0))),view>practicalStart&&index<=17)
+    wallet?.show(Math.max(0,index-17+(moving>.48?1:0)),index>=17)
+    const animating=wallet?.animate(elapsed)
     const targetMix=inspecting?1:0
     inspectionMix=Math.abs(inspectionMix-targetMix)<.008?targetMix:T.MathUtils.lerp(inspectionMix,targetMix,1-Math.exp(-elapsed/55))
     if(inspection&&inspectionMix){
@@ -159,7 +184,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
       first=false;onFirstFrame()
     }
-    if(current!==desired||inspectionMix!==targetMix||(!requested&&desired>.018))schedule()
+    if(current!==desired||inspectionMix!==targetMix||animating||(!requested&&desired>.018))schedule()
     else lastDraw=0
   }
   const resize=new ResizeObserver(()=>{
@@ -195,9 +220,9 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   }
   return {
     update(next:number){if(!inspecting){desired=next;schedule()}},
-    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);schedule()},
+    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);wallet?.simulate(id,-1);schedule()},
     restore(){inspecting=false;interaction.lock(false);schedule()},
-    simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);schedule()},
+    simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);wallet?.simulate(id,value);schedule()},
     dispose,
   }
 }

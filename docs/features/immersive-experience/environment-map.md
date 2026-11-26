@@ -22,7 +22,11 @@ The camera follows one route from the opening book into Bitcoin’s history. Scr
 | Market and ledger | A hypothetical market marker changes height while the blockchain stays linked. | Live |
 | Community | A globe links symbolic peers across borders. Points are illustrative. | Live |
 | Custody | A key moves between a custodial safe and a personal wallet. The route ends at the introduction to a first wallet. | Live |
-| Workbench | Masked recovery card and paper/metal comparison. Practice restoration decisions with no secret input. | Planned |
+| Wallet cabinet | Service cabinet, mobile wallet and dedicated device compare trade-offs. | Live |
+| Key bench | Illustrated address, keys and masked card distinguish what can be shared. | Live |
+| Backup workbench | A masked plaque, paper and metal respond to private storage and redundancy choices. | Live |
+| Restoration | A damaged device, complete backup and replacement demonstrate consequences. | Live |
+| Workshop | An unbranded phone, masked card and six controls model conceptual wallet setup. | Live |
 | Practice counter | Generic wallet mockup, two fictional network paths and a receipt. Reuse the calculator and guided transfer semantics, with approved Bitkit links. | Planned |
 | Lookout | Suspicious messages, device safety, address verification and seven safe habits. Never link to a fictional attacker. | Planned |
 | Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the ten-point readiness check, eleven FAQs, invitation to the original chapters and localized credits. | Planned |

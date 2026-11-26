@@ -1,6 +1,6 @@
 # Além das Páginas · roteiro PT-BR
 
-As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A prática com carteira e o encerramento são roteiro para produção futura.
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira está em execução. Transações, segurança e o encerramento são roteiro para produção futura.
 
 ## Abertura
 
@@ -130,15 +130,47 @@ Na autocustódia você autoriza. Um bloqueio da corretora não impede movimenta�
 
 Se o aparelho falhar, um backup completo e uma carteira compatível podem restaurar o acesso. O próximo passo é entender sua primeira carteira. Você pode aprender e praticar sem comprar bitcoin.
 
-## Prática com carteira · planejada
+## Sua primeira carteira Bitcoin · em execução
 
-### workbench · O que deve sobreviver ao aparelho?
+### Escolher uma carteira
 
-Na bancada, há espaços vazios onde estariam palavras de recuperação. Muitas carteiras criam 12 ou 24. Quem as obtém pode conseguir mover os bitcoins. Se o aparelho e o backup forem perdidos, o acesso pode desaparecer de vez. Nunca dê as palavras a amigos, suporte, supostos especialistas ou promessas de recuperação.
+Uma carteira Bitcoin gerencia as chaves que autorizam transações. O bitcoin permanece registrado na rede. Em uma carteira custodial, o serviço controla as chaves. Em uma carteira de autocustódia, você autoriza e protege o acesso.
 
-Em carteiras BIP39, a carteira usa aleatoriedade segura, acrescenta uma verificação e produz palavras numa ordem necessária para recuperar o acesso. Alguns sistemas usam outros padrões ou precisam de mais dados e de uma carteira compatível. Deixe uma carteira confiável gerar as palavras. Evite inventá-las, buscá-las na internet ou pedi-las à IA.
+Uma carteira móvel facilita a prática e depende da segurança do celular. Um dispositivo dedicado isola as chaves e pode servir para guardar por mais tempo, com configuração e backup adequados. Procure controle das chaves, atualizações, documentação, recuperação clara e fontes oficiais.
 
-Anote todas na ordem, confira a escrita e guarde em local físico privado e protegido, separado do aparelho. Confira periodicamente suas condições. Evite fotos, prints, nuvem como Drive ou iCloud, mensagens, e-mail, notas, sites, IA e depender apenas da memória. Se alguém descobrir as palavras, considere a carteira comprometida. Em dispositivo confiável, crie uma nova carteira e deixe que ela gere novas palavras. Mova os fundos restantes quando puder fazer isso com segurança. Mudar só o PIN ou senha não basta.
+Trícia usa e recomenda a Bitkit com base na própria experiência. É um exemplo de carteira móvel de autocustódia, e você pode escolher outra. Na Bitkit, Savings corresponde à rede principal, e Spending usa Lightning. Consulte o guia oficial para saber quais backups cada saldo exige.
+
+### O que pode sair da carteira
+
+A chave privada autoriza movimentações. Dela se deriva uma chave pública, usada para verificar assinaturas. A carteira usa informações públicas para criar endereços de recebimento. A chave pública, o endereço e a chave privada têm funções diferentes.
+
+Você pode compartilhar um endereço de recebimento, em texto ou QR, com quem precisa pagar você. Considere a privacidade: endereços podem ser associados à atividade pública. Chaves privadas e palavras de recuperação ficam em segredo.
+
+### O que precisa sobreviver ao aparelho
+
+Muitas carteiras geram uma frase de recuperação para reconstruir as chaves. Quem tiver a frase pode conseguir movimentar os fundos. Algumas carteiras usam 12 ou 24 palavras, outras usam formatos diferentes ou exigem outros dados e software compatível.
+
+Em uma carteira BIP39, o software usa aleatoriedade segura, acrescenta uma verificação e representa os dados em palavras ordenadas. Deixe uma carteira confiável gerar o backup. Nunca invente palavras, procure uma frase online ou peça que uma IA a gere. Nem suporte, amigos ou supostos especialistas precisam da frase.
+
+### Papel, metal e lugar seguro
+
+Papel é acessível, mas pode sofrer com fogo, água ou desgaste. Metal adequado tende a resistir melhor. Registre o backup físico na ordem correta, confira a grafia, mantenha-o separado do aparelho em local privado e verifique seu estado periodicamente.
+
+Evite fotos, capturas de tela, nuvem, mensagens, e-mail, notas digitais, sites e IA. Não dependa apenas da memória. Uma cópia protegida em outro local pode reduzir o risco de perda, mas cada cópia exige proteção e cria outro ponto de exposição.
+
+### Quando o aparelho falha
+
+Se o celular for perdido ou danificado, um backup completo e uma carteira compatível podem restaurar o acesso. Se você perder o aparelho e o único backup, sem outra forma de acessar as chaves, a perda pode ser permanente.
+
+Se alguém viu suas palavras, trate a carteira como comprometida e aja prontamente. Em um aparelho confiável, deixe a nova carteira gerar novas palavras e mova os fundos restantes quando puder fazer isso com segurança. Alterar só o PIN ou a senha não protege as chaves expostas.
+
+### Uma primeira carteira de demonstração
+
+Escolha uma fonte oficial, entenda quem controla as chaves e conheça o processo de recuperação antes de usar uma carteira. A oficina aqui é fictícia. Você pode acompanhar cada etapa sem baixar nada e sem criar segredos.
+
+O importante agora é entender como preservar o acesso. Já podemos seguir para o próximo passo quando você quiser: aprender como o bitcoin chega a uma carteira e sai dela.
+
+## Transações e segurança · planejadas
 
 ### counter · Antes de confirmar
 

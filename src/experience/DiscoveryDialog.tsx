@@ -5,6 +5,7 @@ import { discoveries, type DiscoveryId } from './discoveries'
 import { Calculator } from '../interactions'
 import { models } from '../CustodyChapters'
 import { inline } from '../editorial'
+import { WalletDiscovery } from './WalletDiscovery'
 
 type Localize=(copy:Copy)=>string
 
@@ -125,7 +126,8 @@ export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang
       </div>
       <p>{t(discoveries[id].description)}</p>
       {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:id==='ledger'?<Ledger t={t} onState={onState}/>:
-        id==='coin'?<Calculator lang={lang} embedded/>:<Simulation id={id} t={t} onState={onState}/>}
+        id==='coin'?<Calculator lang={lang} embedded/>:id==='issuance'||id==='scale'||id==='keys'?
+          <Simulation id={id} t={t} onState={onState}/>:<WalletDiscovery id={id} lang={lang} onState={onState}/>}
     </div>
   </dialog>
 }

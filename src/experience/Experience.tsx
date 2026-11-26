@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
 import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
-import { experienceEnd, practical, practicalPosition, practicalStep } from './practice-story'
+import { practical, practicalPosition, practicalStep } from './practice-story'
+import { journeyEnd, walletPosition, walletStep, walletStory } from './wallet-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import type { mountMarket } from './market'
@@ -22,6 +23,9 @@ const beats:Beat[] = [
   ...invitation.map((line,index)=>({at:practiceStart+index*(1-practiceStart)/invitation.length,line})),
   ...practical.flatMap((section,index)=>section.lines.map((line,part)=>({
     at:practicalPosition(index)+part*practicalStep/section.lines.length,line,title:section.title,
+  }))),
+  ...walletStory.flatMap((section,index)=>section.lines.map((line,part)=>({
+    at:walletPosition(index)+part*walletStep/section.lines.length,line,title:section.title,
   }))),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
@@ -81,8 +85,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const bounds=element.getBoundingClientRect()
       const length=Math.max(1,element.offsetHeight-(host.current?.clientHeight ?? innerHeight))
       const next=Math.max(0,Math.min(1,-bounds.top/length))
-      const nextBeat=getBeat(next*experienceEnd)
-      const discovery=discoveryAt(next*experienceEnd)
+      const nextBeat=getBeat(next*journeyEnd)
+      const discovery=discoveryAt(next*journeyEnd)
       const end=next>=.985
       if(nextBeat!==cueRef.current.beat)stop.current()
       if(nextBeat!==cueRef.current.beat||discovery!==cueRef.current.discovery||end!==cueRef.current.end){
@@ -91,7 +95,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       }
       if(Math.abs(next-position.current)>.0001){
         position.current=next
-        director.current?.update(next*experienceEnd)
+        director.current?.update(next*journeyEnd)
       }
       if(progressBar.current)progressBar.current.value=Math.round(next*100)
     }
@@ -115,7 +119,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       void import('./market').then(({mountMarket})=>{
         if(!mounted)return
         const started=performance.now()
-        director.current=mountMarket(element,position.current*experienceEnd,()=>{
+        director.current=mountMarket(element,position.current*journeyEnd,()=>{
           if(!mounted)return
           director.current?.dispose()
           director.current=null
@@ -171,7 +175,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     window.scrollTo({top:0,behavior:'instant'})
   }
 
-  return <main id="main" ref={root} className="experience" style={{minHeight:`${100+1030*experienceEnd}svh`}} tabIndex={-1}>
+  return <main id="main" ref={root} className="experience" style={{minHeight:`${100+1030*journeyEnd}svh`}} tabIndex={-1}>
     <div className="experience-viewport" data-visual={reduced?'still':visual}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
@@ -225,6 +229,9 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
               </section>)}
               {invitation.map(line=><p key={line[0]}>{t(line)}</p>)}
               {practical.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
+                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+              </section>)}
+              {walletStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
                 {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
               </section>)}
             </div>

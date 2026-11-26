@@ -1,6 +1,6 @@
 # Beyond the Pages · English script
 
-These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. Wallet practice and the ending are scripted for future implementation.
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop is live. Transactions, security and the ending are scripted for future implementation.
 
 ## Opening
 
@@ -130,15 +130,47 @@ In self-custody, you authorize transactions. An exchange freeze cannot stop you 
 
 If the device fails, a complete backup and a compatible wallet may restore access. The next step is understanding your first wallet. You can learn and practice without buying bitcoin.
 
-## Further wallet practice · planned
+## Your first Bitcoin wallet · live
 
-### workbench · What must outlast the phone?
+### Choosing a wallet
 
-The bench holds blank spots where recovery words would go. Many wallets create 12 or 24 words. Whoever obtains them may be able to move the funds. Losing both the device and the backup can lock you out permanently. Never share words with friends, support, supposed experts or people promising recovery.
+A Bitcoin wallet manages the keys that authorize transactions. Bitcoin remains recorded on the network. With a custodial wallet, the service controls the keys. With self-custody, you authorize transactions and protect access.
 
-A BIP39 wallet uses secure randomness, adds a checksum and produces words in the order needed for recovery. Other wallets use other standards or may need more backup data and a compatible wallet. Let a trusted wallet generate the words. Avoid inventing them, looking them up online or asking AI to create them.
+A mobile wallet is convenient for practice and relies on phone security. A dedicated device isolates the keys and may suit longer-term storage with proper setup and backup. Look for key control, updates, documentation, clear recovery and official sources.
 
-Record every word in order and check the spelling. Keep the physical backup separate from the device, privately and safely, and periodically inspect it. Avoid photos, screenshots, cloud storage such as Drive or iCloud, messages, email, notes, websites, AI and relying on memory alone. If someone discovers your words, treat the wallet as compromised. On a trusted device, create a new wallet and let it generate new words. Move remaining funds when you can safely do so. Changing only the password or PIN is insufficient.
+Trícia uses Bitkit and recommends it based on her own experience. It is an example of a mobile self-custody wallet, and you can choose another. In Bitkit, Savings is on the main network and Spending uses Lightning. Consult its official guide for the backups each balance requires.
+
+### What can leave the wallet
+
+A private key authorizes spending. A public key is derived from it and can verify signatures. A wallet uses public information to create receiving addresses. The public key, address and private key serve different purposes.
+
+You can share a receiving address, as text or a QR code, with the person paying you. Consider privacy because addresses can be linked to public activity. Keep private keys and recovery words secret.
+
+### What must outlast the device
+
+Many wallets generate a recovery phrase that can reconstruct the keys. Anyone who obtains it may be able to move the funds. Some wallets use 12 or 24 words. Others use different formats or need additional data and compatible software.
+
+A BIP39 wallet uses secure randomness, adds a checksum and represents the data as ordered words. Let a trusted wallet generate the backup. Never invent words, find a phrase online or ask AI to generate one. Support, friends and supposed experts do not need the phrase.
+
+### Paper, metal and a protected place
+
+Paper is accessible but can suffer from fire, water or wear. Suitable metal tends to withstand these conditions better. Record the physical backup in order, check the spelling, keep it separate from the device in a private location and inspect its condition periodically.
+
+Avoid photos, screenshots, cloud storage, messages, email, digital notes, websites and AI. Do not rely on memory alone. A protected copy in a separate location can reduce loss risk, but every copy needs protection and adds another point of exposure.
+
+### When a device fails
+
+If a phone is lost or damaged, a complete backup and compatible wallet may restore access. If you lose the device and the only backup with no other way to reach the keys, the loss may be permanent.
+
+If someone saw your words, treat the wallet as compromised and act promptly. On a trusted device, let a new wallet generate new words and move any remaining funds when you can do so safely. Changing the PIN or password alone leaves the exposed keys at risk.
+
+### A first demo wallet
+
+Choose an official source, understand who controls the keys and learn how recovery works before using a wallet. This workshop is fictional. You can explore each step without downloading anything or creating secrets.
+
+What matters now is understanding how to preserve access. When you are ready, the next step is learning how bitcoin reaches and leaves a wallet.
+
+## Transactions and security · planned
 
 ### counter · Before you confirm
 
