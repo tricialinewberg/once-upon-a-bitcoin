@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
-import { scenes } from './story'
+import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
-import { discoveries, discoveryAt, marketEnd, type DiscoveryId } from './discoveries'
+import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import type { mountMarket } from './market'
 import type { Projection } from './world-interaction'
 import './experience.css'
@@ -12,23 +12,13 @@ import './experience.css'
 type Director = ReturnType<typeof mountMarket>
 type Visual = 'loading' | 'ready' | 'fallback'
 const reducedQuery = '(prefers-reduced-motion: reduce)'
-type Beat = {at:number;scene:number;line:number;caption:Copy}
-const marketBeats:Beat[] = [
-  {at:0,scene:0,line:0,caption:['Era uma vez…','Once upon a time…']},
-  {at:.26,scene:0,line:1,caption:['Duas bancas. Uma pergunta.','Two stalls. One question.']},
-  {at:.49,scene:1,line:0,caption:['Você tem pão. A outra banca tem tecido.','You have bread. The other stall has cloth.']},
-  {at:.68,scene:1,line:1,caption:['E se a outra pessoa quiser algo diferente?','What if the other person wants something else?']},
-  {at:.86,scene:1,line:2,caption:['Algo aceito por mais pessoas pode facilitar a troca.','Something more people accept can make exchange easier.']},
-]
+type Beat = {at:number;line:Copy;event?:typeof history[number]}
 const beats:Beat[] = [
-  ...marketBeats.map(beat=>({...beat,at:beat.at*marketEnd})),
-  {at:.80,scene:2,line:0,caption:['O Pix transfere reais. Bitcoin tem unidade e rede próprias.','Pix transfers reais. Bitcoin has its own unit and network.']},
-  {at:.858,scene:2,line:1,caption:['Valor, taxas e acesso também importam.','Price, fees and access also matter.']},
-  {at:.904,scene:3,line:0,caption:['Uma proposta em 2008. Um registro público em 2009.','A proposal in 2008. A public record in 2009.']},
-  {at:.94,scene:3,line:1,caption:['O fechamento de uma empresa não encerra a rede.','A company can close while the network continues.']},
-  {at:.955,scene:4,line:0,caption:['Nós conferem as regras. Mineradores propõem blocos.','Nodes check rules. Miners propose blocks.']},
-  {at:.973,scene:4,line:1,caption:['A carteira gerencia chaves. A rede guarda o registro.','The wallet manages keys. The network holds the record.']},
-  {at:.99,scene:4,line:2,caption:['Backup completo e carteira compatível ajudam a recuperar acesso.','A complete backup and compatible wallet can restore access.']},
+  ...opening.map((line,index)=>({at:index*historyStart/opening.length,line})),
+  ...history.flatMap((event,index)=>event.narration.map((line,part)=>({
+    at:historyPosition(index)+part*historyStep/event.narration.length,line,event,
+  }))),
+  ...invitation.map((line,index)=>({at:practiceStart+index*(1-practiceStart)/invitation.length,line})),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
 
@@ -54,7 +44,6 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const stop = useRef(speech.stop)
   stop.current = speech.stop
   const playback = speech.status==='playing' || speech.status==='paused'
-  const voiceActive = playback || speech.status==='complete'
   const ready = !reduced && visual==='ready'
   const activate=useRef(openDiscovery)
   activate.current=openDiscovery
@@ -90,7 +79,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const next=Math.max(0,Math.min(1,-bounds.top/length))
       const nextBeat=getBeat(next)
       const discovery=discoveryAt(next)
-      const end=next>=.99
+      const end=next>=.985
       if(nextBeat!==cueRef.current.beat)stop.current()
       if(nextBeat!==cueRef.current.beat||discovery!==cueRef.current.discovery||end!==cueRef.current.end){
         cueRef.current={beat:nextBeat,discovery,end}
@@ -143,8 +132,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   },[reduced])
 
   const title=t(['Além das Páginas','Beyond the Pages'])
-  const currentLine=t(scenes[beat.scene].narration[beat.line])
-  const prologue=beat===beats[0]
+  const currentLine=t(beat.line)
+  const prologue=beat.at<historyStart
   function openDiscovery(id:DiscoveryId,invoker:HTMLElement|null){
     if(saved.current||cueRef.current.discovery!==id)return
     saved.current={position:position.current,scroll:window.scrollY,height:root.current?.offsetHeight??0,viewport:host.current?.clientHeight??innerHeight,invoker}
@@ -182,7 +171,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     <div className="experience-viewport" data-visual={reduced?'still':visual}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
-        <img src={prologue?'/hero-closed.webp':'/experience-market.webp'} alt="" width="1344" height="646" />
+        {prologue?<img src="/hero-closed.webp" alt="" width="1344" height="646" />:beat.event&&
+          <div className="experience-reading-title"><span>{beat.event.year}</span><strong>{t(beat.event.title)}</strong></div>}
       </div>}
       <div className="experience-top">
         <span className="experience-brand">once upon a <strong>bitcoin.</strong></span>
@@ -192,7 +182,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           <Link className="experience-control" to="/chapter/1">{t(['Sair','Exit'])}<span aria-hidden="true"> ↗</span></Link>
         </div>
       </div>
-      <div className={prologue?'experience-title':'sr-only'}>
+      <div className={beat===beats[0]?'experience-title':'sr-only'}>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
       </div>
       {cue.discovery&&<button ref={marker} type="button" className="experience-discovery" data-discovery={cue.discovery}
@@ -201,10 +191,10 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         <span aria-hidden="true">◈</span>{t(discoveries[cue.discovery].label)}
       </button>}
       <div className="experience-bottom">
-        {captions&&<p className="experience-caption" aria-label={t(['Legenda','Caption'])}>{voiceActive?currentLine:t(beat.caption)}</p>}
+        {captions&&<p className="experience-caption">{beat.event&&<span className="experience-caption-year">{beat.event.year}</span>}{currentLine}</p>}
         <p className="experience-status" role="status">{speech.status==='unavailable'?t(['Voz local indisponível. A transcrição está disponível.','Local voice unavailable. The transcript is available.']):
           speech.status==='error'?t(['Não foi possível reproduzir a narração.','Narration could not play.']):
-          reduced||visual==='fallback'?t(['Versão ilustrada','Illustrated version']):
+          reduced||visual==='fallback'?t(['Versão de leitura','Reading mode']):
           visual==='loading'?t(['Preparando a cena…','Preparing the scene…']):''}</p>
         <div className="experience-dock">
           <div className="experience-actions">
@@ -220,13 +210,20 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           <details className="experience-transcript">
             <summary className="experience-control">{t(['Transcrição','Transcript'])}</summary>
             <div className="experience-transcript-copy">
-              <p>{t(['Uma história educativa sobre trocas, sem transações reais.','An educational story about exchange, with no real transactions.'])}</p>
-              {scenes.map(scene=><section key={scene.title[0]}><h2>{t(scene.title)}</h2><p>{t(scene.description)}</p>{scene.narration.map(line=><p key={line[0]}>{t(line)}</p>)}</section>)}
+              <p>{t(['A história do Bitcoin e o convite à prática. Nenhuma transação real.','The story of Bitcoin and an invitation to practice. No real transactions.'])}</p>
+              {opening.map(line=><p key={line[0]}>{t(line)}</p>)}
+              {history.map(event=><section key={event.year}>
+                <h2>{event.year} · {t(event.title)}</h2>
+                {event.narration.map(line=><p key={line[0]}>{t(line)}</p>)}
+                <p><a href={event.source[1]} target="_blank" rel="noreferrer">{event.source[0]}</a></p>
+                {event.year===2009&&<p><a href={earlyEconomySource[1]} target="_blank" rel="noreferrer">{earlyEconomySource[0]}</a></p>}
+              </section>)}
+              {invitation.map(line=><p key={line[0]}>{t(line)}</p>)}
             </div>
           </details>
         </div>
-        <progress ref={progressBar} max={100} defaultValue={0} aria-label={t(['Progresso da experiência','Experience progress'])} />
-        <span className="experience-scroll-hint">{cue.end?t(['Fim da passagem','End of passage']):t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></span>
+        <progress ref={progressBar} max={100} value={0} aria-label={t(['Progresso da experiência','Experience progress'])} />
+        <span className="experience-scroll-hint">{cue.end?<Link to="/chapter/1">{t(['Explore os capítulos','Explore the chapters'])}</Link>:<>{t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></>}</span>
       </div>
     </div>
     {selected&&<DiscoveryDialog id={selected} lang={lang} onDismiss={dismissDiscovery}/>}

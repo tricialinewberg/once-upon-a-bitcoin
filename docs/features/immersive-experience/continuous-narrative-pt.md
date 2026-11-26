@@ -1,22 +1,94 @@
 # Além das Páginas · roteiro PT-BR
 
-Este é o texto proposto para a narração opcional e para a leitura silenciosa. Os nomes em código são marcas de produção. A passagem é contínua, com texto e legendas acessíveis no mesmo percurso. Nenhum objeto precisa ser aberto para acompanhar a história. Consulte a [cobertura](content-coverage.md) e o [mapa de ambientes](environment-map.md).
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e o convite estão no ar localmente. As práticas e o encerramento são roteiro para produção futura.
 
-## Percurso principal
+## Abertura
 
-### market · A troca que ainda não aconteceu
+Era uma vez um mundo em que as pessoas precisavam encontrar maneiras de trocar aquilo que tinham por aquilo de que necessitavam.
 
-Era uma vez uma pessoa que chegou ao mercado com pão e precisava de tecido. A vendedora de tecido queria um recipiente. O pão continuava bom, mas os dois desejos não se encontraram. Em lugares e épocas diferentes, trocas diretas, presentes, crédito e dinheiro conviveram de muitas maneiras. Algo aceito por mais pessoas pode facilitar uma troca.
+Em diferentes lugares e épocas, surgiram diversas formas de representar e transferir valor.
 
-A praça dá lugar a um balcão de pagamentos. O Pix transfere reais entre contas, principalmente no Brasil. O Bitcoin tem sua própria unidade e sua própria rede. Ambos podem funcionar de madrugada ou num feriado. Ao guardar e movimentar bitcoin, considere o preço, as taxas e como proteger seu acesso.
+O dinheiro mudou. As sociedades mudaram. A tecnologia também.
 
-### archive · Uma proposta no papel
+Até que, em 2008, uma nova proposta surgiu: seria possível criar dinheiro digital sem depender de uma autoridade central?
 
-O recibo se torna uma folha de 2008. Nela, Satoshi Nakamoto propôs pagamentos eletrônicos diretamente entre pessoas, verificáveis sem uma instituição financeira. Em 3 de janeiro de 2009, o bloco gênese abriu o registro público. A proposta juntou criptografia, computadores independentes e prova de trabalho. Bitcoin pertence à categoria das criptomoedas e tem uma história, uma rede e regras próprias. Outros criptoativos podem ter objetivos, emissão e segurança diferentes.
+Essa ideia recebeu um nome: Bitcoin.
 
-Mais adiante, um balcão apaga suas luzes. Em 2022, a FTX e outras empresas entraram em colapso. As perdas e os bloqueios aconteceram nas plataformas. A rede Bitcoin seguiu funcionando. A diferença entre uma empresa e a rede vai importar quando chegarmos à chave.
+## História em movimento
 
-### network · O registro que atravessa a praça
+### 2008 · A ideia nasce
+
+Satoshi Nakamoto publica o whitepaper do Bitcoin, uma proposta de pagamentos eletrônicos diretamente entre pessoas. O documento descreve as regras que permitiriam verificar pagamentos sem depender de uma instituição financeira.
+
+A proposta reuniu criptografia, uma rede descentralizada e prova de trabalho para verificar pagamentos sem uma autoridade central.
+
+[Bitcoin white paper](https://bitcoin.org/bitcoin.pdf)
+
+### 2009 · A rede começa a funcionar
+
+Em 3 de janeiro, é minerado o primeiro bloco, chamado bloco gênese. Ele se torna o ponto de partida do registro público que a rede de computadores passa a manter.
+
+Os primeiros participantes mineravam com computadores pessoais. No início de 2009, ainda não havia um preço de mercado estabelecido. No fim daquele ano, o New Liberty Standard publicou estimativas de câmbio baseadas no custo da eletricidade.
+
+[Genesis block](https://mempool.space/block/0)
+
+[Primeiras estimativas de câmbio](https://nakamotoinstitute.org/library/on-the-origins-of-bitcoin/)
+
+### 2010 · Duas pizzas entram para a história
+
+Em 22 de maio, Laszlo Hanyecz confirma que trocou 10.000 bitcoins por duas pizzas. A compra mostrou que o bitcoin poderia servir como meio de troca por bens do dia a dia. Comunidades de vários países celebram o Bitcoin Pizza Day com encontros e pizzas.
+
+[Laszlo Hanyecz · BitcoinTalk](https://bitcointalk.org/index.php?topic=137.0)
+
+### 2012 · O primeiro halving
+
+Em 28 de novembro, no bloco 210.000, a emissão de novos bitcoins por bloco cai de 50 para 25 BTC. As regras da rede reduzem essa emissão pela metade a cada 210.000 blocos, aproximadamente a cada quatro anos.
+
+[Block 210,000](https://mempool.space/block/210000)
+
+### 2017 · Bitcoin ganha visibilidade
+
+O preço se aproxima de US$ 20 mil, atraindo a atenção de um público maior. O aumento da demanda por espaço nos blocos também põe em evidência debates sobre capacidade e taxas de transação.
+
+[CoinGecko · Bitcoin price history](https://www.coingecko.com/research/publications/bitcoin-price-history)
+
+### 2018 · Uma lição sobre volatilidade
+
+Após a forte alta de 2017, o preço cai intensamente. Mesmo com uma oferta limitada, a demanda pode diminuir e o preço pode cair por períodos prolongados.
+
+[CoinGecko · Bitcoin price history](https://www.coingecko.com/research/publications/bitcoin-price-history)
+
+### 2021 · Bitcoin ganha novos espaços
+
+Em 2021, El Salvador se torna o primeiro país a adotar o Bitcoin como moeda de curso legal. Esse marco descreve o regime aprovado naquele ano.
+
+[IMF · El Salvador, 2021 Article IV consultation](https://www.imf.org/en/News/Articles/2022/01/25/pr2213-el-salvador-imf-executive-board-concludes-2021-article-iv-consultation)
+
+### 2022 · A importância da autocustódia
+
+A FTX e outras empresas entram em colapso, expondo o risco de depender de intermediários para guardar ativos. As perdas e bloqueios de saques ocorreram nas plataformas. A rede Bitcoin continuou operando.
+
+[U.S. Department of Justice · FTX case](https://www.justice.gov/opa/pr/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes)
+
+### 2024 · O quarto halving
+
+Em abril de 2024, ocorreu o quarto halving do Bitcoin. A recompensa de novos bitcoins por bloco foi reduzida de 6,25 BTC para 3,125 BTC. Esse acontecimento reforça como as regras de emissão da rede são conhecidas antecipadamente e independem das decisões de uma autoridade central.
+
+[Block 840,000](https://mempool.space/block/840000)
+
+## Convite à prática
+
+Agora que você conhece a história do Bitcoin...
+
+Que tal fazer parte dela?
+
+Vamos descobrir como tudo isso funciona na prática.
+
+## Percurso prático planejado
+
+No balcão de prática, o Pix movimenta reais entre contas, principalmente no Brasil. Bitcoin tem unidade e rede próprias. Os dois funcionam continuamente. Ao usar bitcoin, considere as oscilações de preço, as taxas e como proteger seu acesso. Bitcoin é uma criptomoeda com história, rede e regras próprias. Outros criptoativos podem ter objetivos, emissão e segurança diferentes.
+
+### network · Um registro compartilhado entre pares
 
 A folha se abre e revela computadores em diferentes lugares. Eles seguem regras compartilhadas, sem uma empresa responsável por todo o sistema. Bitcoin é dinheiro digital que pode ser enviado, recebido e guardado sem banco central. Nós independentes recebem e compartilham dados e verificam registros e regras. Mineradores usam computação e energia para propor novos blocos. Os blocos ligados formam um registro público de transações confirmadas e ajudam a evitar gasto duplo.
 
@@ -44,7 +116,7 @@ Anote todas na ordem, confira a escrita e guarde em local físico privado e prot
 
 ### counter · Antes de confirmar
 
-De volta ao balcão, compare uma carteira mobile, útil na prática cotidiana e dependente da segurança do aparelho, com um dispositivo dedicado que isola as chaves e pode ajudar no armazenamento de longo prazo quando configurado e respaldado corretamente. Procure controle das chaves, documentação, atualizações, recuperação clara e canais oficiais. No exemplo Bitkit, Reserva representa rede principal e Pagamentos usa Lightning. Saldos Lightning podem exigir backup específico. Siga a ajuda e a recuperação oficiais.
+No balcão de prática, compare uma carteira mobile, útil na prática cotidiana e dependente da segurança do aparelho, com um dispositivo dedicado que isola as chaves e pode ajudar no armazenamento de longo prazo quando configurado e respaldado corretamente. Procure controle das chaves, documentação, atualizações, recuperação clara e canais oficiais. No exemplo Bitkit, Reserva representa rede principal e Pagamentos usa Lightning. Saldos Lightning podem exigir backup específico. Siga a ajuda e a recuperação oficiais.
 
 Para receber na rede principal, abra a carteira, selecione receber, copie o endereço ou mostre o QR, confira endereço e rede e acompanhe a confirmação. Você não precisa entregar suas palavras. Para enviar, abra enviar, indique destino e valor, confira a taxa e revise endereço, rede e quantia antes de autorizar. Uma transação confirmada não tem estorno como alguns pagamentos bancários. Um envio errado pode não voltar.
 
@@ -56,18 +128,110 @@ Uma mensagem aparece oferecendo lucro garantido ou bitcoin em dobro. Outra finge
 
 Atualize os apps, proteja o celular com senha e não divulgue seu saldo. Confira o destino e faça um teste pequeno antes de um envio maior. Proteja o backup físico e, quando possível, use novos endereços de recebimento para dificultar a associação pública dos pagamentos.
 
-### return · O livro continua aberto
+## Retorno e créditos
 
-A praça encontra de novo a borda da página. Você pode voltar a qualquer trecho, consultar respostas ou marcar o que já compreendeu. O checklist é uma revisão pessoal. Conhecimento cresce em etapas. Aprenda, pratique, proteja e continue no seu ritmo.
+A câmera recua, o livro se fecha e a chave permanece.
 
-Aqui tudo é educativo. Nenhuma carteira é conectada, nenhum segredo é pedido e nenhuma transação é feita. O percurso não oferece aconselhamento financeiro personalizado.
+E agora? Você já se sente preparado para ter sua primeira carteira de Bitcoin?
 
-## Descobertas opcionais
+Espero que esta jornada tenha ajudado você a compreender que o primeiro passo não precisa ser comprar Bitcoin. Pode ser simplesmente aprender.
 
-São introduções para painéis curtos. Os detalhes e o feedback bilíngue de cada ação são definidos na [matriz](content-coverage.md) e no [inventário de interações](interaction-inventory.md).
+Knowledge is the key.
 
-- **Recibos e arquivo.** Compare as duas formas de pagamento e examine os nove registros datados. O de El Salvador descreve o que foi aprovado em 2021.
-- **Registro e moeda.** Acompanhe uma transação fictícia entre nós e experimente converter sats. O resultado é uma unidade; a balança explica risco sem cotação.
-- **Chaves e backup.** Alterne quem autoriza. Compare papel, metal e riscos de cópias e ensaie a perda de um aparelho. O cartão tem espaços mascarados.
-- **Telefone e balcão.** Conheça o exemplo da autora e pratique receber, enviar e revisar taxas com dados fictícios. O endereço é deliberadamente inválido.
-- **Mensagem e caderno.** Responda a um caso de falso suporte, reveja os hábitos e consulte dúvidas ou a autoavaliação. Nenhuma escolha libera o caminho.
+Idealizado, projetado e desenvolvido por Trícia Linewberg.
+
+Product Designer · UX/UI Designer
+
+Se ainda não conhece o percurso original, explore os capítulos originais.
+
+[Portfolio](https://tricia-linewberg-portfolio.vercel.app/)
+
+## Texto complementar por objetivo
+
+Texto para integrar progressivamente às cenas e ações indicadas na [matriz](content-coverage.md).
+
+- **C01-01** Bitcoin é dinheiro digital para enviar, receber e guardar valor, sem banco central ou empresa que controle toda a rede mundial.
+- **C01-02** Pix transfere reais entre contas; Bitcoin tem unidade e rede próprias.
+- **C01-03** Pix depende de instituição e conta identificada; a rede Bitcoin não exige conta bancária, CPF ou cadastro pessoal.
+- **C01-04** Pix funciona principalmente no Brasil e permite pagamentos em segundos; Bitcoin é global e permite controlar as próprias chaves. Ambos funcionam continuamente.
+- **C01-05** Carteira própria permite guardar e enviar sem autorização de banco ou corretora, inclusive entre países, sem depender da rede bancária tradicional.
+- **C01-06** Carteira própria não exige nome, CPF ou endereço à rede; serviços de compra podem pedir identificação. Registros na rede principal são públicos e rastreáveis.
+- **C01-07** Preço oscila, transferências podem ter taxas e você precisa proteger o acesso.
+- **C01-08** Criptografia, rede descentralizada e prova de trabalho permitem verificar sem autoridade central.
+- **C01-09** Transações agrupadas em blocos ligados formam um registro público que ajuda a evitar gasto duplo.
+- **C01-10** Satoshi Nakamoto publica a proposta de pagamentos eletrônicos pessoa a pessoa, verificáveis sem instituição financeira.
+- **C01-11** Em 3 de janeiro, o bloco gênese inicia o registro público da rede.
+- **C01-12** Em 22 de maio, Laszlo Hanyecz confirma 10.000 BTC por duas pizzas; comunidades lembram o Bitcoin Pizza Day.
+- **C01-13** Em 28 de novembro, bloco 210.000: emissão cai de 50 para 25 BTC por bloco.
+- **C01-14** Preço se aproxima de US$ 20 mil; demanda por espaço em blocos destaca debates sobre capacidade e taxas.
+- **C01-15** Após a alta de 2017, o preço caiu intensamente. Mesmo com oferta limitada, a demanda pode diminuir e o preço pode cair por períodos prolongados.
+- **C01-16** El Salvador se torna o primeiro país a adotar Bitcoin como moeda de curso legal em 2021; o marco refere-se ao regime daquele ano.
+- **C01-17** Colapsos como o da FTX causaram perdas e bloqueios nas plataformas; a rede continuou operando.
+- **C01-18** Em abril, no bloco 840.000, a nova emissão cai de 6,25 para 3,125 BTC por bloco.
+- **C01-19** Oferta limitada, verificação descentralizada, controle de chaves e alcance global. Mineração emite BTC; a emissão por bloco cai a cada 210.000 blocos, cerca de quatro anos. Escassez não garante alta.
+- **C01-20** Bitcoin pertence à categoria das criptomoedas e tem rede, história e regras próprias; outros ativos têm objetivos, emissão e segurança diferentes.
+- **C02-01** Limite aproximado de 21 milhões de BTC; regras de mineração e halving conhecidas.
+- **C02-02** 1 BTC = 100.000.000 satoshis. É divisível como reais em centavos; mínimos dependem do serviço e das taxas.
+- **C02-03** Inteiro de 0 a 2.100.000.000.000.000 sats; presets 1.000, 10.000, 100.000, 1.000.000; BTC com oito casas e validação. Conversão de unidade, não cotação.
+- **C02-04** Oferta, procura, economia e expectativas afetam o preço; ele pode mudar depressa. Queda não implica falha; a rede pode seguir registrando transações.
+- **C02-05** Medo e euforia apressam decisões; tempo e histórico não garantem ganhos. HODL é guardar por longo prazo, não recomendação nem promessa.
+- **C02-06** Entenda o que compra; não use dinheiro de despesas essenciais; conheça os riscos; evite agir por medo, pressão ou euforia; rejeite lucro garantido.
+- **C03-01** Nós independentes recebem e compartilham dados e conferem regras; mineradores usam computação e energia para propor blocos. Blockchain registra transações confirmadas em blocos.
+- **C03-02** Bitcoin fica registrado na rede; a carteira gerencia chaves, não guarda moedas no celular. Se o aparelho quebrar, backup completo e carteira compatível podem restaurar acesso.
+- **C03-03** Corretora guarda chaves e autoriza saques; bloqueio deixa você dependente dela. Na autocustódia você autoriza, e bloqueio de uma corretora não afeta fundos já sob seu controle.
+- **C03-04** Corretora pode ajudar a comprar e vender; riscos incluem invasão, falência, bloqueio e perda da conta. Proteja a conta. Na autocustódia cuide das chaves, backup, golpes e revisão de transações.
+- **C03-05** Endereço em texto ou QR pode ser compartilhado para receber, com cuidado de privacidade. Chave privada autoriza e palavras recuperam muitas carteiras; ambas são secretas.
+- **C04-01** Muitas carteiras geram 12 ou 24 palavras. Quem as obtém pode recuperar chaves e movimentar fundos; perder backup e acesso pode ser permanente. Cartão didático tem 12 espaços mascarados.
+- **C04-02** Nunca compartilhe palavras com suporte, amigos, supostos especialistas ou quem promete recuperação.
+- **C04-03** Carteira gera com segurança. BIP39 usa aleatoriedade, verificação e palavras em ordem. Existem outros padrões; pode haver dados adicionais e exigência de carteira compatível.
+- **C04-04** Não invente palavras, copie listas da internet ou peça à IA que as gere.
+- **C04-05** Papel é acessível e vulnerável a água, fogo, desgaste e perda; metal pode resistir melhor a fogo e umidade.
+- **C04-06** Anote todas na ordem, confira escrita, separe do aparelho, guarde em local privado e protegido e confira as condições periodicamente.
+- **C04-07** Evite fotos, prints, Drive/iCloud, WhatsApp/e-mail, notas, sites/IA e depender só da memória.
+- **C04-08** Cópia extra reduz risco de perda ou destruição, mas acrescenta outro lugar a proteger.
+- **C04-09** Considere comprometida; use aparelho confiável, crie nova carteira que gere novas palavras, transfira os fundos restantes quando for seguro. Trocar PIN ou senha não resolve.
+- **C04-10** Foto pode ser acessada/sincronizada; nuvem pode expor conta; local físico privado e protegido reduz exposição online.
+- **C04-11** Backup correto e carteira compatível podem permitir recuperação; se estava só no celular e não há outro acesso às chaves, fundos podem ficar inacessíveis permanentemente.
+- **C05-01** Mobile conectada favorece prática, pequeno uso e exige segurança do aparelho. Hardware isola chaves e pode servir ao longo prazo com configuração e backup corretos. Confira controle, documentação, atualizações, recuperação e canal oficial.
+- **C05-02** Bitkit é preferência pessoal da autora pela interface e experiência. É móvel, autocustodial, Android/iOS, código aberto, com Lightning e funções guardar, receber e enviar. Há outras escolhas; consulte fonte oficial.
+- **C05-03** Baixe pelo site oficial; crie no app; anote 12 palavras em ordem e em privado; confira o backup seguindo o app; proteja acesso ao app e celular; explore receber, enviar e saldo sem pressa e sem comprar BTC para começar.
+- **C05-04** Savings/Reserva é rede principal, Spending/Pagamentos é Lightning. Backup Lightning tem requisitos próprios; 12 palavras não garantem recuperar todos os saldos. Use ajuda e guia de recuperação oficiais.
+- **C05-05** Abra a carteira, selecione receber na rede principal, copie endereço ou mostre QR, confira endereço e rede, acompanhe a confirmação. Não revele as palavras.
+- **C05-06** Receba de pessoa, serviço prestado ou serviço de compra. Confira saque pela rede correta para carteira própria e custos; teste pequeno considerando taxas.
+- **C05-07** Abra enviar, informe destino, valor, confira taxa, revise endereço/rede/valor e autorize só se correto.
+- **C05-08** Transação confirmada não tem estorno como alguns pagamentos bancários; erro de destinatário pode ser irreversível.
+- **C05-09** Taxa incentiva inclusão pelos mineradores; depende de tamanho em dados e demanda, não só do valor. Muitas carteiras sugerem taxa, confira antes de autorizar.
+- **C05-10** Média de aproximadamente dez minutos por bloco não é prazo da transação; rede, taxa e outros fatores mudam o tempo.
+- **C05-11** Quantia inteira positiva em sats; 1–50 sat/vB, presets 1/5/20, base fictícia 140 vB; taxa = 140 × taxa por vB; total = valor + taxa. Valores hipotéticos, sem taxa atual ou recomendação.
+- **C06-01** Ninguém garante preço futuro. Desconfie de quem pede BTC em troca de quantidade maior.
+- **C06-02** Suporte legítimo não pede palavras; baixe de canal oficial, não pelo primeiro resultado; não envie dinheiro ou segredos sob pressão.
+- **C06-03** Contato desconhecido pede 12 palavras para proteger saldo. Compartilhar tudo ou parte é inseguro; encerre e procure suporte oficial por conta própria. Preservar feedback textual e opção de tentar novamente.
+- **C06-04** Mantenha aplicativos atualizados para corrigir falhas que podem comprometer a carteira.
+- **C06-05** Proteja o celular com senha para acrescentar barreira a acessos indevidos.
+- **C06-06** Não divulgue quanto Bitcoin possui para reduzir a exposição a golpes.
+- **C06-07** Confira endereços antes de enviar para evitar destinos incorretos.
+- **C06-08** Faça transferência pequena de teste para verificar destino e processo.
+- **C06-09** Proteja o backup físico para preservar acesso se perder o aparelho.
+- **C06-10** Use novos endereços quando possível para dificultar associação pública entre recebimentos.
+- **C07-01** Entendo o que é Bitcoin.
+- **C07-02** Sei a diferença entre uma corretora e uma carteira de autocustódia.
+- **C07-03** Entendo o que são satoshis.
+- **C07-04** Sei quais informações posso compartilhar.
+- **C07-05** Entendo a importância das minhas palavras de recuperação.
+- **C07-06** Sei como proteger meu backup.
+- **C07-07** Sei como receber e enviar Bitcoin.
+- **C07-08** Entendo como funcionam as taxas.
+- **C07-09** Sei identificar os principais sinais de golpe.
+- **C07-10** Entendo que o preço do Bitcoin pode cair.
+- **C07-11** Autoavaliação n/10, reinício e estado na sessão/aba; revisão concluída não é certificação. Aprenda, pratique, proteja, continue evoluindo.
+- **C07-12** Preciso ter muito dinheiro? Não. Bitcoin se divide em sats; mínimos dependem de serviço e taxas.
+- **C07-13** Bitcoin é golpe? É uma rede monetária digital; criminosos podem usar o Bitcoin ou seu nome em golpes.
+- **C07-14** Preciso pagar por carteira? Existem apps gratuitos; hardware costuma ser comprado e transações podem ter taxa.
+- **C07-15** Se meu celular quebrar? Com backup necessário e carteira compatível, posso recuperar em outro aparelho.
+- **C07-16** Posso guardar palavras no celular? Prefira backup físico protegido; evite foto, print, mensagens e nuvem.
+- **C07-17** Posso compartilhar endereço? Sim, para receber. Considere privacidade e novos endereços quando possível.
+- **C07-18** Posso dar palavras ao suporte? Não. Atendimento legítimo não pede palavras de recuperação.
+- **C07-19** Pode perder valor? Pode cair e oscilar, sem garantia de recuperar. Escassez e autonomia importam para alguns; evite decidir só pela oscilação.
+- **C07-20** Posso cancelar envio? Confirmado não pode ser cancelado. Confira dados antes de enviar.
+- **C07-21** Preciso de corretora? Não. Posso receber direto em carteira própria; corretora é uma opção de compra/venda.
+- **C07-22** O site acessa meus bitcoins? Não. Sem conexão de carteira, palavras, chaves, transações ou aconselhamento financeiro personalizado.

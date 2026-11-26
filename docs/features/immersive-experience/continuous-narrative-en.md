@@ -1,22 +1,94 @@
 # Beyond the Pages · English script
 
-This draft serves the optional voice, captions and silent reading path. Code labels are production cues. The route tells one continuous story. Every essential idea is available without opening an object. See [content coverage](content-coverage.md) and the [environment map](environment-map.md).
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and invitation run in the local build. Practice and the ending are scripted for future implementation.
 
-## Core journey
+## Opening
 
-### market · A trade waiting to happen
+Once upon a time, people had to find ways to trade what they had for what they needed.
 
-Once upon a time, someone arrived at a market with bread and needed cloth. The cloth seller wanted a vessel. The bread was still good, but their needs did not meet. Across places and times, direct exchange, gifts, credit and money have existed alongside one another in many forms. Something more people accept can make a trade easier.
+In different places and at different times, people found different ways to represent and transfer value.
 
-The square leads to a payment counter. Pix moves Brazilian reais between accounts, mainly within Brazil. Bitcoin has a unit and a network of its own. Both can operate late at night or on a holiday. When you hold or move bitcoin, consider its price, the fees and how you will protect access.
+Money changed. Societies changed. So did technology.
 
-### archive · A proposal on paper
+Then, in 2008, a new proposal asked: could digital money work without a central authority?
 
-A receipt becomes a sheet of paper dated 2008. In it, Satoshi Nakamoto proposed electronic payments directly between people that could be verified without a financial institution. On January 3, 2009, the genesis block opened the public record. The proposal brought together cryptography, independent computers and proof of work. Bitcoin is a cryptocurrency with its own history, network and rules. Other cryptoassets can differ in purpose, issuance and security.
+That idea had a name: Bitcoin.
 
-Further along the street, a counter goes dark. In 2022, FTX and other companies collapsed. Losses and frozen withdrawals happened at the platforms. The Bitcoin network kept operating. The difference between a company and the network will matter when we reach the key.
+## History in motion
 
-### network · A record shared across the square
+### 2008 · The idea takes shape
+
+Satoshi Nakamoto publishes the Bitcoin white paper, proposing electronic payments directly between people. It sets out rules for verifying payments without relying on a financial institution.
+
+The proposal brought together cryptography, a decentralized network and proof of work to verify payments without a central authority.
+
+[Bitcoin white paper](https://bitcoin.org/bitcoin.pdf)
+
+### 2009 · The network goes live
+
+On January 3, the first block is mined. Known as the genesis block, it becomes the starting point of the public record maintained by the network.
+
+Early participants mined on personal computers. In early 2009, there was no established market price. Later that year, New Liberty Standard published exchange-rate estimates based on electricity costs.
+
+[Genesis block](https://mempool.space/block/0)
+
+[Early exchange-rate estimates](https://nakamotoinstitute.org/library/on-the-origins-of-bitcoin/)
+
+### 2010 · Two pizzas make history
+
+On May 22, Laszlo Hanyecz confirms that he traded 10,000 bitcoin for two pizzas. The purchase showed that bitcoin could be exchanged for everyday goods. Communities in different countries mark Bitcoin Pizza Day with gatherings and pizza.
+
+[Laszlo Hanyecz · BitcoinTalk](https://bitcointalk.org/index.php?topic=137.0)
+
+### 2012 · The first halving
+
+On November 28, at block 210,000, new issuance falls from 50 to 25 BTC per block. The network rules halve issuance every 210,000 blocks, roughly every four years.
+
+[Block 210,000](https://mempool.space/block/210000)
+
+### 2017 · Bitcoin gains public attention
+
+The price approaches US$20,000 and attracts wider public attention. Greater demand for block space also brings debates about capacity and transaction fees into focus.
+
+[CoinGecko · Bitcoin price history](https://www.coingecko.com/research/publications/bitcoin-price-history)
+
+### 2018 · A lesson in volatility
+
+After the steep rise of 2017, the price falls sharply. Even with a limited supply, demand can weaken and prices can fall for extended periods.
+
+[CoinGecko · Bitcoin price history](https://www.coingecko.com/research/publications/bitcoin-price-history)
+
+### 2021 · Bitcoin finds new ground
+
+In 2021, El Salvador becomes the first country to adopt Bitcoin as legal tender. This milestone describes the legal framework adopted that year.
+
+[IMF · El Salvador, 2021 Article IV consultation](https://www.imf.org/en/News/Articles/2022/01/25/pr2213-el-salvador-imf-executive-board-concludes-2021-article-iv-consultation)
+
+### 2022 · Why self-custody matters
+
+FTX and other companies collapse, exposing the risks of relying on intermediaries to hold assets. Customers faced losses and withdrawal freezes at those platforms. The Bitcoin network continued operating.
+
+[U.S. Department of Justice · FTX case](https://www.justice.gov/opa/pr/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes)
+
+### 2024 · The fourth halving
+
+In April 2024, Bitcoin underwent its fourth halving. The reward of newly issued bitcoin fell from 6.25 BTC to 3.125 BTC per block. The event illustrates how the network’s issuance rules are known in advance and operate independently of decisions by a central authority.
+
+[Block 840,000](https://mempool.space/block/840000)
+
+## Invitation to practice
+
+Now that you know the story of Bitcoin...
+
+What if you could become part of it?
+
+Let's discover how it all works in practice.
+
+## Planned practical journey
+
+At the practice counter, Pix moves Brazilian reais between accounts, mainly within Brazil. Bitcoin has a unit and network of its own. Both operate around the clock. Consider price swings, fees and how you will protect access. Bitcoin is a cryptocurrency with a history, network and rules of its own. Other cryptoassets can differ in purpose, issuance and security.
+
+### network · A record shared among peers
 
 The sheet opens onto computers in different places. They follow shared rules without one company overseeing the system. Bitcoin is digital money that can be sent, received and held without a central bank. Independent nodes receive and share data and verify records and rules. Miners use computing power and energy to propose new blocks. Linked blocks keep a public record of confirmed transactions and help prevent double spending.
 
@@ -44,7 +116,7 @@ Record every word in order and check the spelling. Keep the physical backup sepa
 
 ### counter · Before you confirm
 
-Back at the counter, compare a mobile wallet, convenient for practice and everyday use and reliant on device security, with a dedicated device that isolates keys and may help with long-term storage when properly set up and backed up. Look for key control, documentation, updates, clear recovery and official sources. In the Bitkit example, Savings is on the main network and Spending uses Lightning. Lightning balances can require their own backups. Follow the official help and recovery instructions.
+At the practice counter, compare a mobile wallet, convenient for practice and everyday use and reliant on device security, with a dedicated device that isolates keys and may help with long-term storage when properly set up and backed up. Look for key control, documentation, updates, clear recovery and official sources. In the Bitkit example, Savings is on the main network and Spending uses Lightning. Lightning balances can require their own backups. Follow the official help and recovery instructions.
 
 To receive on the main network, open the wallet, choose receive, copy an address or show its QR, check the address and network, and follow confirmation. Nobody needs your recovery words. To send, choose send, enter destination and amount, check the fee and review address, network and amount before authorizing. A confirmed transfer has no chargeback like some bank payments. A mistaken destination may be irreversible.
 
@@ -56,18 +128,110 @@ A message promises guaranteed returns or double your bitcoin. Another pretends t
 
 Update apps, protect the phone with a passcode and keep your holdings private. Check the destination and make a small test before a larger transfer. Protect the physical backup and use new receiving addresses where possible to make public linking harder.
 
-### return · Leave the book open
+## Return and credits
 
-The square meets the edge of the page again. You can retrace your steps, look up an answer or mark what you understand. The checklist is a personal review. Knowledge builds in stages. Learn, practice, protect and keep growing at your pace.
+The camera draws back, the book closes and the key remains.
 
-Everything here is educational. There is no wallet connection, secret request, real transaction or personalized financial advice.
+And now? Do you feel ready for your first Bitcoin wallet?
 
-## Optional discoveries
+I hope this journey has helped you see that the first step does not have to be buying bitcoin. It can simply be learning.
 
-These are panel introductions. The full content requirements and activity feedback live in the [matrix](content-coverage.md) and [interaction inventory](interaction-inventory.md).
+Knowledge is the key.
 
-- **Receipts and archive.** Compare the two ways of paying and explore all nine dated records. The El Salvador entry describes what was approved in 2021.
-- **Record book and coin.** Follow a fictional transaction between peers and try converting sats. The result is a unit; the scale explains risk without a price quote.
-- **Keys and backup.** Switch who authorizes. Compare paper, metal and the risk of extra copies, then rehearse a broken device. The card stays masked.
-- **Phone and counter.** Explore the author’s wallet example and practice receiving, sending and reviewing fees with fictional data. The address is deliberately invalid.
-- **Message and notebook.** Answer an impersonation scenario, review habits, open an FAQ or take the readiness self-check. No answer unlocks the path.
+Conceived, designed and developed by Trícia Linewberg.
+
+Product Designer · UX/UI Designer
+
+If this is your first visit, explore the original educational chapters.
+
+[Portfolio](https://tricia-linewberg-portfolio.vercel.app/)
+
+## Supplementary copy by objective
+
+Integrate this copy progressively into the scenes and actions specified in the [coverage matrix](content-coverage.md).
+
+- **C01-01** Bitcoin is digital money for sending, receiving, and storing value without a central bank or one company controlling its global network.
+- **C01-02** Pix transfers Brazilian reais between accounts; Bitcoin has its own unit and network.
+- **C01-03** Pix relies on an institution and an identified account; the Bitcoin network requires no bank account, Brazilian tax ID, or personal registration.
+- **C01-04** Pix operates mainly in Brazil and supports payments within seconds; Bitcoin is global and lets you control your keys. Both operate around the clock.
+- **C01-05** A personal wallet allows holding and sending without bank or exchange authorization, including across borders outside traditional banking rails.
+- **C01-06** A personal wallet does not give the network your name, ID or address; buying services may require identification. Base-layer records are public and traceable.
+- **C01-07** Price can fluctuate, transfers can have fees, and you must protect access.
+- **C01-08** Cryptography, a decentralized network, and proof of work support verification without a central authority.
+- **C01-09** Transactions grouped into linked blocks form a public record that helps prevent double spending.
+- **C01-10** Satoshi Nakamoto publishes a proposal for peer-to-peer electronic payments verifiable without a financial institution.
+- **C01-11** On January 3, the genesis block starts the network’s public record.
+- **C01-12** On May 22, Laszlo Hanyecz confirms 10,000 BTC for two pizzas; communities mark Bitcoin Pizza Day.
+- **C01-13** On November 28, block 210,000: issuance falls from 50 to 25 BTC per block.
+- **C01-14** Price approaches US$20,000; block-space demand brings capacity and fee debates into focus.
+- **C01-15** After the 2017 rally, price fell sharply. Even with limited supply, demand can weaken and prices can fall for extended periods.
+- **C01-16** El Salvador becomes the first country to adopt Bitcoin as legal tender in 2021; the milestone concerns that year’s framework.
+- **C01-17** Collapses such as FTX caused platform losses and withdrawal freezes; the Bitcoin network continued operating.
+- **C01-18** In April, at block 840,000, new issuance falls from 6.25 to 3.125 BTC per block.
+- **C01-19** Limited supply, decentralized verification, key control and global reach. Mining issues BTC; issuance per block halves every 210,000 blocks, roughly four years. Scarcity does not guarantee gains.
+- **C01-20** Bitcoin is a cryptocurrency with its own network, history and rules; other cryptoassets differ in purpose, issuance and security.
+- **C02-01** Approximate 21 million BTC cap; known mining and halving rules.
+- **C02-02** 1 BTC = 100,000,000 satoshis. Divisible like dollars into cents; minimums depend on service and fees.
+- **C02-03** Whole units from 0 to 2,100,000,000,000,000 sats; presets 1,000, 10,000, 100,000, 1,000,000; eight BTC decimal places plus validation. Unit conversion, not a quote.
+- **C02-04** Supply, demand, the economy and expectations affect price, which can move fast. A decline does not imply failure; the network can continue recording transactions.
+- **C02-05** Fear and excitement can rush decisions; time and price history guarantee nothing. HODL means holding long term, with no recommendation or promise.
+- **C02-06** Understand what you buy; keep essential-expense money separate; know the risks; avoid fear, pressure or excitement; reject guaranteed returns.
+- **C03-01** Independent nodes receive and share data and verify rules; miners use computation and energy to propose blocks. The blockchain records confirmed transactions in blocks.
+- **C03-02** Bitcoin is recorded on the network; a wallet manages keys and the phone does not store coins. A complete backup and compatible wallet may restore access after device failure.
+- **C03-03** An exchange holds keys and processes withdrawals; a freeze leaves you dependent on it. In self-custody you authorize, and a freeze does not affect funds already under your control.
+- **C03-04** Exchanges may help buy and sell; risks include hacks, failure, freezes and account loss. Protect the account. Self-custody requires protecting keys and backup, avoiding scams and checking transactions.
+- **C03-05** A text address or QR can be shared to receive, with privacy care. Private keys authorize and recovery words restore many wallets; both are secret.
+- **C04-01** Many wallets generate 12 or 24 words. Anyone who obtains them may recover keys and move funds; losing backup and access may be permanent. The teaching card has 12 masked spaces.
+- **C04-02** Never share recovery words with support, friends, supposed experts or people promising recovery.
+- **C04-03** Wallets generate words securely. BIP39 uses randomness, a checksum and ordered words. Other standards exist, and recovery may require additional data and a compatible wallet.
+- **C04-04** Do not invent words, copy internet lists, or ask AI to generate them.
+- **C04-05** Paper is accessible and vulnerable to water, fire, wear and loss; metal can better withstand some fire and moisture.
+- **C04-06** Record all words in order, check spelling, keep the backup separate from the device, store it privately and securely, and inspect its condition periodically.
+- **C04-07** Avoid photos, screenshots, Drive/iCloud, WhatsApp/email, notes, websites/AI and relying on memory alone.
+- **C04-08** An extra copy reduces loss or destruction risk but adds another place to secure.
+- **C04-09** Treat as compromised; use a trusted device, create a new wallet that generates new words, and move remaining funds when safe. Changing a PIN or password does not fix it.
+- **C04-10** A photo can be accessed or synced; a cloud account can be compromised; private, protected physical storage reduces online exposure.
+- **C04-11** Correct backup and a compatible wallet may restore access; if it existed only on the phone and keys cannot be accessed otherwise, funds may become permanently inaccessible.
+- **C05-01** A connected mobile wallet suits practice and small use and needs device security. Hardware isolates keys and may suit long-term storage with correct setup and backup. Check control, docs, updates, recovery and official sources.
+- **C05-02** Bitkit is the author’s personal preference for its interface and experience. It is mobile, self-custodial, on Android/iOS, open source, supports Lightning, and can hold, receive and send. Other choices exist; use official sources.
+- **C05-03** Download from the official site; create in the app; write down 12 words in order and in private; check backup per app guidance; secure app and phone access; explore receive, send and balance at your pace without buying BTC to start.
+- **C05-04** Savings is mainnet, Spending is Lightning. Lightning backup has specific requirements; 12 words alone do not guarantee recovery of every balance. Use official help and recovery guides.
+- **C05-05** Open wallet, choose receive on mainnet, copy address or show QR, verify address and network, track confirmation. Do not reveal recovery words.
+- **C05-06** Receive from another person, as payment for work, or via a buying service. Check correct-network withdrawal to your own wallet and costs; use a small test considering fees.
+- **C05-07** Open send, enter destination and amount, check the fee, review address/network/amount and authorize only if correct.
+- **C05-08** Confirmed transactions lack the chargeback mechanism of some bank payments; a wrong destination may be irreversible.
+- **C05-09** Fees incentivize miners to include transfers; they depend on data size and demand, not just amount. Many wallets suggest a fee; review before authorizing.
+- **C05-10** About ten minutes per block on average is not a transaction deadline; network conditions, fee and other factors affect timing.
+- **C05-11** Positive whole sats; 1–50 sat/vB, presets 1/5/20, hypothetical 140 vB; fee = 140 × rate; total = amount + fee. Hypothetical, with no current fee or recommendation.
+- **C06-01** No one guarantees future price. Distrust anyone asking for bitcoin in return for more.
+- **C06-02** Legitimate support does not ask for recovery words; download via official channels, not the first search result; do not send money or secrets under pressure.
+- **C06-03** An unknown contact asks for 12 words to protect a balance. Sharing all or some is unsafe; end the interaction and go to official support independently. Preserve textual feedback and retry.
+- **C06-04** Keep apps updated to fix vulnerabilities that could compromise the wallet.
+- **C06-05** Protect your phone with a passcode to add a barrier against unauthorized access.
+- **C06-06** Do not disclose how much bitcoin you hold to reduce scam exposure.
+- **C06-07** Check addresses before sending to avoid incorrect destinations.
+- **C06-08** Make a small test transfer to check the destination and process.
+- **C06-09** Protect the physical backup to retain access after losing the device.
+- **C06-10** Use new receiving addresses when possible to make separate receipts harder to link publicly.
+- **C07-01** I understand what Bitcoin is.
+- **C07-02** I know the difference between an exchange and a self-custody wallet.
+- **C07-03** I understand what satoshis are.
+- **C07-04** I know what information I can share.
+- **C07-05** I understand the importance of my recovery words.
+- **C07-06** I know how to protect my backup.
+- **C07-07** I know how to receive and send bitcoin.
+- **C07-08** I understand how fees work.
+- **C07-09** I can recognize common warning signs of scams.
+- **C07-10** I understand that bitcoin’s price can fall.
+- **C07-11** Self-assessment n/10, reset and tab/session state; completing review is not certification. Learn, practice, protect, keep growing.
+- **C07-12** Do I need a lot of money? No. Bitcoin divides into sats; minimums depend on service and fees.
+- **C07-13** Is Bitcoin a scam? It is a digital monetary network; criminals can use bitcoin or its name in scams.
+- **C07-14** Do I need to pay for a wallet? Free apps exist; hardware typically costs money and transactions may incur fees.
+- **C07-15** What if my phone breaks? With the necessary backup and a compatible wallet, access may be restored on another device.
+- **C07-16** Can I keep recovery words on my phone? Prefer protected physical backup; avoid photos, screenshots, messages and cloud.
+- **C07-17** Can I share my address? Yes, for receiving. Consider privacy and use new addresses when possible.
+- **C07-18** Can I give support my words? No. Legitimate support does not need recovery words.
+- **C07-19** Can bitcoin lose value? It can fall and fluctuate with no guaranteed recovery. Scarcity and autonomy matter to some; avoid deciding solely on swings.
+- **C07-20** Can I cancel a transfer? Once confirmed it cannot be canceled. Review details before sending.
+- **C07-21** Do I need an exchange? No. You can receive directly into your own wallet; exchanges are one buying/selling option.
+- **C07-22** Does the site access my bitcoin? No. No wallet connection, words, keys, transactions or personalized financial advice.

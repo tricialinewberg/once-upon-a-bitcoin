@@ -1,30 +1,26 @@
-# Environment and camera map
+# Beyond the Pages · environment map
 
-Preserve the authored 22B opening, market, textures, lens choreography and fullscreen shell. The approved book and street become the entrance to a longer journey. All spaces after the approved market are proposals. Use one spatial spine, one viewport and continuous native scroll. The user-facing experience contains captions and brief contextual interaction labels, with no destination menu or numbered scenes.
+The camera follows one route from the opening book into Bitcoin’s history. Scroll controls its position in both directions. Years identify the event within the caption. There are no chapter stops. PT-BR and English share scene timing, object coordinates and historical citations.
 
-## Continuous spatial plan
+| Beat | Environment and visual evidence | Runtime status |
+|---|---|---|
+| Opening | Preserve the leather book, hinge motion, materials and lighting. Rise over the pages into a reading room. The exchange prologue ends at the whitepaper. | Live |
+| 2008 | Anonymous writing desk, engraved lines on the paper, keyboard and period-style computer. An open paper is the archive hit target. | Live |
+| 2009 | Early computer and the first mining block. A growing row of blocks hints at continued verification. | Live |
+| 2010 | Two pizzas and their boxes. The purchase record carries 10,000 BTC without a present-day comparison. | Live |
+| 2012 | Mining equipment and a protocol counter paired with two stacks of different heights. | Live |
+| 2017 | Towers of network traffic and shared rails evoke growing activity and congestion. The geometry encodes no historical prices. | Live |
+| 2018 | Lower volumes and repeated rails separate price volatility from the continuing network. | Live |
+| 2021 | A blue-and-ivory civic display marks El Salvador’s historic 2021 adoption. | Live |
+| 2022 | A custody cabinet with closed doors contrasts with the independent network line crossing the display. | Live |
+| 2024 | A measured block and paired issuance stacks show the fourth halving. | Live |
+| Invitation | The desk rail opens into linked peers. The reader moves from history toward practice. | Live |
+| Network and mint | Linked nodes, receipt rails, symbolic coin and satoshi converter. Compare Pix, distinguish consensus from mining, and separate price from issuance. | Planned |
+| Vault and workbench | Two custody doors, keys, masked recovery card and paper/metal comparison. Practice restoration decisions with no secret input. | Planned |
+| Practice counter | Generic wallet mockup, two fictional network paths and a receipt. Reuse the calculator and guided transfer semantics, with approved Bitkit links. | Planned |
+| Lookout | Suspicious messages, device safety, address verification and seven safe habits. Never link to a fictional attacker. | Planned |
+| Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the ten-point readiness check, eleven FAQs, invitation to the original chapters and localized credits. | Planned |
 
-The same receipt, rulebook, coin, key, phone, message and review notebook move the story from exchange to responsibility. These handoffs establish visual continuity. The camera may pause in the neighborhood of an object for legibility as scroll naturally settles, without requiring a click or holding the scroll position. The narration cue suffix is the paragraph number within the matching heading in [PT-BR](continuous-narrative-pt.md) and [EN](continuous-narrative-en.md). Suffixes and beat names are internal.
+Geometry loads near the active position and shares a continuous ground plane, lighting and camera. A native modal is reserved for evidence attached to a visible object. The transcript has all live narrative and date-specific links. Reduced motion and unavailable WebGL use the same scroll cues and accessible actions.
 
-| Beat / cue | Environment and physical connection | Camera, staging and narration synchronization | Objects within reach |
-|---|---|---|---|
-| market.1 | Approved closed book opens into the existing bread and cloth stalls, then the existing paved street. | Preserve 22B camera and hinge. Reveal the exchange mismatch as both stalls enter view. Speak the coexistence distinction before leaving the stalls. | Existing stalls. Optional inspection belongs on a receipt farther along, with no loading or interaction dependency at entry. |
-| market.2 | A proposed payment counter attaches to the existing street beyond the approved arch. | The camera follows the walkway while two receipts settle on the counter. One tracks reais between institution accounts; the other introduces a separate unit and payment network. Simple symbols and caption carry the distinction. | `receipts` at counter height. |
-| archive.1–2 | The back of the payment counter is an archival niche. Its papers and block stamp introduce recorded history. An adjacent darkened storefront represents the custody failure described in 2022. | Follow the receipt into a near view, then widen across white paper and genesis stamp. Offset the darker storefront laterally. Its closed doors and the archive’s still-running network motif distinguish platform failure from protocol operation. | `archive` of nine dated items. Only selected artifacts need 3D representation; all dates live in the accessible archive. |
-| network.1–2 | The archive opens into a linked set of worktables with independent peers, a proposed block and a shared record. The phone on the last worktable leads back toward the coin. | Travel sideways between at least three independent peer positions. Use repeated verification marks, a proposal reaching peers, and a rejected duplicate marker. Trace the address/privacy distinction in text. Focus on the phone and then the ledger to explain what is held where. | `ledger` and a labeled peer table. |
-| mint.1–2 | The pathway follows a cast of the medallion to a divided token and market scale. The visible record continues behind it. | Camera tracks the units first. Maintain the continued ledger action when the balance tilts. Density changes indicate subdivisions; exact ratios and cap use HTML text. No price tracing or mock historical data. | `coin` and `scale` as neighboring discoveries on the same bench. |
-| vault.1–2 | The scale sits beside two secured doors. One key remains behind the platform counter, the other is with the user’s wallet. The next room is visible at the end of the same hall. | Move laterally far enough to see both holders. Show a frozen platform door and an available path to the separate personal key. Use a receiving label beside a sealed backup to distinguish shareable address and secrets. | `keys` at eye level, `labels` on the bench between paths. |
-| workbench.1–3 | The personal key leads to a woodworking bench. Masked card, paper and metal samples, damaged phone and sealed storage sit within one reach. | Drop sightline to the card, travel across three conceptual marks for secure randomness, checksum and ordered words, then track the storage and loss/compromise outcomes. No words or procedural secret generation in geometry. | `backup`, `materials`, `incident`. |
-| counter.1–3 | The bench rejoins a payment counter in the same market. A fictional phone, receiving card and fee receipt connect to the visible ledger route. | Focus on mobile vs dedicated device, mainnet vs Lightning labels, then a send/receive rehearsal as authored gestures or still changes. The displayed amount and fee are clearly illustrative. Follow the proposed transfer to block confirmation without a promised timer. | `phone`, `transfer`, `fees`. |
-| lookout.1–2 | The counter faces a narrow exit stall with an impersonation note and security habit objects. | A questionable message interrupts the phone, then the same path remains available when it is declined. The backup, phone lock and delivery address reappear as practical security reminders. Keep the seven habits in order and accessible in prose. | `message`, `habits`. |
-| return.1–2 | The street joins the page edge again. The closing view reveals the book and a notebook, with the exit available. | Pull back outside the street to the opening scale. Keep the nearby practice objects discoverable in this final view. Close with autonomy and the educational boundary; scrolling back retraces the path. | `review`, `questions`. |
-
-## Camera continuity and accessibility
-
-Each beat owns an interval on the master path, an authored position/target preset and transition anchors that connect to neighbors. Normalize local progress and remap the approved market curve into its prefix without retiming its local animating phases. Keep an overlap at the arch so exit and entry geometry share coordinates, light levels and horizon. Blend camera curves and lighting over the overlap. Motion responds to scroll direction and speed, with an upper comfort bound on viewport movement. Avoid a rotate-to-discover pattern and camera cuts between unrelated spaces.
-
-Frame each object from 390 and 1440 reference widths with alternate camera offsets or display bounds when necessary, while keeping the same scroll cue and real target. Place labels where depth does not hide text. Never make text depend on world geometry or exact camera alignment. On reduced motion, snap to a calm key composition with equivalent captions and no dolly. On WebGL loss, use the same cue and accessible discoveries with cropped static views or clearly labeled diagrams. Reversing scroll stays semantically coherent even when a visual bundle is still preparing.
-
-## Art and performance boundaries
-
-Keep the original sepia, paper, wood and cloth language, shaped lighting and selective detail. Reuse a small set of materials and authored physical motifs across the connected street. Model secondary structures as silhouettes or facades where the path cannot approach. Feature only the near and adjacent assets around the current cue, with shared storage and explicit disposal. A working text path is the acceptance baseline even if an optional high-detail asset, voice or licensed product illustration is unavailable.
+See the [bilingual coverage matrix](content-coverage.md), [interaction inventory](interaction-inventory.md), [PT-BR script](continuous-narrative-pt.md) and [English script](continuous-narrative-en.md).
