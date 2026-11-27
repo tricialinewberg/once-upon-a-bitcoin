@@ -27,7 +27,10 @@ The camera follows one route from the opening book into Bitcoin’s history. Scr
 | Backup workbench | A masked plaque, paper and metal respond to private storage and redundancy choices. | Live |
 | Restoration | A damaged device, complete backup and replacement demonstrate consequences. | Live |
 | Workshop | An unbranded phone, masked card and six controls model conceptual wallet setup. | Live |
-| Practice counter | Generic wallet mockup, two fictional network paths and a receipt. Reuse the calculator and guided transfer semantics, with approved Bitkit links. | Planned |
+| Receive and send | Generic display devices and symbolic paper records guide review on two benches. | Live |
+| Transaction lifecycle | A signed record moves among independent peers, a waiting tray and a chain of blocks. | Live |
+| Fees | A bar moves with the fictional fee rate alongside a finite set of block slots. | Live |
+| Lightning | A rail of blocks contrasts with linked payment channels. Ends at the security invitation. | Live |
 | Lookout | Suspicious messages, device safety, address verification and seven safe habits. Never link to a fictional attacker. | Planned |
 | Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the ten-point readiness check, eleven FAQs, invitation to the original chapters and localized credits. | Planned |
 

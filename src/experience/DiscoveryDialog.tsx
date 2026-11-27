@@ -6,6 +6,8 @@ import { Calculator } from '../interactions'
 import { models } from '../CustodyChapters'
 import { inline } from '../editorial'
 import { WalletDiscovery } from './WalletDiscovery'
+import { TransactionDiscovery, transactionDiscoveries, type TransactionDiscoveryId } from './TransactionDiscovery'
+import type { WalletDiscoveryId } from './WalletDiscovery'
 
 type Localize=(copy:Copy)=>string
 
@@ -127,7 +129,9 @@ export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang
       <p>{t(discoveries[id].description)}</p>
       {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:id==='ledger'?<Ledger t={t} onState={onState}/>:
         id==='coin'?<Calculator lang={lang} embedded/>:id==='issuance'||id==='scale'||id==='keys'?
-          <Simulation id={id} t={t} onState={onState}/>:<WalletDiscovery id={id} lang={lang} onState={onState}/>}
+          <Simulation id={id} t={t} onState={onState}/>:Object.hasOwn(transactionDiscoveries,id)?
+            <TransactionDiscovery id={id as TransactionDiscoveryId} lang={lang} onState={onState}/>:
+            <WalletDiscovery id={id as WalletDiscoveryId} lang={lang} onState={onState}/>}
     </div>
   </dialog>
 }

@@ -1,5 +1,5 @@
 import { FeedbackIcon } from './FeedbackIcon'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useActivityState } from './activity-state'
 import type { Copy, Language } from './content'
 import { locale, pick, lesson } from './content'
@@ -22,9 +22,10 @@ export function Timeline({lang}: Props) {
 }
 
 const valid = (value: string) => /^\d{1,16}$/.test(value) && BigInt(value) <= 2100000000000000n
-export function Calculator({lang, fee = false, embedded = false}: Props & {fee?: boolean; embedded?: boolean}) {
+export function Calculator({lang, fee = false, embedded = false, onRateChange}: Props & {fee?: boolean; embedded?: boolean; onRateChange?:(rate:number)=>void}) {
   const [value,setValue] = useActivityState(fee ? 'fee-amount' : 'satoshis',fee ? '10000' : '1000')
   const [rate,setRate] = useActivityState('fee-rate',5)
+  useEffect(()=>onRateChange?.(rate),[rate,onRateChange])
   const t = (copy: Copy) => pick(lang,copy)
   const number = new Intl.NumberFormat(locale(lang))
   const accepted = valid(value) && (!fee || BigInt(value) > 0n)

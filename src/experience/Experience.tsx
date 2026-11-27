@@ -4,7 +4,8 @@ import { pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
 import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
 import { practical, practicalPosition, practicalStep } from './practice-story'
-import { journeyEnd, walletPosition, walletStep, walletStory } from './wallet-story'
+import { walletPosition, walletStep, walletStory } from './wallet-story'
+import { motionEnd as journeyEnd, transactionPosition, transactionStep, transactionStory } from './transaction-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import type { mountMarket } from './market'
@@ -26,6 +27,9 @@ const beats:Beat[] = [
   }))),
   ...walletStory.flatMap((section,index)=>section.lines.map((line,part)=>({
     at:walletPosition(index)+part*walletStep/section.lines.length,line,title:section.title,
+  }))),
+  ...transactionStory.flatMap((section,index)=>section.lines.map((line,part)=>({
+    at:transactionPosition(index)+part*transactionStep/section.lines.length,line,title:section.title,
   }))),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
@@ -232,6 +236,9 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
                 {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
               </section>)}
               {walletStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
+                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+              </section>)}
+              {transactionStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
                 {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
               </section>)}
             </div>

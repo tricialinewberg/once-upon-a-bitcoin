@@ -1,6 +1,6 @@
 # Beyond the Pages · English script
 
-These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop is live. Transactions, security and the ending are scripted for future implementation.
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop and fictional transactions are live. Security and the ending are scripted for future implementation.
 
 ## Opening
 
@@ -170,15 +170,45 @@ Choose an official source, understand who controls the keys and learn how recove
 
 What matters now is understanding how to preserve access. When you are ready, the next step is learning how bitcoin reaches and leaves a wallet.
 
-## Transactions and security · planned
+## Bitcoin in motion · live
 
-### counter · Before you confirm
+### An address to receive
 
-At the practice counter, compare a mobile wallet, convenient for practice and everyday use and reliant on device security, with a dedicated device that isolates keys and may help with long-term storage when properly set up and backed up. Look for key control, documentation, updates, clear recovery and official sources. In the Bitkit example, Savings is on the main network and Spending uses Lightning. Lightning balances can require their own backups. Follow the official help and recovery instructions.
+Now that you know how a wallet works and why protecting its keys matters, let’s explore how to receive and send bitcoin. Ready to try?
 
-To receive on the main network, open the wallet, choose receive, copy an address or show its QR, check the address and network, and follow confirmation. Nobody needs your recovery words. To send, choose send, enter destination and amount, check the fee and review address, network and amount before authorizing. A confirmed transfer has no chargeback like some bank payments. A mistaken destination may be irreversible.
+In your wallet, choose receive and select the main Bitcoin network. Share the matching address or QR with the payer. Check the address and network, then follow the confirmation. Receiving never requires sharing your keys or words.
 
-Fees give miners an incentive to include a transaction. They depend on data size and demand, and the amount alone does not set the fee. Review the wallet’s estimate first. About ten minutes between blocks on average gives you no deadline for your transaction. Fees, network conditions and other factors affect the wait.
+When possible, use a fresh address for each payment. Reusing an address makes payments easier to link in the public record. You can receive from another person, for work, or from a buying service. Before withdrawing, check the network and costs.
+
+### Review before you authorize
+
+In the send flow, set the destination and amount, then check the fee. Compare the entire address with a trusted source and confirm the network, payment method and amount. Authorize only when the details are correct.
+
+A small transfer can help test the route before a larger one if the fees make sense. Once confirmed, a transaction has no chargeback like some bank payments. A wrong destination can make the loss irreversible.
+
+### The path of a record
+
+The wallet prepares the data and signs with the private key after you authorize it. The signature travels with the transaction, while the key stays protected. What moves across this model is data.
+
+The transaction is broadcast peer to peer. Independent nodes check the rules and can relay it. A valid transaction can wait in local queues, with no single computer in charge of approval.
+
+A miner can include the transaction in a candidate block. When the network accepts the block into its chain, the transaction has its first confirmation. Later blocks add confirmations.
+
+### Space, demand and fees
+
+Block space is limited. When more transactions compete for it, fees can rise. An estimate multiplies virtual size in vB by the rate in sat/vB. The amount being sent does not determine the size on its own.
+
+Many wallets suggest a fee. Review the estimate before authorizing. Roughly ten minutes per block is an average. Demand, fee rate and other factors affect how long a transaction may wait.
+
+### Two ways to pay
+
+On the main network, transfers are recorded in blocks. Lightning channels anchored to the main network can update balances and route payments off-chain. Use an on-chain address or a Lightning payment request that matches your method.
+
+Lightning can be fast, but it needs a route and enough liquidity in the right direction. Routing fees and channel opening or closing costs can apply. In Bitkit, Savings is on-chain and Spending uses Lightning. Consult its official help for backup details.
+
+You now know how a payment travels. Before using a wallet in the real world, there is one more skill to learn: spotting when to pause and verify. That is the next step in the journey.
+
+## Security and ending · planned
 
 ### lookout · A message can wait
 

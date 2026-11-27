@@ -1,6 +1,6 @@
 # Além das Páginas · roteiro PT-BR
 
-As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira está em execução. Transações, segurança e o encerramento são roteiro para produção futura.
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira e as transações fictícias estão em execução. Segurança e encerramento são roteiro para produção futura.
 
 ## Abertura
 
@@ -170,15 +170,45 @@ Escolha uma fonte oficial, entenda quem controla as chaves e conheça o processo
 
 O importante agora é entender como preservar o acesso. Já podemos seguir para o próximo passo quando você quiser: aprender como o bitcoin chega a uma carteira e sai dela.
 
-## Transações e segurança · planejadas
+## Bitcoin em movimento · em execução
 
-### counter · Antes de confirmar
+### Um endereço para receber
 
-No balcão de prática, compare uma carteira mobile, útil na prática cotidiana e dependente da segurança do aparelho, com um dispositivo dedicado que isola as chaves e pode ajudar no armazenamento de longo prazo quando configurado e respaldado corretamente. Procure controle das chaves, documentação, atualizações, recuperação clara e canais oficiais. No exemplo Bitkit, Reserva representa rede principal e Pagamentos usa Lightning. Saldos Lightning podem exigir backup específico. Siga a ajuda e a recuperação oficiais.
+Agora que você entende como a carteira funciona e por que proteger as chaves importa, chegou o momento de descobrir como receber e enviar bitcoin. Vamos experimentar?
 
-Para receber na rede principal, abra a carteira, selecione receber, copie o endereço ou mostre o QR, confira endereço e rede e acompanhe a confirmação. Você não precisa entregar suas palavras. Para enviar, abra enviar, indique destino e valor, confira a taxa e revise endereço, rede e quantia antes de autorizar. Uma transação confirmada não tem estorno como alguns pagamentos bancários. Um envio errado pode não voltar.
+Na carteira, escolha receber e selecione a rede principal. Compartilhe o endereço ou o QR correspondente com quem vai pagar. Confira o endereço e a rede e acompanhe a confirmação. Para receber, ninguém precisa das suas chaves ou palavras.
 
-A taxa incentiva a inclusão pelos mineradores e depende dos dados da transação e da demanda, além das circunstâncias da rede. Confira a estimativa da carteira antes de autorizar. A média de cerca de dez minutos entre blocos não é um prazo da sua transação. A taxa, as condições da rede e outros fatores mudam o tempo.
+Quando possível, use um novo endereço por recebimento. Reutilizar um endereço facilita ligar pagamentos no registro público. Você pode receber de outra pessoa, por um serviço prestado ou de um serviço de compra. Antes de sacar, confira a rede e os custos.
+
+### Revisar antes de autorizar
+
+Na opção de enviar, indique destino e valor e confira a taxa. Compare o endereço inteiro com a fonte confiável e confirme a rede, o método de pagamento e o valor. Autorize apenas quando os dados estiverem corretos.
+
+Uma transferência pequena pode ajudar a testar o caminho antes de um valor maior, se as taxas fizerem sentido. Depois de confirmada, a transação não tem estorno como alguns pagamentos bancários. Um destinatário incorreto pode tornar a perda irreversível.
+
+### O caminho de um registro
+
+A carteira prepara os dados e, após sua autorização, assina com a chave privada. A assinatura viaja com a transação, mas a chave fica protegida. O que atravessa esta maquete são dados, não moedas.
+
+A transação é transmitida de par a par. Nós independentes conferem as regras e podem retransmiti-la. Uma transação válida pode aguardar em filas locais, sem depender da aprovação de um computador central.
+
+Um minerador pode incluir a transação em um bloco candidato. Quando a rede aceita o bloco na sua cadeia, a transação tem a primeira confirmação. Blocos posteriores acrescentam confirmações.
+
+### Espaço, procura e taxas
+
+O espaço em bloco é limitado. Quando mais transações competem por ele, as taxas podem subir. Uma estimativa multiplica o tamanho virtual em vB pela taxa em sat/vB. O valor enviado, por si só, não determina o tamanho.
+
+Muitas carteiras sugerem uma taxa. Revise a estimativa antes de autorizar. Cerca de dez minutos por bloco é uma média, sem prazo para sua transação. Demanda, taxa e outros fatores influenciam a espera.
+
+### Duas formas de pagar
+
+Na rede principal, transferências são registradas em blocos. Na Lightning, canais ancorados na rede principal permitem atualizar saldos e encaminhar pagamentos fora dos blocos. Use um endereço on-chain ou um pedido Lightning compatível com o método escolhido.
+
+Lightning pode ser rápida, mas precisa de rota e liquidez suficientes na direção certa. Podem existir taxas de roteamento e custos na abertura ou no fechamento de canais. Na Bitkit, Savings é rede principal e Spending usa Lightning. Consulte o suporte oficial para detalhes de backup.
+
+Agora você conhece o caminho de um pagamento. Antes de usar uma carteira no mundo real, falta uma habilidade: reconhecer situações que pedem pausa e verificação. Esse é o próximo passo da jornada.
+
+## Segurança e encerramento · planejados
 
 ### lookout · Um pedido que pode esperar
 

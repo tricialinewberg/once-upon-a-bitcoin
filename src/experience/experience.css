@@ -66,6 +66,14 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .discovery-close { flex: none; display: grid; place-items: center; width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: 50%; color: var(--ink); background: transparent; }
 .discovery-close:hover { background: var(--tint); }
 .discovery-sheet p { margin-block: .55rem; }
+.discovery-dialog:is([data-discovery="receive"],[data-discovery="send"]) { scroll-padding-block-start: 4.75rem; }
+.discovery-dialog:is([data-discovery="receive"],[data-discovery="send"]) .discovery-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: .36rem;
+  background: var(--canvas);
+}
 .discovery-sheet .lab { margin-block: .75rem 0; padding: .85rem; }
 .discovery-paper[data-outcome="safe"] { background: var(--success-surface); border-inline-start-color: var(--success); }
 .discovery-paper[data-outcome="safe"] h3 { color: var(--success); }

@@ -3,11 +3,14 @@ import { historyStart, historyStep } from './history-story'
 import { practicalPosition, practicalStep } from './practice-story'
 import { walletPosition, walletStart, walletStep } from './wallet-story'
 import { walletDiscoveries, type WalletDiscoveryId } from './WalletDiscovery'
+import { transactionDiscoveries, type TransactionDiscoveryId } from './TransactionDiscovery'
+import { transactionPosition, transactionStart, transactionStep, transactionStory } from './transaction-story'
 
-export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys' | WalletDiscoveryId
+export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys' | WalletDiscoveryId | TransactionDiscoveryId
 
 export const discoveries = {
   ...walletDiscoveries,
+  ...transactionDiscoveries,
   receipts: {
     label:['Comparar recibos','Compare receipts'],
     title:['Duas formas de pagar','Two ways to pay'],
@@ -47,6 +50,11 @@ export const discoveries = {
 
 export function discoveryAt(progress:number): DiscoveryId|null {
   if(progress>=historyStart+.014 && progress<=historyStart+historyStep-.012)return 'archive'
+  if(progress>=transactionStart){
+    const index=Math.floor((progress-transactionStart)/transactionStep)
+    const local=progress-transactionPosition(index)
+    return local>.028&&local<.113?(transactionStory[index]?.id as TransactionDiscoveryId)??null:null
+  }
   if(progress>=walletStart){
     const index=Math.floor((progress-walletStart)/walletStep)
     const local=progress-walletPosition(index)

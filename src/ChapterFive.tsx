@@ -11,14 +11,19 @@ const heading = (copy: string) => copy.replace(/^#+ /,'')
 const blocks = (copy: string) => copy.trim().split('\n\n')
 const lines = (copy: string) => copy.split('\n').map(line=>line.replace(/^(- |\d+\. )/,''))
 const labels = (copy: string) => lines(copy).map(line=>line.slice(2).split(/:\*\* |\*\*: /))
-const receiveTitles: Copy[] = [
+export const receiveTitles: Copy[] = [
   ['Abra a carteira','Open the wallet'],['Escolha a rede','Choose the network'],['Compartilhe o endereço','Share the address'],
   ['Confirme os dados','Verify the details'],['Acompanhe a confirmação','Track confirmation'],
 ]
-const sendTitles: Copy[] = [
+export const sendTitles: Copy[] = [
   ['Abra a opção de envio','Open the send flow'],['Identifique o destino','Set the destination'],['Defina o valor','Set the amount'],
   ['Confira a taxa','Check the fee'],['Revise a transferência','Review the transfer'],['Autorize após revisar','Authorize after review'],
 ]
+
+export function transferInstructions(lang:Language,mode:'receive'|'send'){
+  const [,receive,send]=lesson(9,lang).split(/^## /m)
+  return lines(blocks(mode==='receive'?receive:send)[1])
+}
 
 function WalletVisual({mode,title,step}: {mode: 'receive'|'send'; title: string; step?: string}) {
   return <div className="wallet-visual" data-mode={mode} aria-hidden="true">
