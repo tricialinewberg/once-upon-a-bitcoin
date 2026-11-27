@@ -8,6 +8,8 @@ import { inline } from '../editorial'
 import { WalletDiscovery } from './WalletDiscovery'
 import { TransactionDiscovery, transactionDiscoveries, type TransactionDiscoveryId } from './TransactionDiscovery'
 import type { WalletDiscoveryId } from './WalletDiscovery'
+import { RelatedQuestion, SecurityDiscovery, securityDiscoveries } from './SecurityDiscovery'
+import type { SecurityId } from './security-story'
 
 type Localize=(copy:Copy)=>string
 
@@ -131,7 +133,9 @@ export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang
         id==='coin'?<Calculator lang={lang} embedded/>:id==='issuance'||id==='scale'||id==='keys'?
           <Simulation id={id} t={t} onState={onState}/>:Object.hasOwn(transactionDiscoveries,id)?
             <TransactionDiscovery id={id as TransactionDiscoveryId} lang={lang} onState={onState}/>:
-            <WalletDiscovery id={id as WalletDiscoveryId} lang={lang} onState={onState}/>}
+            Object.hasOwn(securityDiscoveries,id)?<SecurityDiscovery id={id as SecurityId} lang={lang} onState={onState}/>:
+              <WalletDiscovery id={id as WalletDiscoveryId} lang={lang} onState={onState}/>}
+      <RelatedQuestion id={id} lang={lang}/>
     </div>
   </dialog>
 }

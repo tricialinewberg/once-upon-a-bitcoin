@@ -1,6 +1,6 @@
 # Beyond the Pages · English script
 
-These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop and fictional transactions are live. Security and the ending are scripted for future implementation.
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop and fictional transactions are live. Security and reflection are live. The book-closing finale is scripted for future implementation.
 
 ## Opening
 
@@ -208,13 +208,41 @@ Lightning can be fast, but it needs a route and enough liquidity in the right di
 
 You now know how a payment travels. Before using a wallet in the real world, there is one more skill to learn: spotting when to pause and verify. That is the next step in the journey.
 
-## Security and ending · planned
+## Protect what is yours · live
 
-### lookout · A message can wait
+### A request that can wait
 
-A message promises guaranteed returns or double your bitcoin. Another pretends to be support and urgently asks for words. End the conversation and find official help independently. Legitimate support never needs the words, even a few of them. Use official sources to download apps. The first search result can be fake. Under pressure, hold back money and secrets.
+You now know how a wallet works, how to protect its keys and how to receive and send bitcoin. Learning to protect what’s yours is just as important as learning to use the technology.
 
-Update apps, protect the phone with a passcode and keep your holdings private. Check the destination and make a small test before a larger transfer. Protect the physical backup and use new receiving addresses where possible to make public linking harder.
+Someone offering help may have other intentions. Would you recognize a trap? An impostor may use fear or urgency to ask for recovery words or a private key.
+
+End the conversation and find official support independently. Legitimate support never needs your words, even a few. Under pressure, hold back money and secrets.
+
+### A promise deserves a closer look
+
+Fake sites, ads and apps can look familiar. Verify the site and publisher against an official source you found independently. The first search result can be fake.
+
+Be skeptical of guaranteed returns or a request to pay first in exchange for double. Network rules protect transaction verification. Wallets, platforms and your own decisions have distinct risks. Bitcoin does not eliminate fraud or financial risk.
+
+### Before money leaves
+
+An unexpected request can try to rush you. Verify who sent it using an independent, familiar channel. Compare the full address, network, payment method and amount. Stop before authorizing if anything differs.
+
+If the fees make sense, use a small test transfer. If you suspect your keys were exposed, secure access on a trusted device and use a new wallet. Changing the PIN alone does not protect exposed keys.
+
+### What protects you day to day
+
+Keep apps updated and protect your phone with a passcode. Keep your holdings private. Check addresses before sending, use small test payments when appropriate, and use fresh receiving addresses when possible.
+
+Store the physical backup somewhere protected, separate from the device. Photos, screenshots, messages and cloud storage can expose the words. If exposure occurs, act promptly and move any remaining funds when you can do so safely.
+
+### A moment to reflect
+
+Which ideas could you explain to someone else? The review is optional. Mark only the concepts you understand and revisit anything you want to review. You do not need to buy bitcoin, create a wallet or prove you are ready.
+
+This experience is educational. It connects no wallets, asks for no secrets and moves no money. Learn at your own pace. When you’re ready, it is time to return to the book.
+
+The optional reflection uses the ten original items. The eleven answers appear with their [related objects](interaction-inventory.md).
 
 ## Return and credits
 

@@ -1,5 +1,5 @@
 import { ChapterArt } from './ChapterArt'
-import { finalCopy, lesson, pick, type Language } from './content'
+import { faqEntries, finalCopy, lesson, pick, securityHabits, type Language } from './content'
 import { Emphasis, Prose, inline } from './editorial'
 import { Checklist, Scenario } from './interactions'
 
@@ -14,10 +14,9 @@ const habitIcons = [
 ]
 
 export function ChapterSix({lang}: {lang: Language}) {
-  const [,opening,,habits] = lesson(10,lang).split(/^## |^### /m)
+  const [,opening] = lesson(10,lang).split(/^## |^### /m)
   const [introTitle,...intro] = opening.trim().split('\n\n')
-  const [habitsTitle,table] = habits.trim().split('\n\n')
-  const [columns,,...rows] = table.split('\n').map(row=>row.split('|').slice(1,-1).map(cell=>cell.trim()))
+  const {title:habitsTitle,columns,rows}=securityHabits(lang)
   return <div className="chapter-lesson">
     <section className="security-opening" data-position="scam-intro">
       <div>
@@ -61,13 +60,13 @@ export function ChapterSix({lang}: {lang: Language}) {
 }
 
 export function ChapterSeven({lang}: {lang: Language}) {
-  const faqPairs = [...finalCopy(lang,'FAQ').matchAll(/^\*\*(.*?)\*\* (.*)$/gm)]
+  const faqPairs = faqEntries(lang)
   const [title,body,statement] = finalCopy(lang,'closing').split('\n\n')
   return <>
     <Checklist lang={lang} />
     <section id="faq" tabIndex={-1} className="faq">
       <h2 tabIndex={-1}>{pick(lang,['Perguntas frequentes','Frequently asked questions'])}</h2>
-      {faqPairs.map(([,question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      {faqPairs.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
     </section>
     <section className="chapter-finale" data-position="closing">
       <div>

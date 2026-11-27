@@ -10,6 +10,8 @@ import { walletStart, walletStep, walletStory } from './wallet-story'
 import type { makeWalletWorld } from './wallet-world'
 import { transactionStart, transactionStep, transactionStory } from './transaction-story'
 import type { makeTransactionWorld } from './transaction-world'
+import { securityFirstStation, securityStart, securityStep, securityStory } from './security-story'
+import type { makeSecurityWorld } from './security-world'
 
 const smooth = (t:number) => T.MathUtils.smoothstep(t,0,1)
 const firstStation=stationZ(0)
@@ -73,10 +75,12 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   let practice:ReturnType<typeof makePracticeWorld>|undefined
   let wallet:ReturnType<typeof makeWalletWorld>|undefined
   let transaction:ReturnType<typeof makeTransactionWorld>|undefined
+  let security:ReturnType<typeof makeSecurityWorld>|undefined
   let requested=false,disposed=false
   let practiceRequested=false
   let walletRequested=false
   let transactionRequested=false, illustratedStage=-1
+  let securityRequested=false
 
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
@@ -122,6 +126,16 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
   }
+  function loadSecurity(){
+    if(!world||!transaction||securityRequested)return
+    const objects=world.objects
+    securityRequested=true
+    void import('./security-world').then(({makeSecurityWorld})=>{
+      if(disposed)return
+      security=makeSecurityWorld(scene,objects)
+      schedule()
+    }).catch(()=>{if(!disposed)onLost()})
+  }
   function draw(now:number) {
     frame=0
     if(document.hidden || !visible){lastDraw=0;return}
@@ -132,7 +146,8 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     if(desired>.976)loadPractice()
     if(desired>walletStart-.032)loadWallet()
     if(desired>transactionStart-.032)loadTransaction()
-    const loadedEnd = !world ? .105 : !practice ? 1 : !wallet ? walletStart : !transaction ? transactionStart : Infinity
+    if(desired>securityStart-.032)loadSecurity()
+    const loadedEnd = !world ? .105 : !practice ? 1 : !wallet ? walletStart : !transaction ? transactionStart : !security ? securityStart : Infinity
     const view=Math.min(current,loadedEnd)
     const open=smooth((view-.009)/.077)
     hinge.rotation.z=-Math.PI*(1-open)
@@ -148,12 +163,16 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     const walletIndex=Math.min(walletStory.length-1,Math.floor(walletProgress))
     const transactionProgress=Math.max(0,(view-transactionStart)/transactionStep)
     const transactionIndex=Math.min(transactionStory.length-1,Math.floor(transactionProgress))
+    const securityProgress=Math.max(0,(view-securityStart)/securityStep)
+    const securityIndex=Math.min(securityStory.length-1,Math.floor(securityProgress))
     // Keep the existing invitation pose, then travel to the first practical station.
     const entry=smooth((view-practicalStart)/.034)
-    const index=view<=practicalStart?Math.min(9,Math.floor(historical)):view<=walletStart?10+Math.min(6,Math.floor(extension)):view<=transactionStart?17+walletIndex:23+transactionIndex
+    const index=view<=practicalStart?Math.min(9,Math.floor(historical)):view<=walletStart?10+Math.min(6,Math.floor(extension)):
+      view<=transactionStart?17+walletIndex:view<=securityStart?23+transactionIndex:securityFirstStation+securityIndex
     const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):
-      index>=23?Math.min(1,transactionProgress-transactionIndex):index>=17?Math.min(1,walletProgress-walletIndex):index>=10?Math.min(1,extension-(index-10)):historical-index
-    const moving=[9,16,22,27].includes(index)?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
+      index>=securityFirstStation?Math.min(1,securityProgress-securityIndex):index>=23?Math.min(1,transactionProgress-transactionIndex):
+        index>=17?Math.min(1,walletProgress-walletIndex):index>=10?Math.min(1,extension-(index-10)):historical-index
+    const moving=[9,16,22,27,securityFirstStation+securityStory.length-1].includes(index)?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
     if(view<=historyStart){
       openingRoute.getPoint(view/historyStart,camera.position)
       openingGaze.getPoint(view/historyStart,gaze)
@@ -178,23 +197,31 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
         position.lerpVectors(new T.Vector3(1.72,1.51,stationZ(22)+2.31),position,arrival)
         target.lerpVectors(new T.Vector3(-.49,1.06,stationZ(22)),target,arrival)
       }
+      if(index===securityFirstStation){
+        const arrival=smooth((view-securityStart)/.046)
+        position.lerpVectors(new T.Vector3(1.72,1.51,stationZ(27)+2.31),position,arrival)
+        target.lerpVectors(new T.Vector3(.49,1.06,stationZ(27)),target,arrival)
+      }
       camera.position.copy(position)
       gaze.copy(target)
     }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
     atmosphere.lerp(workbench,smooth((view-walletStart)/.16))
     atmosphere.lerp(digital,smooth((view-transactionStart)/.32))
+    atmosphere.lerp(workbench,smooth((view-securityStart)/.38)*.62)
     fog.color.copy(atmosphere)
     world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118&&index<=10)
     practice?.show(Math.max(0,Math.min(6,index-10+(moving>.48?1:0))),view>practicalStart&&index<=17)
     wallet?.show(Math.max(0,Math.min(walletStory.length-1,index-17+(moving>.48?1:0))),index>=17&&index<=23)
-    transaction?.show(Math.max(0,index-23+(moving>.48?1:0)),index>=23)
+    transaction?.show(Math.max(0,Math.min(transactionStory.length-1,index-23+(moving>.48?1:0))),index>=23&&index<=securityFirstStation)
+    security?.show(Math.max(0,index-securityFirstStation+(moving>.48?1:0)),index>=securityFirstStation)
     if(index===25&&!inspecting){
       const stage=Math.min(6,Math.floor(local*9))
       if(stage!==illustratedStage){transaction?.simulate('journey',stage);illustratedStage=stage}
     }else if(!inspecting)illustratedStage=-1
     const walletAnimating=wallet?.animate(elapsed)
     const transactionAnimating=transaction?.animate(elapsed)
+    const securityAnimating=security?.animate(elapsed)
     const targetMix=inspecting?1:0
     inspectionMix=Math.abs(inspectionMix-targetMix)<.008?targetMix:T.MathUtils.lerp(inspectionMix,targetMix,1-Math.exp(-elapsed/55))
     if(inspection&&inspectionMix){
@@ -215,7 +242,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
       first=false;onFirstFrame()
     }
-    if(current!==desired||inspectionMix!==targetMix||walletAnimating||transactionAnimating||(!requested&&desired>.018))schedule()
+    if(current!==desired||inspectionMix!==targetMix||walletAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
     else lastDraw=0
   }
   const resize=new ResizeObserver(()=>{
@@ -251,9 +278,9 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   }
   return {
     update(next:number){if(!inspecting){desired=next;schedule()}},
-    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);wallet?.simulate(id,-1);transaction?.simulate(id,id==='fees'?5:0);schedule()},
+    inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);wallet?.simulate(id,-1);transaction?.simulate(id,id==='fees'?5:0);security?.simulate(id,0);schedule()},
     restore(){inspecting=false;illustratedStage=-1;interaction.lock(false);schedule()},
-    simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);wallet?.simulate(id,value);transaction?.simulate(id,value);schedule()},
+    simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);wallet?.simulate(id,value);transaction?.simulate(id,value);security?.simulate(id,value);schedule()},
     dispose,
   }
 }

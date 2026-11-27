@@ -1,6 +1,6 @@
 # Além das Páginas · roteiro PT-BR
 
-As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira e as transações fictícias estão em execução. Segurança e encerramento são roteiro para produção futura.
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira e as transações fictícias estão em execução. Segurança e reflexão estão em execução. O encerramento está roteirizado para produção futura.
 
 ## Abertura
 
@@ -208,13 +208,41 @@ Lightning pode ser rápida, mas precisa de rota e liquidez suficientes na direç
 
 Agora você conhece o caminho de um pagamento. Antes de usar uma carteira no mundo real, falta uma habilidade: reconhecer situações que pedem pausa e verificação. Esse é o próximo passo da jornada.
 
-## Segurança e encerramento · planejados
+## Proteja o que é seu · em execução
 
-### lookout · Um pedido que pode esperar
+### Um pedido que pode esperar
 
-Uma mensagem aparece oferecendo lucro garantido ou bitcoin em dobro. Outra finge ser suporte e pede palavras com urgência. Encerre o contato e procure a ajuda oficial por conta própria. Suporte legítimo não pede palavras, nem parte delas. Baixe aplicativos pelo canal oficial. O primeiro resultado da busca pode ser falso. Sob pressão, não envie dinheiro ou segredos.
+Agora você já sabe como uma carteira funciona, como proteger suas chaves e como receber e enviar bitcoin. Mas existe algo tão importante quanto aprender a utilizar essa tecnologia: aprender a proteger aquilo que é seu.
 
-Atualize os apps, proteja o celular com senha e não divulgue seu saldo. Confira o destino e faça um teste pequeno antes de um envio maior. Proteja o backup físico e, quando possível, use novos endereços de recebimento para dificultar a associação pública dos pagamentos.
+Nem todos que aparecem oferecendo ajuda possuem boas intenções. Você saberia reconhecer uma armadilha? Um falso atendente pode usar medo ou urgência para pedir palavras de recuperação ou uma chave privada.
+
+Encerre a conversa e procure o suporte oficial por conta própria. Atendimento legítimo não precisa das palavras, nem mesmo de algumas delas. Sob pressão, não envie dinheiro nem compartilhe segredos.
+
+### Uma promessa merece verificação
+
+Sites, anúncios e aplicativos falsos podem parecer familiares. Confira o endereço e o desenvolvedor por uma fonte oficial que você encontrou por conta própria. O primeiro resultado de busca pode ser falso.
+
+Desconfie de lucro garantido ou de quem pede um pagamento para devolver o dobro. Regras da rede protegem a verificação das transações. Carteiras, plataformas e suas próprias decisões têm riscos diferentes. O Bitcoin não elimina fraude nem risco financeiro.
+
+### Antes que o dinheiro saia
+
+Um pedido inesperado pode tentar apressar você. Confirme quem pediu por um canal conhecido e independente. Compare o endereço completo, a rede, o método e o valor. Se algo divergir, pare antes de autorizar.
+
+Se as taxas fizerem sentido, use uma pequena transferência de teste. Se você suspeitar de chaves expostas, proteja o acesso em um aparelho confiável e use uma carteira nova. Trocar só o PIN não resolve a exposição das chaves.
+
+### O que protege no dia a dia
+
+Atualize aplicativos e proteja o celular com uma senha. Não divulgue quanto bitcoin possui. Verifique o endereço antes de enviar, teste valores pequenos quando adequado e use novos endereços para receber sempre que possível.
+
+Guarde o backup físico em local protegido, separado do aparelho. Fotos, capturas, mensagens e nuvem podem expor as palavras. Em caso de exposição, aja prontamente e mova o que restar quando puder fazer isso com segurança.
+
+### Um momento para refletir
+
+O que você já conseguiria explicar a outra pessoa? A revisão é opcional. Marque somente os conceitos que você compreende e volte ao que quiser rever. Você não precisa comprar bitcoin, criar uma carteira ou provar que está pronto.
+
+A experiência é educativa. Nenhuma carteira é conectada, nenhum segredo é solicitado e nenhum dinheiro é movimentado. Aprenda no seu ritmo. Quando quiser, é hora de voltar ao livro.
+
+A reflexão opcional usa os dez itens originais. As onze respostas aparecem junto aos [objetos relacionados](interaction-inventory.md).
 
 ## Retorno e créditos
 

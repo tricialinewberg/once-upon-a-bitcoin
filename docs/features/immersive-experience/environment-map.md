@@ -31,8 +31,12 @@ The camera follows one route from the opening book into Bitcoin’s history. Scr
 | Transaction lifecycle | A signed record moves among independent peers, a waiting tray and a chain of blocks. | Live |
 | Fees | A bar moves with the fictional fee rate alongside a finite set of block slots. | Live |
 | Lightning | A rail of blocks contrasts with linked payment channels. Ends at the security invitation. | Live |
-| Lookout | Suspicious messages, device safety, address verification and seven safe habits. Never link to a fictional attacker. | Planned |
-| Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the ten-point readiness check, eleven FAQs, invitation to the original chapters and localized credits. | Planned |
+| Support message | An abstract phone and printed card introduce impersonation and secrecy. | Live |
+| Source check | An abstract computer and ad introduce phishing, false downloads and return promises. | Live |
+| Payment review | Two records highlight a mismatched payment request. | Live |
+| Everyday protection | A phone, masked physical backup and cabinet hold seven approved habits. | Live |
+| Reflection | An open folio holds the optional checklist and prepares the return to the book. | Live |
+| Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the invitation to the original chapters and localized credits. | Planned |
 
 Geometry loads near the active position and shares a continuous ground plane, lighting and camera. A native modal is reserved for evidence attached to a visible object. The transcript has all live narrative and date-specific links. Reduced motion and unavailable WebGL use the same scroll cues and accessible actions.
 

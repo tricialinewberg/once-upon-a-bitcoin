@@ -30,6 +30,17 @@ export function finalCopy(lang: Language, type: 'FAQ' | 'closing' | 'footer') {
   return finalSection.split(/^### .*$/m)[(type === 'FAQ' ? 1 : 3) + index].trim()
 }
 
+export function faqEntries(lang:Language){
+  return [...finalCopy(lang,'FAQ').matchAll(/^\*\*(.*?)\*\* (.*)$/gm)].map(([,question,answer])=>({question,answer}))
+}
+
+export function securityHabits(lang:Language){
+  const [, , ,habits]=lesson(10,lang).split(/^## |^### /m)
+  const [title,table]=habits.trim().split('\n\n')
+  const [columns,,...rows]=table.split('\n').map(row=>row.split('|').slice(1,-1).map(cell=>cell.trim()))
+  return {title,columns,rows}
+}
+
 export const sources = [...sections[13].matchAll(/^\d+\. (.*?) — (https?:\/\/[^\s]+)/gm)]
   .map(([, title, url]) => ({title, url: title.startsWith('SEC') ? 'https://www.sec.gov/files/rules/sro/nysearca/2024/34-99306.pdf' : url}))
 export const artwork = {
