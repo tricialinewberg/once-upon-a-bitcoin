@@ -351,11 +351,18 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     if(current!==desired||inspectionMix!==targetMix||walletAnimating||ledgerAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
     else lastDraw=0
   }
-  const resize=new ResizeObserver(()=>{
-    if(!host.clientWidth||!host.clientHeight)return
-    camera.aspect=host.clientWidth/host.clientHeight
+  let width=0,height=0
+  function sizeCanvas(){
+    const nextWidth=host.clientWidth,nextHeight=host.clientHeight
+    if(!nextWidth||!nextHeight||(width===nextWidth&&height===nextHeight))return
+    width=nextWidth;height=nextHeight
+    camera.aspect=width/height
     camera.updateProjectionMatrix()
-    renderer.setSize(host.clientWidth,host.clientHeight,false)
+    renderer.setSize(width,height,false)
+  }
+  sizeCanvas()
+  const resize=new ResizeObserver(()=>{
+    sizeCanvas()
     schedule()
   })
   resize.observe(host)

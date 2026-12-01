@@ -8,7 +8,7 @@ for (const [width,height] of [[360,640],[390,844],[430,932],[768,1024],[1280,720
     const context = await browser.newContext({ viewport:{width,height}, hasTouch:width<800, reducedMotion:'reduce' })
     const page = await context.newPage()
     for (const path of ['/',...Array.from({length:7},(_,i)=>'/chapter/'+(i+1))]) {
-      await page.goto(path)
+      await page.goto(path,{waitUntil:'domcontentloaded'})
       await expect(page.locator('main h1')).toBeVisible()
       const dimensions = await page.evaluate(() => {
         const root = document.documentElement
@@ -23,7 +23,7 @@ for (const [width,height] of [[360,640],[390,844],[430,932],[768,1024],[1280,720
       })
       expect(dimensions, path).toEqual({fits:true,documentScroller:true,nested:false,endGap:0})
     }
-    await page.goto('/chapter/3')
+    await page.goto('/chapter/3',{waitUntil:'domcontentloaded'})
     await expect(page.getByRole('heading',{name:'Uma rede de pessoas e computadores.'})).toBeVisible()
     await expect(page.locator('.chapter-lesson .peer-stage img')).toBeVisible()
     await expect(page.locator('.comparison th')).toHaveCount(2)
@@ -32,7 +32,7 @@ for (const [width,height] of [[360,640],[390,844],[430,932],[768,1024],[1280,720
     else { await model.focus(); await page.keyboard.press('Space') }
     await expect(model).toHaveAttribute('aria-pressed','true')
     await expect(page.locator('#custody-explanation')).toContainText('já estão sob sua autocustódia')
-    if ([390,1440].includes(width)) {
+    if (process.env.CAPTURE_TEST_EVIDENCE==='1' && [390,1440].includes(width)) {
       await mkdir(output,{recursive:true})
       await page.evaluate(()=>window.scrollTo(0,0))
       await page.screenshot({fullPage:true,path:`${output}/${width}-chapter-iii.png`})
@@ -60,7 +60,7 @@ for (const [width,height] of [[360,640],[390,844],[430,932],[768,1024],[1280,720
     expect((await header.boundingBox())!.y).toBe(0)
     await page.keyboard.press('End')
     await expect.poll(()=>page.evaluate(()=>Math.abs(document.documentElement.scrollHeight-innerHeight-scrollY))).toBeLessThanOrEqual(1)
-    if ([390,1440].includes(width)) {
+    if (process.env.CAPTURE_TEST_EVIDENCE==='1' && [390,1440].includes(width)) {
       await page.evaluate(()=>window.scrollTo(0,0))
       await page.screenshot({fullPage:true,path:`${output}/${width}-chapter-iv.png`})
     }

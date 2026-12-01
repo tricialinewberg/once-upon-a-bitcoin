@@ -163,8 +163,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     const element=host.current
     let mounted=true
     setVisual('loading')
-    const init=requestAnimationFrame(()=>{
-      void import('./market').then(({mountMarket})=>{
+    void import('./market').then(({mountMarket})=>{
         if(!mounted)return
         const started=performance.now()
         director.current=mountMarket(element,position.current*journeyEnd,()=>{
@@ -177,11 +176,9 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           performance.measure('experience-first-draw',{start:started,end:performance.now()})
           setVisual('ready')
         },id=>activate.current(id,marker.current),paintMarker)
-      }).catch(()=>{if(mounted)setVisual('fallback')})
-    })
+    }).catch(()=>{if(mounted)setVisual('fallback')})
     return ()=>{
       mounted=false
-      cancelAnimationFrame(init)
       director.current?.dispose()
       director.current=null
     }
@@ -288,7 +285,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     <div className="experience-viewport" data-visual={reduced?'still':visual} data-finale={cue.end?'credits':beat.finale!==undefined?'return':undefined}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
-        {prologue?<img src="/hero-closed.webp" alt="" width="1344" height="646" />:beat.event&&
+        {prologue?<img src="/hero-closed.webp" fetchPriority="high" alt="" width="1344" height="646" />:beat.event&&
           <div className="experience-reading-title"><span>{beat.event.year}</span><strong>{t(beat.event.title)}</strong></div>}
         {beat.title&&<div className="experience-reading-title"><strong>{t(beat.title)}</strong></div>}
         {beat.finale!==undefined&&<div className="experience-finale-still">
