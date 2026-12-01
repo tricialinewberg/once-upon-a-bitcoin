@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { educationNotice, pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
+import { useExperienceSound } from './use-experience-sound'
 import { resetImmersiveActivities } from '../activity-state'
 import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
 import { practical, practicalPosition, practicalStep } from './practice-story'
@@ -68,7 +69,8 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const language = useRef(lang)
   language.current = lang
   const [reduced,setReduced] = useState(() => matchMedia(reducedQuery).matches)
-  const speech = useSpeech(lang)
+  const speech = useSpeech(lang,true)
+  const {sound,status:soundStatus,toggle:toggleSound}=useExperienceSound(()=>position.current*journeyEnd,speech.status==='playing')
   const t = (copy:Copy) => pick(lang,copy)
   const {beat}=cue
   const stop = useRef(speech.stop)
@@ -136,6 +138,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       if(Math.abs(next-position.current)>.0001){
         position.current=next
         director.current?.update(next*journeyEnd)
+        sound.current?.move(next*journeyEnd)
       }
       if(progressBar.current)progressBar.current.value=Math.round(next*100)
     }
@@ -233,6 +236,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     setTranscriptOpen(false)
     if(captionTools.current)captionTools.current.open=false
     director.current?.inspect(id)
+    sound.current?.discovery()
     setSelected(id)
   }
   function dismissDiscovery(){
@@ -254,7 +258,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   function narration() {
     if(speech.status==='playing')speech.pause()
     else if(speech.status==='paused')speech.resume()
-    else speech.play(units,speech.status==='complete'?0:index)
+    else speech.play(units,speech.status==='complete'?0:index,.88)
   }
   function restart() {
     speech.stop()
@@ -265,6 +269,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     setTranscriptOpen(false)
     setCursor({beat:beats[0],lang,index:0})
     position.current=0
+    sound.current?.move(0,true)
     cueRef.current={beat:beats[0],discovery:null,end:false}
     setCue(cueRef.current)
     if(progressBar.current)progressBar.current.value=0
@@ -328,6 +333,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           data-emphasized={showEmphasis && emphasis===currentLine || undefined}>{currentLine}</p>}
         <p className="experience-status" role="status">{speech.status==='unavailable'?t(['Voz local indisponível. A transcrição está disponível.','Local voice unavailable. The transcript is available.']):
           speech.status==='error'?t(['Não foi possível reproduzir a narração.','Narration could not play.']):
+          soundStatus==='unavailable'?t(['Som ambiente indisponível.','Ambient sound unavailable.']):
           reduced||visual==='fallback'?t(['Versão de leitura','Reading mode']):
           visual==='loading'?t(['Preparando a cena…','Preparing the scene…']):''}</p>
         <div className="experience-dock">
@@ -336,6 +342,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
               aria-label={speech.status==='playing'?t(['Pausar narração','Pause narration']):speech.status==='paused'?t(['Continuar narração','Resume narration']):t(['Reproduzir narração','Play narration'])}>
               <ExperienceIcon kind={speech.status==='playing'?'pause':'play'} />
               <span>{speech.status==='playing'?t(['Pausar','Pause']):speech.status==='paused'?t(['Continuar','Resume']):t(['Narrar','Narrate'])}</span>
+            </button>
+            <button type="button" className="experience-control" onClick={toggleSound}
+              aria-label={t(['Som ambiente','Ambient sound'])} title={t(['Som ambiente','Ambient sound'])}
+              aria-pressed={soundStatus==='on'||soundStatus==='starting'}>
+              <ExperienceIcon kind={soundStatus==='on'||soundStatus==='starting'?'sound':'muted'} />
             </button>
             <details className="experience-caption-tools" ref={captionTools} onToggle={event=>{
               if(event.currentTarget.open && transcriptOpen)setTranscriptOpen(false)
@@ -407,15 +418,19 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       </div>
     </div>
     {selected&&<DiscoveryDialog id={selected} lang={lang} onDismiss={dismissDiscovery}
-      onState={value=>director.current?.simulate(selected,value)}/>}
+      onState={value=>{
+        director.current?.simulate(selected,value)
+        if(selected!=='coin'&&selected!=='fees')sound.current?.discovery()
+      }}/>}
   </main>
 }
 
-function ExperienceIcon({kind}:{kind:'play'|'pause'|'captions'|'restart'|'transcript'}) {
+function ExperienceIcon({kind}:{kind:'play'|'pause'|'captions'|'restart'|'transcript'|'sound'|'muted'}) {
   return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {kind==='play'?<path d="M8 5l12 7-12 7z" fill="currentColor"/>:kind==='pause'?<path d="M9 5v14m6-14v14" />:
       kind==='transcript'?<path d="M6 3h9l3 3v15H6zM9 9h6m-6 4h6m-6 4h4"/>:
       kind==='restart'?<path d="M4 11a8 8 0 1 1 2.7 7M4 5v6h6"/>:
+      kind==='sound'||kind==='muted'?<><path d="M3 10h4l5-4v12l-5-4H3z"/>{kind==='sound'?<path d="M15 9a4 4 0 0 1 0 6m3-8a7 7 0 0 1 0 10"/>:<path d="m16 10 4 4m0-4-4 4"/>}</>:
       <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4m2 0h4M7 14h6m2 0h2"/></>}
   </svg>
 }
