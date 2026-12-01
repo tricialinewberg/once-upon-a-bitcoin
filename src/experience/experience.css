@@ -161,6 +161,20 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .discovery-close { flex: none; display: grid; place-items: center; width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: 50%; color: var(--ink); background: transparent; }
 .discovery-close:hover { background: var(--tint); }
 .discovery-sheet p { margin-block: .55rem; }
+.discovery-dialog[data-discovery="ledger"] {
+  max-height: min(18rem,43svh);
+  margin-block: auto max(.65rem,env(safe-area-inset-bottom));
+}
+.discovery-dialog[data-discovery="ledger"]::backdrop { background: #161e2129; }
+.discovery-dialog[data-discovery="ledger"] .discovery-sheet { padding: .6rem .8rem; }
+.discovery-dialog[data-discovery="ledger"] h2 { font-size: clamp(1.12rem,2.3vw,1.55rem); }
+.discovery-dialog[data-discovery="ledger"] .discovery-choices { gap: .25rem; margin-block: .45rem; }
+.discovery-dialog[data-discovery="ledger"] .discovery-choices button { padding-inline: .42rem; }
+.ledger-context,.history-interpretation { font-size: .81rem; color: var(--muted); }
+.ledger-result { min-height: 2.9em; }
+@media (min-width: 48rem) {
+  .discovery-dialog[data-discovery="ledger"] { width: min(24rem,38vw); max-height: min(32rem,70svh); margin-block: auto; }
+}
 .discovery-dialog:is([data-discovery="receive"],[data-discovery="send"],[data-discovery="review"],[data-discovery="habits"]) { scroll-padding-block-start: 4.75rem; }
 .discovery-dialog:is([data-discovery="receive"],[data-discovery="send"],[data-discovery="review"],[data-discovery="habits"]) .discovery-header {
   position: sticky;

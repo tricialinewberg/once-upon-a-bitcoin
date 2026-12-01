@@ -16,6 +16,8 @@ export function makeHistoryWorld(scene:T.Scene) {
   const rooms=new Map<number,T.Group>()
   const objects:WorldObject[]=[]
   const decals:T.Texture[]=[]
+  let terminal: T.MeshStandardMaterial | undefined
+  let genesis: T.Group | undefined
   const box=(group:T.Group,mat:T.Material,x:number,y:number,z:number,w:number,h:number,d:number)=>{
     const mesh=new T.Mesh(boxGeometry,mat)
     mesh.position.set(x,y,z);mesh.scale.set(w,h,d);group.add(mesh)
@@ -120,25 +122,69 @@ export function makeHistoryWorld(scene:T.Scene) {
   function prepare(index:number){
     if(rooms.has(index)||index<0||index>9)return
     const start=performance.now()
-    const {room,table}=station(index)
-    switch(index){
-      case 0:{
-        computer(table,.54,-.25)
+    if(index<2){
+      const room=new T.Group()
+      room.position.z=stationZ(index)
+      if(index===0){
+        // A working surface runs into the wall. No specific person or room is depicted.
+        box(room,edge,-.58,1.47,-1.18,3.07,3.1,.16)
+        box(room,edge,1.85,1.47,-1.18,.38,3.1,.16)
+        box(room,panel,-1.54,1.56,-.68,.17,3.05,1)
+        for(const x of [-1.12,-.76,-.4,.0,.4,.8,1.2])box(room,timber,x,1.5,-1.076,.014,3.05,.02)
+        box(room,timber,0,.76,-.16,2.82,.12,1.55)
+        box(room,edge,-1.2,.36,-.3,.17,.74,1.09)
+        box(room,brass,1.04,1.48,-.86,.028,1.18,.028)
+        box(room,brass,.93,1.88,-.67,.28,.028,.35)
+        box(room,ivory,.93,1.855,-.67,.24,.016,.29)
+        const desk=new T.Group()
+        desk.position.set(.46,.822,-.31)
+        desk.rotation.y=-.19
+        computer(desk,0,0)
+        terminal=screen.clone()
+        box(desk,terminal,0,.452,.266,.486,.345,.006)
+        engraving(desk,'P2P / 2008',0,.565,.272,.37,'#dbedd6')
+        for(let i=0;i<5;i++)box(desk,teal,-.05,.50-i*.044,.273,.31-i%3*.041,.011,.003)
+        room.add(desk)
         const document=new T.Group()
-        document.position.set(-.53,.16,.21);document.rotation.x=-.93;document.rotation.z=.11
-        box(document,paper,0,0,0,.6,.56,.019)
-        box(document,edge,-.06,.15,.011,.34,.019,.003)
-        for(let i=0;i<7;i++)box(document,timber,-.047-(i%3)*.026,.082-i*.046,.011,.37-(i%3)*.052,.007,.004)
-        table.add(document)
+        document.position.set(-.49,1.041,.25)
+        document.rotation.set(-1.04,0,-.13)
+        document.scale.setScalar(.88)
+        box(document,ivory,.045,-.037,-.012,.72,.87,.016)
+        box(document,paper,0,0,0,.71,.86,.013)
+        engraving(document,'BITCOIN',0,.27,.012,.52,'#332921')
+        engraving(document,'PEER TO PEER',0,.16,.012,.51,'#645146')
+        for(let i=0;i<9;i++)box(document,timber,-.027-(i%3)*.021,.076-i*.052,.009,.52-(i%3)*.042,.005,.003)
+        room.add(document)
         room.updateMatrixWorld(true)
         const anchor=document.getWorldPosition(new T.Vector3())
-        objects.push({id:'archive',anchor,hit:new T.Box3().setFromCenterAndSize(anchor,new T.Vector3(.72,.45,.59))})
-        break
+        const hit=new T.Box3().setFromCenterAndSize(anchor,new T.Vector3(.77,.64,.82))
+        anchor.y+=.34
+        objects.push({id:'archive',anchor,hit})
+      }else{
+        box(room,blueSteel,-.61,1.1,-1.3,3.08,2.8,.11)
+        box(room,edge,2.02,1.1,-1.3,.55,2.8,.11)
+        const floor=new T.Mesh(new T.PlaneGeometry(5,3.6),blueSteel)
+        floor.rotation.x=-Math.PI/2;floor.position.set(0,.041,-.2);room.add(floor)
+        for(const r of [.68,1.02,1.4]){
+          const ring=new T.Mesh(new T.RingGeometry(r-.012,r,48),new T.MeshBasicMaterial({color:r===.68?0xc28d5c:0x506a6a,side:T.DoubleSide}))
+          ring.rotation.x=-Math.PI/2;ring.position.y=.046;room.add(ring)
+        }
+        genesis=new T.Group()
+        genesis.position.set(0,1.02,.06)
+        box(genesis,black,0,0,0,.98,.70,.73)
+        for(const x of [-.465,.465])for(const y of [-.326,.326])box(genesis,brass,x,y,0,.021,.021,.76)
+        for(const y of [-.328,.328])box(genesis,brass,0,y,.37,.95,.019,.019)
+        box(genesis,blueSteel,0,0,.373,.87,.57,.018)
+        engraving(genesis,'BLOCK 0',0,.097,.385,.75,'#f2d4a9')
+        engraving(genesis,'2009-01-03',0,-.14,.387,.65,'#a9c1bd')
+        room.add(genesis)
       }
-      case 1:
-        computer(table,-.43,-.25)
-        for(let i=0;i<3;i++)box(table,i===0?brass:teal,.43+i*.17,.175+i*.07,.19-i*.21,.21,.24+i*.14,.23)
-        break
+      scene.add(room);rooms.set(index,room)
+      performance.measure('experience-history-station',{start,end:performance.now()})
+      return
+    }
+    const {room,table}=station(index)
+    switch(index){
       case 2:
         for(const x of [-.48,.48]){
           box(table,paper,x,.095,.04,.86,.09,.87)
@@ -188,12 +234,19 @@ export function makeHistoryWorld(scene:T.Scene) {
   }
   return {
     objects,
-    show(index:number,visible:boolean){
+    show(index:number,visible:boolean,progress:number){
       ground.visible=visible
       if(visible){
         for(let neighbor=index-1;neighbor<=index+1;neighbor++)prepare(neighbor)
       }
       for(const [id,room] of rooms)room.visible=visible&&Math.abs(id-index)<=1
+      if(terminal)terminal.emissiveIntensity=.08+1.05*T.MathUtils.smoothstep(progress,.146,.212)
+      if(genesis){
+        const reveal=T.MathUtils.smoothstep(progress,.242,.279)
+        genesis.position.y=.51+.55*reveal
+        genesis.scale.set(.84+.16*reveal,.21+.79*reveal,.88+.12*reveal)
+        genesis.rotation.y=.28*(1-reveal)
+      }
     },
     disposeShared(){
       boxGeometry.dispose();cylinder.dispose();sphere.dispose()

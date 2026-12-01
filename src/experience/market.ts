@@ -39,6 +39,8 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   key.position.set(-3,6,4)
   const fill=new T.DirectionalLight(0xffd4ad,.78)
   fill.position.set(4,1,-3)
+  const warmFill=fill.color.clone()
+  const coolFill=new T.Color(0xa4d9dc)
   scene.add(key,fill,new T.HemisphereLight(0xffeed8,0x745142,2.05))
   const bookStart=performance.now()
   const {book,hinge}=makeBook()
@@ -59,6 +61,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   contact.position.y=-.075
   scene.add(contact)
   const dusk=new T.Color(0x3c2921), archive=new T.Color(0x625040), digital=new T.Color(0x304747), workbench=new T.Color(0x4d4137)
+  const genesisAtmosphere=new T.Color(0x203034)
   const atmosphere=dusk.clone()
   const fog=new T.FogExp2(atmosphere,.105)
   scene.background=atmosphere
@@ -66,13 +69,24 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   const gaze=new T.Vector3(), closer=new T.Vector3()
   const openingRoute=new T.CatmullRomCurve3([
     new T.Vector3(1.98,2.13,3.62),new T.Vector3(.94,2.42,3.36),new T.Vector3(.25,2.6,2.62),
-    new T.Vector3(.83,1.94,1.27),new T.Vector3(1.72,1.51,firstStation+2.46),
+    new T.Vector3(.28,1.55,.91),new T.Vector3(-.04,1.48,firstStation+2.26),
   ])
   const openingGaze=new T.CatmullRomCurve3([
     new T.Vector3(-.30,.06,0),new T.Vector3(0,.19,0),new T.Vector3(0,.30,-.15),
-    new T.Vector3(-.41,.54,-1.45),new T.Vector3(-.49,1.06,firstStation),
+    new T.Vector3(-.24,.56,-1.34),new T.Vector3(-.30,1.02,firstStation+.13),
   ])
+  const originShots = [
+    {at:.17,eye:[-.04,1.48,firstStation+2.26],look:[-.30,1.02,firstStation+.13]},
+    {at:.199,eye:[-.25,1.72,firstStation+1.60],look:[-.27,1.02,firstStation+.03]},
+    {at:.227,eye:[.30,1.45,firstStation+1.67],look:[.09,1.12,firstStation-.07]},
+    {at:.244,eye:[1.30,1.50,firstStation-1.34],look:[.13,.95,stationZ(1)+.08]},
+    {at:.263,eye:[.45,1.38,stationZ(1)+2.32],look:[0,.97,stationZ(1)]},
+    {at:.304,eye:[-.30,1.51,stationZ(1)+2.10],look:[0,1.02,stationZ(1)]},
+    {at:.313,eye:[1.29,1.52,stationZ(1)-1.01],look:[-.36,1.06,stationZ(2)]},
+    {at:.33,eye:[1.72,1.51,stationZ(2)+2.46],look:[-.49,1.06,stationZ(2)]},
+  ].map(({at,eye,look})=>({at,eye:new T.Vector3().fromArray(eye),look:new T.Vector3().fromArray(look)}))
   const position=new T.Vector3(), target=new T.Vector3()
+  const networkEye=new T.Vector3(), networkGaze=new T.Vector3()
   let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0
   let inspection:WorldObject|undefined,inspectionMix=0,inspecting=false
   let world:ReturnType<typeof makeHistoryWorld>|undefined
@@ -94,10 +108,12 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   function loadHistory() {
     if(requested)return
     requested=true
+    const started=performance.now()
     // Let the opening submit before history code starts loading.
     void import('./history-world').then(({makeHistoryWorld})=>{
       if(disposed)return
       world=makeHistoryWorld(scene)
+      performance.measure('experience-history-load',{start:started,end:performance.now()})
       interaction.load(world.objects,[])
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
@@ -106,9 +122,11 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     if(!world||practiceRequested)return
     const objects=world.objects
     practiceRequested=true
+    const started=performance.now()
     void import('./practice-world').then(({makePracticeWorld})=>{
       if(disposed)return
       practice=makePracticeWorld(scene,objects)
+      performance.measure('experience-practice-load',{start:started,end:performance.now()})
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
   }
@@ -211,6 +229,11 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
         position.lerpVectors(new T.Vector3(1.72-.48*.38,1.51+.48*.28,stationZ(9)+2.94),position,entry)
         target.lerpVectors(new T.Vector3(.49,1.06,stationZ(9)),target,entry)
       }
+      if(index===11){
+        const settle=smooth(local/.22)*(1-smooth((local-.75)/.25))
+        position.lerp(networkEye.set(.43,1.61,stationZ(11)+(camera.aspect<.76?3.26:2.86)),settle)
+        target.lerp(networkGaze.set(0,1.36,stationZ(11)),settle)
+      }
       if(index===17){
         const arrival=smooth((view-walletStart)/.045)
         position.lerpVectors(new T.Vector3(1.72,1.51,stationZ(16)+2.31),position,arrival)
@@ -229,6 +252,20 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       camera.position.copy(position)
       gaze.copy(target)
     }
+    if(view>historyStart&&view<historyStart+2*historyStep){
+      const next=originShots.findIndex(shot=>shot.at>=view)
+      if(next>0){
+        const a=originShots[next-1],b=originShots[next]
+        const blend=smooth((view-a.at)/(b.at-a.at))
+        camera.position.lerpVectors(a.eye,b.eye,blend)
+        gaze.lerpVectors(a.look,b.look,blend)
+        if(camera.aspect<.76){
+          camera.position.z+=.18*smooth((view-.17)/.015)*(1-smooth((view-.307)/.023))
+          camera.position.z+=.26*smooth((view-.18)/.025)*(1-smooth((view-.217)/.025))
+          gaze.x-=.11*smooth((view-.174)/.028)*(1-smooth((view-.213)/.024))
+        }
+      }
+    }
     if(returning){
       const travel=smooth(passage/.48)
       const settle=smooth((passage-.54)/.31)
@@ -239,12 +276,19 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       gaze.lerp(target,travel)
     }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
+    const genesisMood=smooth((view-.226)/.038)*(1-smooth((view-.304)/.026))
+    atmosphere.lerp(genesisAtmosphere,genesisMood)
+    const networkMood=index===11?smooth(local/.21)*(1-smooth((local-.75)/.25)):0
+    atmosphere.lerp(genesisAtmosphere,networkMood)
+    const cool=Math.max(genesisMood,networkMood)
+    fill.color.copy(warmFill).lerp(coolFill,cool)
+    fill.intensity=.78+.42*cool
     atmosphere.lerp(workbench,smooth((view-walletStart)/.16))
     atmosphere.lerp(digital,smooth((view-transactionStart)/.32))
     atmosphere.lerp(workbench,smooth((view-securityStart)/.38)*.62)
     atmosphere.lerp(dusk,smooth(passage/.65))
     fog.color.copy(atmosphere)
-    world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118&&index<=10)
+    world?.show(Math.min(9,index+(moving>.48?1:0)),view>.112&&index<=10,view)
     practice?.show(Math.max(0,Math.min(6,index-10+(moving>.48?1:0))),view>practicalStart&&index<=17)
     wallet?.show(Math.max(0,Math.min(walletStory.length-1,index-17+(moving>.48?1:0))),index>=17&&index<=23)
     transaction?.show(Math.max(0,Math.min(transactionStory.length-1,index-23+(moving>.48?1:0))),index>=23&&index<=securityFirstStation)
@@ -254,6 +298,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       if(stage!==illustratedStage){transaction?.simulate('journey',stage);illustratedStage=stage}
     }else if(!inspecting)illustratedStage=-1
     const walletAnimating=wallet?.animate(elapsed)
+    const ledgerAnimating=practice?.animate(elapsed)
     const transactionAnimating=transaction?.animate(elapsed)
     const securityAnimating=security?.animate(elapsed)
     const targetMix=inspecting?1:0
@@ -266,6 +311,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     const openingFov=camera.aspect<.76?56:36
     const historyFov=camera.aspect<.76?69:39
     camera.fov=T.MathUtils.lerp(openingFov,historyFov,smooth((view-.103)/.067))
+    if(camera.aspect<.76)camera.fov-=11*smooth((view-.14)/.04)*(1-smooth((view-.30)/.03))
     if(returning&&camera.aspect<.76)camera.fov+=8*smooth(passage/.27)*(1-smooth((passage-.52)/.24))
     camera.updateProjectionMatrix()
     camera.lookAt(gaze)
@@ -279,7 +325,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
       first=false;onFirstFrame()
     }
-    if(current!==desired||inspectionMix!==targetMix||walletAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
+    if(current!==desired||inspectionMix!==targetMix||walletAnimating||ledgerAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
     else lastDraw=0
   }
   const resize=new ResizeObserver(()=>{

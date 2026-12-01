@@ -66,14 +66,24 @@ function Ledger({t,onState}:{t:Localize;onState:(value:number)=>void}) {
   const [selected,setSelected]=useState(0)
   const entry=entries[selected]
   return <>
-    <p>{t(['Bitcoin é dinheiro digital com uma rede própria. O saldo é registrado na rede. A carteira gerencia as chaves que autorizam movimentações.',
-      'Bitcoin is digital money with its own network. Balances are recorded on the network. Wallets manage the keys that authorize spending.'])}</p>
+    <p className="ledger-context">{t(['Simulação simplificada · dois nós verificam separadamente.','Simplified simulation · two nodes check independently.'])}</p>
     <div className="discovery-choices" role="group" aria-label={t(['Etapa do registro fictício','Fictional ledger step'])}>
-      {entries.map((item,i)=><button type="button" key={i} aria-pressed={selected===i} onClick={()=>{setSelected(i);onState(i)}}>{t(item.heading)}</button>)}
+      {([['Preparar','Prepare'],['Saída disponível','Unspent output'],['Saída já gasta','Spent output']] as Copy[]).map((label,i)=>
+        <button type="button" key={i} aria-pressed={selected===i} onClick={()=>{setSelected(i);onState(i)}}>{t(label)}</button>)}
     </div>
-    <div className="discovery-paper" aria-live="polite" aria-atomic="true">
-      <h3>{t(entry.heading)}</h3><p>{t(entry.body)}</p>
-    </div>
+    <p className="ledger-result" role="status" aria-atomic="true">{t(selected===0
+      ? ['Escolha um registro fictício para verificar.','Choose a fictional record to check.']
+      : selected===1
+        ? ['Nó A: passa. Nó B: passa. A saída ainda não foi gasta e as demais regras do exemplo foram cumpridas.','Node A: passes. Node B: passes. The output is unspent and the other rules in this example are satisfied.']
+        : ['Nó A: rejeita. Nó B: rejeita. A saída já foi gasta.','Node A: rejects. Node B: rejects. The output was already spent.'])}</p>
+    <details className="discovery-details">
+      <summary>{t(['Como funciona','How it works'])}</summary>
+      <p>{t(discoveries.ledger.description)}</p>
+      <p>{t(['Cada nó aplica as regras localmente. A verificação deste exemplo não exige votação nem aprovação de todos os participantes.','Each node applies the rules locally. Verification in this example requires neither a vote nor approval from every participant.'])}</p>
+      <p>{t(['Bitcoin é dinheiro digital com uma rede própria. O saldo é registrado na rede. A carteira gerencia as chaves que autorizam movimentações.',
+        'Bitcoin is digital money with its own network. Balances are recorded on the network. Wallets manage the keys that authorize spending.'])}</p>
+      <p>{t(entry.body)}</p>
+    </details>
     <details className="discovery-details">
       <summary>{t(['Autonomia, privacidade e acesso','Control, privacy and access'])}</summary>
       <p>{t(['Com uma carteira própria, você pode guardar e enviar bitcoin, inclusive entre países, sem autorização de um banco ou corretora. A rede não exige nome, CPF ou endereço pessoal. Serviços de compra podem exigir identificação e as transações da rede principal são públicas e rastreáveis.',
@@ -128,7 +138,11 @@ export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <p>{t(discoveries[id].description)}</p>
+      {id!=='ledger'&&<p>{t(discoveries[id].description)}</p>}
+      {id==='archive'&&<p className="history-interpretation">{t([
+        'A cena é uma interpretação visual. O link em cada registro leva à fonte histórica.',
+        'The scene is a visual interpretation. Each record links to its historical source.',
+      ])}</p>}
       {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:id==='ledger'?<Ledger t={t} onState={onState}/>:
         id==='coin'?<Calculator lang={lang} embedded/>:id==='issuance'||id==='scale'||id==='keys'?
           <Simulation id={id} t={t} onState={onState}/>:Object.hasOwn(transactionDiscoveries,id)?

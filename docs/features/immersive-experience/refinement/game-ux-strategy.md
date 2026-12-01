@@ -4,6 +4,12 @@ Status: proposed. Reuse existing state, approved translations, educational copy 
 
 **Interaction model:** curiosity → action → visible consequence → understanding. Each cue should afford one meaningful action. A projected action and its HTML equivalent must share an ID and state. Every activity stays optional and can be left without disrupting narration or access to the rest of the journey.
 
+### Ledger prototype in 22F.3
+
+**Verify** remains at the existing ledger position, after the historical sequence. A compact control sheet leaves the 3D branches visible. The learner chooses a fictitious unspent output or one already spent. Two peer paths carry copies of the same example to separate nodes. A passing example ends at a check on each branch. An already-spent output produces two rejection marks and packets retreat partway along their incoming routes. These marks and trajectories are reinforced by a live text result. Other nodes and links provide context without implying unanimous approval or a coordinating authority.
+
+The HTML result, simulation boundary, original explanatory text, keyboard operation and discovery focus restoration remain available with WebGL unavailable or reduced motion enabled. This example abstracts other validity rules, assumes both nodes have the same relevant history, and does not model confirmation.
+
 | Discovery | Current action or consequence | Proposed verb and meaningful consequence |
 | --- | --- | --- |
 | Archive | Explore year buttons and sources in a dialog | **Inspect** the source. Align matching document, block or date while preserving all nine chronological scroll beats and verified links. |

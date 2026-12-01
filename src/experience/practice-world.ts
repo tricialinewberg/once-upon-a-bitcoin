@@ -12,6 +12,7 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
   const sphere=new T.SphereGeometry(1,32,20)
   const rooms=new Map<number,T.Group>()
   const effects=new Map<DiscoveryId,(state:number)=>void>()
+  let renderLedger: ((elapsed:number)=>boolean) | undefined
   const floor=new T.Group()
   const v=(x:number,y:number,z:number)=>new T.Vector3(x,y,z)
   function shape(group:T.Group,geometry:T.BufferGeometry,material:T.Material,x:number,y:number,z:number,sx:number,sy:number,sz:number){
@@ -28,10 +29,12 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
     link.quaternion.setFromUnitVectors(v(0,1,0),b.clone().sub(a).normalize())
     return link
   }
-  function mark(room:T.Group,id:DiscoveryId,x:number,y:number,z:number,w:number,h:number,d:number){
+  function mark(room:T.Group,id:DiscoveryId,x:number,y:number,z:number,w:number,h:number,d:number,markerOffset=0){
     room.updateMatrixWorld(true)
     const anchor=room.localToWorld(v(x,y,z))
-    objects.push({id,anchor,hit:new T.Box3().setFromCenterAndSize(anchor,v(w,h,d))})
+    const hit=new T.Box3().setFromCenterAndSize(anchor,v(w,h,d))
+    anchor.y+=markerOffset
+    objects.push({id,anchor,hit})
   }
   box(floor,dark,0,-.13,-58.7,10,.26,26)
   box(floor,stone,0,.004,-58.7,2.28,.024,26)
@@ -45,6 +48,58 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
     const room=new T.Group()
     room.position.z=stationZ(10+index)
     const side=(10+index)%2===0?-.49:.49
+    if(index===1){
+      const graphite=new T.MeshBasicMaterial({color:0x172629})
+      const inactive=new T.MeshBasicMaterial({color:0x54706e})
+      const valid=new T.MeshBasicMaterial({color:0x9fd2ad})
+      const invalid=new T.MeshBasicMaterial({color:0xe7aa78})
+      const points=[v(0,1.07,.32),v(-.70,1.58,-.10),v(.72,1.58,-.17),v(-1.22,.88,-.84),v(.45,.83,-1.04),v(0,1.88,-1.13)]
+      box(room,graphite,0,1.2,-1.63,5.8,4,.055)
+      box(room,graphite,0,-.02,-.3,4.75,.1,3.7)
+      for(const y of [.34,.78,1.22,1.66,2.1,2.54])box(room,inactive,0,y,-1.578,4.25,.006,.006)
+      for(const x of [-1.9,-1.4,-.9,-.4,.1,.6,1.1,1.6])box(room,inactive,x,1.42,-1.579,.006,2.2,.006)
+      for(const [a,b] of [[0,1],[0,2],[1,3],[1,5],[2,4],[2,5],[3,4],[4,5]])rod(room,inactive,points[a],points[b],.009)
+      const paths=[1,2].map(id=>rod(room,brass,points[0],points[id],.017))
+      points.forEach((point,i)=>{
+        ball(room,i<3?teal:blue,point,i<3?.117:.07)
+        const ring=new T.Mesh(new T.TorusGeometry(i<3?.173:.101,.009,6,28),i===0?brass:inactive)
+        ring.position.copy(point);room.add(ring)
+      })
+      const packets=[1,2].map(()=>box(room,paper,0,0,0,.105,.105,.105))
+      const resultMarks=[1,2].map(id=>{
+        const point=points[id].clone().add(v(0,.29,.075))
+        const segment=(mat:T.Material,ax:number,ay:number,bx:number,by:number)=>rod(room,mat,
+          point.clone().add(v(ax,ay,0)),point.clone().add(v(bx,by,0)),.014)
+        return {
+          pass:[segment(valid,-.10,0,-.035,-.06),segment(valid,-.035,-.06,.111,.08)],
+          fail:[segment(invalid,-.075,-.075,.075,.075),segment(invalid,-.075,.075,.075,-.075)],
+        }
+      })
+      let elapsed=0,state=0
+      renderLedger=delta=>{
+        if(!room.visible)return false
+        elapsed+=delta
+        for(let i=0;i<2;i++){
+          const progress=T.MathUtils.smoothstep(elapsed,i*95,430+i*130)
+          const reject=state===2
+          const amount=reject?progress-.38*T.MathUtils.smoothstep(elapsed,490+i*75,790+i*90):progress
+          packets[i].position.lerpVectors(points[0],points[i+1],state===0?0:amount)
+          packets[i].rotation.z=progress*.6
+          packets[i].visible=state!==0||i===0
+          packets[i].material=reject?invalid:paper
+          paths[i].material=state===0?brass:progress>=1?(reject?invalid:valid):brass
+          resultMarks[i].pass.forEach(mark=>{mark.visible=state===1&&progress>=1})
+          resultMarks[i].fail.forEach(mark=>{mark.visible=reject&&progress>=1})
+        }
+        return state!==0&&elapsed<900
+      }
+      effects.set('ledger',value=>{state=value;elapsed=0;renderLedger?.(0)})
+      mark(room,'ledger',0,1.07,.32,.45,.46,.43,-.34)
+      scene.add(room);rooms.set(index,room)
+      effects.get('ledger')?.(0)
+      performance.measure('experience-practice-build',{start,end:performance.now()})
+      return
+    }
     const work=new T.Group()
     work.position.set(side,.78,0)
     room.add(work)
@@ -64,23 +119,6 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
         work.add(receipt)
       }
       mark(room,'receipts',side,1.04,.13,1.55,.69,.65)
-    }
-    if(index===1){
-      const peers=[v(-.69,.25,.19),v(-.25,.71,-.16),v(.24,.30,.28),v(.63,.63,-.17),v(.76,.25,.14)]
-      const links=[[0,1],[0,2],[1,3],[2,3],[2,4],[3,4]].map(([a,b])=>rod(work,brass,peers[a],peers[b]))
-      const nodes=peers.map(point=>{
-        rod(work,dark,v(point.x,.03,point.z),point,.019)
-        return ball(work,teal,point,.094)
-      })
-      const packet=box(work,paper,0,.1,0,.14,.1,.11)
-      effects.set('ledger',step=>{
-        packet.position.copy(peers[[0,2,4][step]]).y+=.17
-        packet.material=step===2?leather:paper
-        nodes.forEach((node,i)=>{node.material=i<=step+1?junction:teal})
-        links.forEach((link,i)=>{link.material=step===2&&i===4?leather:brass})
-      })
-      effects.get('ledger')?.(0)
-      mark(room,'ledger',side,1.2,.13,1.66,.75,.7)
     }
     if(index===2){
       const proposal=box(work,teal,-.71,.35,-.17,.48,.61,.47)
@@ -152,10 +190,11 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
   }
   return {
     show(index:number,visible:boolean){
-      floor.visible=visible
+      floor.visible=visible&&index!==1
       if(visible)for(let near=index-1;near<=index+1;near++)prepare(near)
       for(const [id,room] of rooms)room.visible=visible&&Math.abs(id-index)<=1
     },
+    animate(elapsed:number){return renderLedger?.(elapsed)??false},
     simulate(id:DiscoveryId,state:number){effects.get(id)?.(state)},
   }
 }

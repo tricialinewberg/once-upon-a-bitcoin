@@ -2,6 +2,18 @@
 
 Proposed production sequence. A–J are internal divisions. Keep one continuous scroll, with optional discoveries and the chronological order of the approved [Portuguese](../continuous-narrative-pt.md) and [English](../continuous-narrative-en.md) narratives.
 
+## 22F.3 vertical slice
+
+| Shot | Implemented progression |
+| --- | --- |
+| Book to archive | The original book opens under the existing light. The gaze starts with the spine and open page, dips towards the paper, then reaches a working desk at the same height as the archival document. |
+| 2008 | A warm, shallow room frames an angled document and CRT. An insert favors the paper before attention shifts to the terminal. The screen brightens as the proposal arrives. The Archive control still opens the dated source record. |
+| 2009 | The camera passes through the edge of the archive, then holds on Block 0 inside a cooler space. A compact record gains height as it resolves. Concentric floor guides establish scale without depicting a later network at the moment of genesis. |
+| Return to the existing history sequence | The camera exits toward the 2010 framing. Later historical milestones stay in their original order and retain their existing environments. |
+| Peer verification excerpt | After history and the receipts beat, a depth-layered node field replaces the ledger pedestal. The camera settles during inspection and returns to the existing path toward issuance. Two separately animated branches show local checks of the visitor’s fictional record. |
+
+All four shots follow native scroll progress. The ledger animation runs only in response to a choice. Reduced motion and unavailable WebGL use the existing reading route and equivalent interaction text. See the [22F.3 review](../22f3-review.md) for visual evidence and browser measurements.
+
 | Division | Opening image and cut | Development, motion and exit | Portrait priority |
 | --- | --- | --- | --- |
 | A · Opening | Establish a still book in a pool of light | Hold long enough to orient, then push gently as the page becomes a paper surface. Start caption independently of renderer startup. | Center the spine and focal page above the caption. |
