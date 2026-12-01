@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 
-const baseURL = process.env.CHAPTER_REVIEW_URL ?? 'http://127.0.0.1:5173'
 const output = 'screenshots/correction-06'
 
 for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
   test(`shared layout at ${width} × ${height}`,async ({browser}) => {
     test.setTimeout(160000)
-    const context = await browser.newContext({baseURL,viewport:{width,height},hasTouch:width<1000,isMobile:width<768,reducedMotion:'reduce'})
+    const context = await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width,height},hasTouch:width<1000,isMobile:width<768,reducedMotion:'reduce'})
     try {
       const page=await context.newPage()
       const prefix=width===390?'mobile':width===1280?'desktop-1280':width===1440?'desktop':'tablet'
@@ -69,9 +68,9 @@ for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
   })
 }
 
-test('heading entrance and continuous network motion',async ({browser})=>{
+test('heading entrance and continuous network motion',async ({browser,baseURL})=>{
   test.setTimeout(140000)
-  const context=await browser.newContext({baseURL,viewport:{width:1280,height:720},reducedMotion:'no-preference'})
+  const context=await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width:1280,height:720},reducedMotion:'no-preference'})
   try {
     const page=await context.newPage()
     await page.addInitScript(()=>{

@@ -234,11 +234,11 @@ test('the chapter coin falls back on context loss', async ({page}) => {
   await expect(scene.getByRole('status')).toContainText('A visualização 3D está indisponível')
 })
 
-test('mobile touch can open and follow the chapter index', async ({browser}) => {
-  const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+test('mobile touch can open and follow the chapter index', async ({browser,baseURL}) => {
+  const context = await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true})
   const page = await context.newPage()
   try {
-    await page.goto('http://127.0.0.1:5173/')
+    await page.goto('/')
     await page.getByRole('link',{name:'Começar a aprender'}).tap()
     await expect(page.locator('#title-0')).toBeFocused()
     await page.getByRole('button',{name:'Capítulos',exact:true}).tap()

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 
-test('capture the opening sequence and verify the header in desktop and mobile', async ({browser}) => {
+test('capture the opening sequence and verify the header in desktop and mobile', async ({browser,baseURL}) => {
   test.setTimeout(360000)
   await mkdir('screenshots',{recursive:true})
   for (const [width,height] of [[360,640],[390,844],[430,932],[1440,900]]) {
     const mobile = width < 768
     const touch = width <= 768
     const context = await browser.newContext({
-      viewport: {width,height},
+      baseURL,viewport: {width,height},
       isMobile:mobile,hasTouch:touch,deviceScaleFactor:touch ? 2 : 1,reducedMotion:'no-preference',
     })
     const page = await context.newPage()
@@ -39,7 +39,7 @@ test('capture the opening sequence and verify the header in desktop and mobile',
           return original(step)
         }
       })
-      await page.goto('http://127.0.0.1:5173/',{waitUntil:'domcontentloaded'})
+      await page.goto('/',{waitUntil:'domcontentloaded'})
       await page.evaluate(() => document.fonts.ready)
       const title = page.locator('.hero h1')
       await expect(title.locator('span')).toHaveCount(3)
@@ -92,7 +92,7 @@ test('capture the opening sequence and verify the header in desktop and mobile',
           const png = await visual.locator('canvas').evaluate(el => (el as HTMLCanvasElement).toDataURL('image/webp',.94))
           await writeFile('public/hero-closed.webp',Buffer.from(png.split(',')[1],'base64'))
         }
-        if (name === 'end') await page.screenshot({path:`screenshots/correction-02f-${width}x${height}.png`,scale:'css'})
+        if (name === 'end' && process.env.CAPTURE_TEST_EVIDENCE === '1') await page.screenshot({path:`screenshots/correction-02f-${width}x${height}.png`,scale:'css'})
       }
       for (const top of [0,140,490,1050]) {
         await page.evaluate(value => window.scrollTo(0,value),top)

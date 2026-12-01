@@ -3,13 +3,12 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { animatedWebp } from './animated-webp'
 
 const sizes = [[360,640],[390,844],[430,932],[768,1024],[1280,720],[1440,900]]
-const baseURL = process.env.CHAPTER_REVIEW_URL ?? 'http://127.0.0.1:5173'
 const output = 'screenshots/correction-05'
 
 for (const [width,height] of sizes) {
-  test(`chapter refinement ${width} × ${height}`,async ({browser}) => {
+  test(`chapter refinement ${width} × ${height}`,async ({browser,baseURL}) => {
     test.setTimeout(180000)
-    const context = await browser.newContext({baseURL,viewport:{width,height},hasTouch:width<900,isMobile:width<768,reducedMotion:'reduce'})
+    const context = await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width,height},hasTouch:width<900,isMobile:width<768,reducedMotion:'reduce'})
     try {
       const page = await context.newPage()
       const profile = width===390 ? 'mobile' : width===1440 ? 'desktop' : ''
@@ -82,9 +81,9 @@ for (const [width,height] of sizes) {
 }
 
 for (const [chapter,selector,name] of [[1,'.peer-stage','network'],[2,'.scene-coin .scene-image','coin']] as const) {
-  test('live '+name+' auto-entry and controls',async ({browser}) => {
+  test('live '+name+' auto-entry and controls',async ({browser,baseURL}) => {
     test.setTimeout(160000)
-    const context=await browser.newContext({baseURL,viewport:{width:1024,height:768},reducedMotion:'no-preference'})
+    const context=await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width:1024,height:768},reducedMotion:'no-preference'})
     try {
       const page=await context.newPage()
       const session=await context.newCDPSession(page)
@@ -121,9 +120,9 @@ for (const [chapter,selector,name] of [[1,'.peer-stage','network'],[2,'.scene-co
   })
 }
 
-test('chapter coin floats automatically on a touch viewport',async ({browser}) => {
+test('chapter coin floats automatically on a touch viewport',async ({browser,baseURL}) => {
   test.setTimeout(110000)
-  const context = await browser.newContext({baseURL,viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const context = await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   try {
     const page = await context.newPage()
     await page.goto('/chapter/2')
