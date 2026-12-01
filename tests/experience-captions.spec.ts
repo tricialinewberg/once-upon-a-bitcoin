@@ -77,6 +77,7 @@ test.describe('immersive reading controls', () => {
     await page.getByRole('button', { name: 'Reproduzir narração' }).click()
     await expect(caption).toHaveText((await heard())[0])
     await end(0)
+    await expect.poll(async () => (await heard()).length).toBe(2)
     await expect(caption).toHaveText((await heard())[1])
     await page.evaluate(() => window.scrollTo(0, 1800))
     await expect(page.getByRole('button', { name: 'Reproduzir narração' })).toBeVisible()

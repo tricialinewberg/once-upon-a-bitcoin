@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { lesson, pick, type Copy, type Language } from './content'
 import { milestones } from './chapter-history'
+import { useActivityState } from './activity-state'
 import { Emphasis, Prose } from './editorial'
 import { Network } from './Network'
 import { ChapterArt } from './ChapterArt'
@@ -43,7 +44,8 @@ const extraSources = [
   ['Bitcoin Pizza Day · Community events','https://pizzadao.org/home'],
 ]
 function History({lang,copy}: {lang:Language;copy:string}) {
-  const [index,setIndex] = useState(0)
+  const [year,setYear] = useActivityState('chapter-one-history-year',milestones[0].year)
+  const index = Math.max(0,milestones.findIndex(event=>event.year===year))
   const years = useRef<HTMLDivElement>(null)
   const t = (copy:Copy) => pick(lang,copy)
   useEffect(() => {
@@ -61,7 +63,7 @@ function History({lang,copy}: {lang:Language;copy:string}) {
         <div>{paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       </div>
       <div className="history-years" ref={years} role="group" aria-label={t(['Selecionar ano','Select a year'])}>
-        {milestones.map((event,i) => <button key={event.year} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>{event.year}</button>)}
+        {milestones.map((event,i) => <button key={event.year} type="button" aria-pressed={index === i} onClick={() => setYear(event.year)}>{event.year}</button>)}
       </div>
       <div className="history-events" aria-live="polite">
         {milestones.map((event,i) => <article key={event.year} className="history-event" aria-hidden={index !== i} inert={index !== i}>

@@ -331,7 +331,10 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       <div className="experience-bottom" ref={bottom}>
         {captions&&<p className="experience-caption" data-part={index}
           data-emphasized={showEmphasis && emphasis===currentLine || undefined}>{currentLine}</p>}
-        <p className="experience-status" role="status">{speech.status==='unavailable'?t(['Voz local indisponível. A transcrição está disponível.','Local voice unavailable. The transcript is available.']):
+        <p className="experience-status" role="status">{speech.status==='unavailable'?t([
+          'Voz local em português do Brasil indisponível. Use as legendas ou abra a transcrição.',
+          'No local English voice is available. Turn on captions or open the transcript.',
+        ]):
           speech.status==='error'?t(['Não foi possível reproduzir a narração.','Narration could not play.']):
           soundStatus==='unavailable'?t(['Som ambiente indisponível.','Ambient sound unavailable.']):
           reduced||visual==='fallback'?t(['Versão de leitura','Reading mode']):
