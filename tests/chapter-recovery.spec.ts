@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises'
 const output = 'screenshots/correction-06'
 
 for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
-  test(`shared layout at ${width} × ${height}`,async ({browser}) => {
+  test(`shared layout at ${width} × ${height}`,async ({browser,baseURL}) => {
     test.setTimeout(160000)
     const context = await browser.newContext({baseURL:process.env.CHAPTER_REVIEW_URL??baseURL,viewport:{width,height},hasTouch:width<1000,isMobile:width<768,reducedMotion:'reduce'})
     try {

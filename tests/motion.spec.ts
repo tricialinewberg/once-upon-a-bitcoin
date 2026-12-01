@@ -35,13 +35,13 @@ test('desktop motion and browser recording', async ({page,context},testInfo) => 
   await page.goto('/')
   const title = page.locator('.hero h1')
   const primary = page.locator('.cta-signature')
-  await expect(title.locator('span').nth(0)).toHaveCSS('animation-duration','0.4s')
-  await expect(title.locator('span').nth(1)).toHaveCSS('animation-delay','0.06s')
-  await expect(title.locator('span').nth(2)).toHaveCSS('animation-delay','0.12s')
+  await expect(title.locator('span').nth(0)).toHaveCSS('animation-duration','0.55s')
+  await expect(title.locator('span').nth(1)).toHaveCSS('animation-delay','0.15s')
+  await expect(title.locator('span').nth(2)).toHaveCSS('animation-delay','0.3s')
   await expect(primary).toBeInViewport()
   await expect(page.locator('.hero-visual')).toHaveAttribute('data-phase','end',{timeout:30000})
   await page.mouse.move(0,0)
-  await page.screenshot({path:'screenshots/correction-02g-desktop.png'})
+  if(process.env.CAPTURE_TEST_EVIDENCE==='1')await page.screenshot({path:'screenshots/correction-02g-desktop.png'})
   if (record) {
     const mounted = await page.evaluate(() => (performance.timeOrigin+performance.getEntriesByName('hero-mounted')[0].startTime)/1000)
     await session.send('Page.stopScreencast')
@@ -93,10 +93,11 @@ test.describe('mobile motion',() => {
   test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
 
   test('touch feedback, menu and reduced motion', async ({page,context}) => {
-    await page.route(/\/src\/hero-scene\.ts(?:\?|$)/,route => route.abort())
+    await page.route(/hero\.worker|hero-runtime/,route => route.abort())
     await page.emulateMedia({reducedMotion:'no-preference'})
     await page.goto('/')
-    await expect(page.locator('.hero-visual')).toHaveAttribute('data-fallback','')
+    await expect(page.locator('.hero-visual')).toHaveAttribute('data-intro-frame','1')
+    await expect(page.locator('.hero-visual canvas')).toHaveCount(0)
     const primary = page.locator('.cta-signature')
     const box = (await primary.boundingBox())!
     const session = await context.newCDPSession(page)

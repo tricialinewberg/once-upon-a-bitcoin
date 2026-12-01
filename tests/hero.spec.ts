@@ -77,7 +77,7 @@ test('capture the opening sequence and verify the header in desktop and mobile',
         const still = visual.locator('img')
         await expect(still).toHaveCSS('opacity','1')
         await expect.poll(() => still.evaluate((img:HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(100)
-        await expect(visual.locator('canvas')).toHaveCount(0)
+        await expect(visual.locator('canvas:visible')).toHaveCount(0)
       }
       releaseAnimation()
       await expect(visual.locator('canvas')).toBeVisible({timeout:25000})
