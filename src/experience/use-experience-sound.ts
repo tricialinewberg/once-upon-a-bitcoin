@@ -14,6 +14,10 @@ export function useExperienceSound(progress:()=>number, narrated:boolean) {
     sound.current=null
     if(active)void active.close().catch(()=>{})
   }
+  function stop() {
+    close()
+    setStatus('off')
+  }
   useEffect(()=>{
     const update=()=>sound.current?.mix()
     document.addEventListener('visibilitychange',update)
@@ -22,7 +26,7 @@ export function useExperienceSound(progress:()=>number, narrated:boolean) {
   useEffect(()=>sound.current?.duck(narrated),[narrated])
 
   function toggle() {
-    if(context.current){close();setStatus('off');return}
+    if(context.current){stop();return}
     let active:AudioContext
     try {active=new AudioContext()}
     catch {setStatus('unavailable');return}
@@ -40,5 +44,5 @@ export function useExperienceSound(progress:()=>number, narrated:boolean) {
       setStatus('unavailable')
     })
   }
-  return {status,toggle,sound}
+  return {status,toggle,sound,stop}
 }

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { educationNotice, pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
@@ -70,7 +70,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   language.current = lang
   const [reduced,setReduced] = useState(() => matchMedia(reducedQuery).matches)
   const speech = useSpeech(lang,true)
-  const {sound,status:soundStatus,toggle:toggleSound}=useExperienceSound(()=>position.current*journeyEnd,speech.status==='playing')
+  const {sound,status:soundStatus,toggle:toggleSound,stop:stopSound}=useExperienceSound(()=>position.current*journeyEnd,speech.status==='playing')
   const t = (copy:Copy) => pick(lang,copy)
   const {beat}=cue
   const stop = useRef(speech.stop)
@@ -260,6 +260,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     else if(speech.status==='paused')speech.resume()
     else speech.play(units,speech.status==='complete'?0:index,.88)
   }
+  function leaveExperience(event: MouseEvent<HTMLAnchorElement>) {
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    speech.stop()
+    stopSound()
+  }
   function restart() {
     speech.stop()
     resetImmersiveActivities()
@@ -296,7 +301,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         <div className="experience-top-actions">
           <button type="button" className="experience-control" onClick={()=>onLanguage(lang==='pt'?'en':'pt')}
             aria-label={t(['EN — Mudar para inglês','PT — Switch to Brazilian Portuguese'])}>{lang==='pt'?'EN':'PT'}</button>
-          <Link className="experience-control" to="/chapter/1">{t(['Sair','Exit'])}<span aria-hidden="true"> ↗</span></Link>
+          <Link className="experience-control" to="/chapter/1" onClick={leaveExperience}>{t(['Sair','Exit'])}<span aria-hidden="true"> ↗</span></Link>
         </div>
       </div>
       <div className={beat===beats[0]?'experience-title':'sr-only'}>
@@ -320,7 +325,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           <a href="https://tricia-linewberg-portfolio.vercel.app/" target="_blank" rel="noreferrer">{t(['Conheça meu trabalho','Explore my work'])}</a>
         </div>
         <div className="experience-finale-actions">
-          <Link className="experience-finale-primary" to="/#chapter-journey">{t(['Explorar os capítulos','Explore the chapters'])}</Link>
+          <Link className="experience-finale-primary" to="/#chapter-journey" onClick={leaveExperience}>{t(['Explorar os capítulos','Explore the chapters'])}</Link>
           <button type="button" onClick={restart}>{t(['Reviver a experiência','Experience it again'])}</button>
         </div>
         <details className="experience-finale-notice">
