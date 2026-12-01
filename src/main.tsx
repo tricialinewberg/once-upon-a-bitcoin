@@ -196,7 +196,7 @@ function App() {
   function changeLanguage(next: Language) {
     if (next === lang) return
     const scroller = document.documentElement
-    if (scroller.scrollTop > 0) {
+    if (!experience && scroller.scrollTop > 0) {
       const line = readingLine()
       const blocks = [...scroller.querySelectorAll<HTMLElement>('main [data-position], .prose > *, main .chapter-head, main > section, .site-footer')]
       const candidates = blocks.filter(el => {

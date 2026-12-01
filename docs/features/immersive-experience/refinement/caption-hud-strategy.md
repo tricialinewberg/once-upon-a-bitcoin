@@ -1,21 +1,21 @@
 # Caption and HUD strategy
 
-## Current presentation
+## Implementation in 22F.2
 
-Bottom fixed captions compete with the visual focal area on portrait. The current experience exposes a transcript, optional browser speech, opening instructions, progress, audio and exit. An archival date can occupy an additional line above the narrative caption. The [runtime audit](experience-audit.md) records actual measurements and limitations.
+Three layers share the original PT-BR and English narrative. The [22F.1 runtime audit](experience-audit.md) documents the previous paragraph-sized treatment.
 
-## Proposed layers
+## Layers
 
-1. **Cinematic typography.** Use sparse dates, quantities or questions at camera holds, anchored to a region with sufficient contrast. Use current interface typography and approved brand tokens. Never introduce a fact exclusively in canvas or an animated heading.
-2. **Captions.** Keep complete PT/EN narration in ordered units addressed by stable beat and unit IDs. Time each unit to its spoken phrase when audio is enabled. Prefer one or two short lines at 390px, checking both translations and 200% zoom. Split at natural clauses, keep quantities and their units together, and allow extra lines when scaling requires them. Use localized scrim only when needed for contrast. Captions remain available in silent and reduced-motion modes.
-3. **Transcript.** Keep all approved copy, dates, credible sources and learning outcomes in semantic headings and paragraphs. Mark the current beat on demand. Provide a way to recover the current or previous caption without forcing camera motion, stealing focus or exposing a new scene selector.
+1. **Cinematic typography.** Archival dates, the scarcity figure, a finale question and the signature line use the Manrope heading treatment. These marks repeat facts in the captions, transcript or reading fallback and stay outside the interactive tab order.
+2. **Captions.** The [segmenter](../../../../src/experience/captions.ts) splits authored paragraphs on word boundaries, preferring nearby clause breaks and keeping common value–unit pairs together where practical. Joining units reconstructs the original localized paragraph after whitespace normalization. Inter is 16–18 CSS px at normal settings, weight 450 and line-height 1.35. The localized scrim feathers outside the caption. Text can wrap at large zoom.
+3. **Transcript.** The closed-by-default panel keeps all source paragraphs, headings and historical citations. It locates and focuses the active passage on opening. The current-passage action repeats this without moving the camera. The panel scrolls independently and Escape restores trigger focus.
 
 ## Playback and recovery
 
-- Prototype dwell at roughly 145–170 words per minute, with a 2-second floor for short units if the viewer remains in the same beat. Treat these values as tuning targets. Essential facts and simulation requirements must stay in the transcript and HTML alternatives when scroll speed exceeds the dwell budget.
-- On rapid scroll, cancel pending units and show the active beat immediately. Do not queue every crossed caption. On reverse scroll restore current-beat captions in readable order. Do not restart speech unless playback remains enabled and the viewer has settled.
-- Speech stays opt-in. Keep a single playback owner, cancel on language switch, modal entry and route exit, and suppress stale browser voice events by playback ID. If speech boundary events are missing, fall back to explicit unit starts and a visible transcript. Verify installed PT-BR and EN voices before promising timings.
-- Keep progress, audio/captions, transcript and exit discoverable. Maintain visible keyboard focus and aim for 44×44 CSS px controls, with full safe-area and zoom checks. Avoid moving essential controls on scroll. Suspend competing motion in interactive overlays and return focus to the trigger on close.
-- Do not announce each changing decorative phrase through a live region. Use semantic transcript content and narrowly scoped announcements for action outcomes. Verify native NVDA, VoiceOver and TalkBack, including dialog discovery and exit.
+- Silent playback waits at least 2 seconds per unit or the equivalent of 155 words per minute, whichever is longer. It holds the last unit at a given passage. The caption disclosure provides visibility, pause/resume and previous/next controls for that passage. Earlier and missed passages remain available in the complete transcript.
+- Forward and reverse scroll immediately select the current authored passage and reset its cursor to the first unit. Crossed passages do not queue. A locale change resets the localized cursor while keeping the camera position. Opening a discovery or the transcript interrupts audio and preserves the displayed unit. Restart returns to the beginning.
+- Speech remains opt-in. Existing local speech synthesis receives one utterance per caption unit and advances on utterance completion. A seek, language switch, discovery, transcript or route exit cancels pending audio. Pause/resume restarts the current unit because native pause and word boundaries vary across engines. Browser buffering can start audible playback after the corresponding caption appears. Voice quality and latency depend on an installed local voice.
+- The bottom dock groups speech, caption settings and restart, with the transcript visible as a separate action. The top row keeps language and exit; the bottom progress rail represents scroll position. Targets are at least 44 CSS px, and the discovery clamp accounts for the measured caption/HUD height.
+- Captions have no automatic live-region announcements. The transcript is semantic text and short feedback about playback availability is a separate status.
 
-Prototype checks: stable bottom spacing, 4.5:1 normal text contrast or the applicable large-text threshold, no obscured controls at 320/360/390 CSS px, recoverable skipped lines, and no duplicate speech or announcements after repeated navigation. See [roadmap](refinement-roadmap.md) for gates.
+See the [validation report](../22f2-review.md) for measured results and outstanding physical-device, installed-voice and native screen-reader checks. See the [roadmap](refinement-roadmap.md) for the prototype gates.

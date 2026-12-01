@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { educationNotice, pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
@@ -11,6 +11,7 @@ import { securityPosition, securityStep, securityStory } from './security-story'
 import { creditsAt, finaleEnd as journeyEnd, finaleLines, finaleSpan, finaleStart, finaleTitle } from './finale-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
+import { captionDuration, segmentCaption } from './captions'
 import type { mountMarket } from './market'
 import type { Projection } from './world-interaction'
 import './experience.css'
@@ -40,6 +41,7 @@ const beats:Beat[] = [
   ...finaleLines.map((line,index)=>({at:finaleStart+index*finaleSpan/finaleLines.length,line,finale:index})),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
+const transcriptIds = new Map(beats.map((beat, index) => [beat.line, `transcript-beat-${index}`]))
 
 export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:(lang:Language)=>void}) {
   const root = useRef<HTMLElement>(null)
@@ -49,6 +51,10 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const heading = useRef<HTMLHeadingElement>(null)
   const progressBar = useRef<HTMLProgressElement>(null)
   const marker = useRef<HTMLButtonElement>(null)
+  const bottom = useRef<HTMLDivElement>(null)
+  const transcript = useRef<HTMLDivElement>(null)
+  const transcriptTrigger = useRef<HTMLButtonElement>(null)
+  const captionTools = useRef<HTMLDetailsElement>(null)
   const projection = useRef<Projection>(null)
   const saved = useRef<{position:number;scroll:number;height:number;viewport:number;invoker:HTMLElement|null}|null>(null)
   const [visual,setVisual] = useState<Visual>('loading')
@@ -56,6 +62,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const cueRef=useRef(cue)
   const [selected,setSelected]=useState<DiscoveryId|null>(null)
   const [captions,setCaptions] = useState(true)
+  const [transcriptOpen,setTranscriptOpen] = useState(false)
+  const [held,setHeld] = useState(false)
+  const [cursor,setCursor] = useState({beat:beats[0],lang,index:0})
+  const language = useRef(lang)
+  language.current = lang
   const [reduced,setReduced] = useState(() => matchMedia(reducedQuery).matches)
   const speech = useSpeech(lang)
   const t = (copy:Copy) => pick(lang,copy)
@@ -63,6 +74,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const stop = useRef(speech.stop)
   stop.current = speech.stop
   const playback = speech.status==='playing' || speech.status==='paused'
+  const units = useMemo(() => segmentCaption(pick(lang,beat.line)),[lang,beat])
+  const index = playback || speech.status==='complete'
+    ? speech.index : cursor.beat===beat && cursor.lang===lang ? cursor.index : 0
+  const currentLine = units[index] ?? units[0]
+  const transcriptId = transcriptIds.get(beat.line)
   const ready = !reduced && visual==='ready'
   const activate=useRef(openDiscovery)
   activate.current=openDiscovery
@@ -79,6 +95,16 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   }
 
   useLayoutEffect(()=>paintMarker(projection.current),[cue.discovery,ready])
+  useLayoutEffect(()=>{
+    const element=bottom.current
+    const viewport=element?.parentElement
+    if(!element || !viewport)return
+    const resize=new ResizeObserver(()=>{
+      viewport.style.setProperty('--hud-height',`${viewport.getBoundingClientRect().bottom-element.getBoundingClientRect().top+8}px`)
+    })
+    resize.observe(element)
+    return ()=>resize.disconnect()
+  },[])
 
   useEffect(() => {heading.current?.focus({preventScroll:true})},[])
   useEffect(() => {
@@ -99,7 +125,10 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const nextBeat=getBeat(next*journeyEnd)
       const discovery=discoveryAt(next*journeyEnd)
       const end=next*journeyEnd>=creditsAt
-      if(nextBeat!==cueRef.current.beat)stop.current()
+      if(nextBeat!==cueRef.current.beat){
+        stop.current()
+        setCursor({beat:nextBeat,lang:language.current,index:0})
+      }
       if(nextBeat!==cueRef.current.beat||discovery!==cueRef.current.discovery||end!==cueRef.current.end){
         cueRef.current={beat:nextBeat,discovery,end}
         setCue(cueRef.current)
@@ -121,6 +150,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       cancelAnimationFrame(frame)
     }
   },[])
+  useEffect(()=>{
+    if(!captions || held || playback || speech.status==='complete' || selected || transcriptOpen || index>=units.length-1)return
+    const timer=window.setTimeout(()=>setCursor({beat,lang,index:index+1}),captionDuration(currentLine))
+    return ()=>window.clearTimeout(timer)
+  },[beat,lang,index,currentLine,units.length,captions,held,playback,speech.status,selected,transcriptOpen])
   useEffect(() => {
     if(reduced || !host.current)return
     const element=host.current
@@ -151,12 +185,53 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   },[reduced])
 
   const title=t(['Além das Páginas','Beyond the Pages'])
-  const currentLine=t(beat.finale!==undefined&&playback?finaleLines[speech.index]:beat.line)
   const prologue=beat.at<historyStart
+  const emphasis = beat.event ? String(beat.event.year)
+    : beat.line[0].includes('limite aproximado de 21 milhões') ? t(['21 milhões','21 million'])
+    : beat.finale===3 || beat.finale===12 ? t(beat.line) : null
+  const showEmphasis = !!emphasis && (ready || !beat.event)
+
+  function changeCaption(next: number) {
+    speech.stop()
+    setHeld(true)
+    setCursor({beat,lang,index:Math.max(0,Math.min(units.length-1,next))})
+  }
+  function showTranscriptPosition() {
+    const panel=transcript.current
+    const paragraph=transcriptId && document.getElementById(transcriptId)
+    if(panel && paragraph && panel.contains(paragraph)){
+      const headerHeight=panel.querySelector('header')?.offsetHeight ?? 0
+      panel.scrollTop+=paragraph.getBoundingClientRect().top-panel.getBoundingClientRect().top-headerHeight-12
+      paragraph.focus({preventScroll:true})
+    }
+  }
+  const locateTranscript = useRef(showTranscriptPosition)
+  locateTranscript.current=showTranscriptPosition
+  function toggleTranscript() {
+    if(transcriptOpen){
+      setTranscriptOpen(false)
+      transcriptTrigger.current?.focus({preventScroll:true})
+    }else{
+      setCursor({beat,lang,index})
+      speech.stop()
+      if(captionTools.current)captionTools.current.open=false
+      setTranscriptOpen(true)
+    }
+  }
+  useLayoutEffect(()=>{
+    if(transcriptOpen)locateTranscript.current()
+  },[transcriptOpen])
+  const paragraph = (line:Copy) => {
+    const id=transcriptIds.get(line)
+    return <p key={id} id={id} tabIndex={-1} aria-current={line===beat.line?'true':undefined}>{t(line)}</p>
+  }
   function openDiscovery(id:DiscoveryId,invoker:HTMLElement|null){
     if(saved.current||cueRef.current.discovery!==id)return
     saved.current={position:position.current,scroll:window.scrollY,height:root.current?.offsetHeight??0,viewport:host.current?.clientHeight??innerHeight,invoker}
+    setCursor({beat,lang,index})
     speech.stop()
+    setTranscriptOpen(false)
+    if(captionTools.current)captionTools.current.open=false
     director.current?.inspect(id)
     setSelected(id)
   }
@@ -179,14 +254,16 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   function narration() {
     if(speech.status==='playing')speech.pause()
     else if(speech.status==='paused')speech.resume()
-    else if(beat.finale!==undefined)speech.play(finaleLines.map(t),beat.finale)
-    else speech.play([currentLine])
+    else speech.play(units,speech.status==='complete'?0:index)
   }
   function restart() {
     speech.stop()
     resetImmersiveActivities()
     saved.current=null
     setSelected(null)
+    setHeld(false)
+    setTranscriptOpen(false)
+    setCursor({beat:beats[0],lang,index:0})
     position.current=0
     cueRef.current={beat:beats[0],discovery:null,end:false}
     setCue(cueRef.current)
@@ -220,6 +297,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       <div className={beat===beats[0]?'experience-title':'sr-only'}>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
       </div>
+      {showEmphasis&&<p className="experience-emphasis" data-end={cue.end||undefined} aria-hidden="true">{emphasis}</p>}
       {cue.discovery&&<button ref={marker} type="button" className="experience-discovery" data-discovery={cue.discovery}
         aria-haspopup="dialog" aria-expanded={selected===cue.discovery}
         onClick={event=>openDiscovery(cue.discovery!,event.currentTarget)}>
@@ -243,8 +321,9 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
           <div><p>{t(['Projeto independente de educação sobre Bitcoin e autocustódia.','An independent educational project about Bitcoin and self-custody.'])}</p><p>{t(educationNotice)}</p></div>
         </details>
       </section>}
-      <div className="experience-bottom">
-        {captions&&<p className="experience-caption">{beat.event&&<span className="experience-caption-year">{beat.event.year}</span>}{currentLine}</p>}
+      <div className="experience-bottom" ref={bottom}>
+        {captions&&<p className="experience-caption" data-part={index}
+          data-emphasized={showEmphasis && emphasis===currentLine || undefined}>{currentLine}</p>}
         <p className="experience-status" role="status">{speech.status==='unavailable'?t(['Voz local indisponível. A transcrição está disponível.','Local voice unavailable. The transcript is available.']):
           speech.status==='error'?t(['Não foi possível reproduzir a narração.','Narration could not play.']):
           reduced||visual==='fallback'?t(['Versão de leitura','Reading mode']):
@@ -256,38 +335,71 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
               <ExperienceIcon kind={speech.status==='playing'?'pause':'play'} />
               <span>{speech.status==='playing'?t(['Pausar','Pause']):speech.status==='paused'?t(['Continuar','Resume']):t(['Narrar','Narrate'])}</span>
             </button>
-            {playback&&<button type="button" className="experience-control" onClick={speech.stop} aria-label={t(['Parar narração','Stop narration'])}><ExperienceIcon kind="stop" /></button>}
-            <button type="button" className="experience-control" aria-pressed={captions} onClick={()=>setCaptions(!captions)} aria-label={t(['Legendas','Captions'])}><ExperienceIcon kind="captions" /></button>
+            <details className="experience-caption-tools" ref={captionTools} onToggle={event=>{
+              if(event.currentTarget.open && transcriptOpen)setTranscriptOpen(false)
+            }} onKeyDown={event=>{
+              if(event.key!=='Escape')return
+              event.currentTarget.open=false
+              event.currentTarget.querySelector('summary')?.focus()
+            }}>
+              <summary className="experience-control"><ExperienceIcon kind="captions" /><span>{t(['Legendas','Captions'])}</span></summary>
+              <div className="experience-caption-options" role="group" aria-label={t(['Opções de legenda','Caption options'])}>
+                <button type="button" className="experience-control" aria-pressed={captions} onClick={()=>setCaptions(!captions)}>{t(['Mostrar legendas','Show captions'])}</button>
+                {captions&&<>
+                  <button type="button" className="experience-control" onClick={()=>{
+                    if(!held){setCursor({beat,lang,index});speech.stop()}
+                    else if(speech.status==='complete'){setCursor({beat,lang,index});speech.stop()}
+                    setHeld(!held)
+                  }}>{held?t(['Continuar legendas','Resume captions']):t(['Pausar legendas','Pause captions'])}</button>
+                  <div className="experience-caption-steps">
+                    <button type="button" className="experience-control" onClick={()=>{if(index>0)changeCaption(index-1)}} aria-disabled={index===0}>{t(['Anterior','Previous'])}</button>
+                    <span aria-hidden="true">{index+1} / {units.length}</span>
+                    <button type="button" className="experience-control" onClick={()=>{if(index<units.length-1)changeCaption(index+1)}} aria-disabled={index>=units.length-1}>{t(['Próxima','Next'])}</button>
+                  </div>
+                  <button type="button" className="experience-control" onClick={()=>{
+                    speech.stop()
+                    setCursor({beat,lang,index:0})
+                    setHeld(false)
+                  }}>{t(['Rever trecho','Replay passage'])}</button>
+                </>}
+              </div>
+            </details>
             <button type="button" className="experience-control" onClick={restart} aria-label={t(['Voltar ao início','Back to beginning'])}><ExperienceIcon kind="restart" /></button>
           </div>
-          <details className="experience-transcript">
-            <summary className="experience-control">{t(['Transcrição','Transcript'])}</summary>
-            <div className="experience-transcript-copy">
+          <button type="button" ref={transcriptTrigger} className="experience-control experience-transcript-trigger" onClick={toggleTranscript} aria-expanded={transcriptOpen} aria-controls="experience-transcript"><ExperienceIcon kind="transcript" /><span>{t(['Transcrição','Transcript'])}</span></button>
+          </div>
+          <div id="experience-transcript" className="experience-transcript-copy" ref={transcript} hidden={!transcriptOpen}
+            role="region" aria-label={t(['Transcrição completa','Full transcript'])}
+            onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();toggleTranscript()}}}>
+            {transcriptOpen&&<>
+              <header>
+                <button type="button" onClick={showTranscriptPosition}>{t(['Trecho atual','Current passage'])}</button>
+                <button type="button" onClick={toggleTranscript}>{t(['Fechar','Close'])}</button>
+              </header>
               <p>{t(['A história do Bitcoin e o convite à prática. Nenhuma transação real.','The story of Bitcoin and an invitation to practice. No real transactions.'])}</p>
-              {opening.map(line=><p key={line[0]}>{t(line)}</p>)}
+              {opening.map(paragraph)}
               {history.map(event=><section key={event.year}>
                 <h2>{event.year} · {t(event.title)}</h2>
-                {event.narration.map(line=><p key={line[0]}>{t(line)}</p>)}
+                {event.narration.map(paragraph)}
                 <p><a href={event.source[1]} target="_blank" rel="noreferrer">{event.source[0]}</a></p>
                 {event.year===2009&&<p><a href={earlyEconomySource[1]} target="_blank" rel="noreferrer">{earlyEconomySource[0]}</a></p>}
               </section>)}
-              {invitation.map(line=><p key={line[0]}>{t(line)}</p>)}
+              {invitation.map(paragraph)}
               {practical.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
-                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+                {section.lines.map(paragraph)}
               </section>)}
               {walletStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
-                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+                {section.lines.map(paragraph)}
               </section>)}
               {transactionStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
-                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+                {section.lines.map(paragraph)}
               </section>)}
               {securityStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
-                {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
+                {section.lines.map(paragraph)}
               </section>)}
-              <section><h2>{t(finaleTitle)}</h2>{finaleLines.map(line=><p key={line[0]}>{t(line)}</p>)}</section>
-            </div>
-          </details>
-        </div>
+              <section><h2>{t(finaleTitle)}</h2>{finaleLines.map(paragraph)}</section>
+            </>}
+          </div>
         <progress ref={progressBar} max={100} value={0} aria-label={t(['Progresso da experiência','Experience progress'])} />
         {!cue.end&&<span className="experience-scroll-hint">{t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></span>}
       </div>
@@ -297,10 +409,10 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   </main>
 }
 
-function ExperienceIcon({kind}:{kind:'play'|'pause'|'captions'|'restart'|'stop'}) {
+function ExperienceIcon({kind}:{kind:'play'|'pause'|'captions'|'restart'|'transcript'}) {
   return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {kind==='play'?<path d="M8 5l12 7-12 7z" fill="currentColor"/>:kind==='pause'?<path d="M9 5v14m6-14v14" />:
-      kind==='stop'?<rect x="6" y="6" width="12" height="12" rx="1"/>:
+      kind==='transcript'?<path d="M6 3h9l3 3v15H6zM9 9h6m-6 4h6m-6 4h4"/>:
       kind==='restart'?<path d="M4 11a8 8 0 1 1 2.7 7M4 5v6h6"/>:
       <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4m2 0h4M7 14h6m2 0h2"/></>}
   </svg>

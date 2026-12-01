@@ -42,3 +42,16 @@ Source names are relative to `src/`. Dimensions, typography, spacing, background
 ## Implemented state sets
 
 The inventory distinguishes thirteen major state or configuration families: menu open/closed; indexed current route; language PT/EN; directional destinations; native disclosure open/closed; responsive benefits; five milestone selections; coin/hero visual lifecycle; converter/fee; exchange/personal custody; three scenario kinds with semantic outcomes; receive/send with step boundaries; and checklist progress. Hover, focus and active coexist with those families only where the corresponding selectors/native controls implement them. Loading skeletons, disabled links, complex menu navigation and table sorting are potential later components, with no implemented variant here.
+
+## Immersive caption and HUD (feature branch)
+
+The Beyond the Pages experience uses route-specific components in [Experience.tsx](../../src/experience/Experience.tsx) and [experience.css](../../src/experience/experience.css). These are contextual additions to the inventory. The original inventory baseline remains the reference for the core website.
+
+| Component | Implemented anatomy and states |
+| --- | --- |
+| Cinematic type | Sparse dates, a scarcity figure and selected finale text use Manrope, weight 550 and a 1.45–3.5rem fluid range. The transcript and captions carry the same information. |
+| Caption | Inter, 1–1.125rem, weight 450, line-height 1.35, up to 42ch. Cream canvas text on a localized feathered scrim. Visible, hidden, held, stepping and synchronized speech states share a single unit. If the exact unit is promoted to cinematic type, the visual duplicate is suppressed. |
+| Immersive dock | Audio, caption disclosure, restart and labeled transcript actions, with language and exit at the top. Controls use existing ink/cream context, warm focus indication and a minimum 44px target. Narrow layouts may wrap. The orange rail represents scroll position. |
+| Transcript | On-demand cream panel with ordered narrative, source links, a current-passage action and close. Escape returns focus to the opening control. It scrolls independently of the world. |
+
+See the [caption and HUD strategy](../features/immersive-experience/refinement/caption-hud-strategy.md) for behavior and validation.
