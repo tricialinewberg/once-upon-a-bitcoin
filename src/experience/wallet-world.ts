@@ -74,14 +74,15 @@ export function makeWalletWorld(scene:T.Scene,objects:WorldObject[]){
     const side=(17+index)%2===0?-.49:.49
     room.position.z=stationZ(17+index)
     work.position.set(side,.82,0);room.add(work)
-    box(room,index%2===0?slate:dark,-2.85,1.49,-.06,.15,2.98,4.39)
-    for(let i=0;i<7;i++)box(room,timber,-2.73,1.4,-1.91+i*.62,.13,2.69,.051)
-    box(room,brass,-2.65,1.82,-.05,.022,.02,4.32)
-    box(room,slate,-2.54,2.75,0,.57,.14,4.35)
-    box(work,dark,0,-.391,0,2.11,.78,1)
-    box(work,timber,0,0,0,2.23,.077,1.1)
-    box(work,brass,0,-.059,.549,2.14,.017,.01)
-    for(const x of [-.72,.72])box(work,tan,x,-.40,.512,.027,.57,.022)
+    box(room,index===4?dark:slate,-.63,1.38,-1.12,3.76,2.76,.10)
+    if(index===0||index===1){
+      for(const x of [-1.62,-.88,-.14])box(room,steel,x,1.53,-1.05,.51,1.45,.036)
+    }else{
+      for(const y of [.52,1.16,1.80])box(room,index===4?rust:timber,-.63,y,-1.06,2.87,.029,.026)
+    }
+    box(work,index===4?slate:timber,0,0,-.062,2.41,.09,1.23)
+    for(const x of [-.93,.92])box(work,dark,x,-.42,-.41,.12,.80,.14)
+    box(work,index===2||index===3?steel:tan,0,.05,.03,1.82,.026,.79)
     const ids:WalletDiscoveryId[]=['wallet','labels','backup','materials','incident','setup']
     let hit: [number,number,number,number,number,number]=[side,1.2,.16,1.93,.9,.91]
     switch(index){
@@ -117,6 +118,8 @@ export function makeWalletWorld(scene:T.Scene,objects:WorldObject[]){
         const cover=box(work,green,-.68,.142,-.12,.5,.19,.47)
         response.set(ids[index],state=>{
           motions.set(card,state===0?.23:state===-1?.33:.37)
+          motions.set(cover,state===0?.23:.142)
+          cover.rotation.y=state===0?0:-.28
           cover.material=state<=0?green:rust
           frame.material=state===0?green:dark
         })
@@ -140,6 +143,7 @@ export function makeWalletWorld(scene:T.Scene,objects:WorldObject[]){
         response.set(ids[index],state=>{
           motions.set(card,state===0?.36:.225)
           motions.set(restored,state===0?.53:.43)
+          restored.rotation.z=state===0?0:-.12
           display.visible=state===0
           card.visible=state!==1
           if(state===2)restored.visible=false

@@ -144,7 +144,10 @@ export function DiscoveryDialog({id,lang,onDismiss,onState}:{id:DiscoveryId;lang
         'The scene is a visual interpretation. Each record links to its historical source.',
       ])}</p>}
       {id==='receipts'?<Receipts lang={lang} t={t}/>:id==='archive'?<Archive t={t}/>:id==='ledger'?<Ledger t={t} onState={onState}/>:
-        id==='coin'?<Calculator lang={lang} embedded/>:id==='issuance'||id==='scale'||id==='keys'?
+        id==='coin'?<><Calculator lang={lang} embedded onAmountChange={onState}/><p>{t([
+          'A grade mostra faixas aproximadas de quantidade. O resultado da calculadora é exato.',
+          'The grid shows approximate ranges of quantity. The calculator result is exact.',
+        ])}</p></>:id==='issuance'||id==='scale'||id==='keys'?
           <Simulation id={id} t={t} onState={onState}/>:Object.hasOwn(transactionDiscoveries,id)?
             <TransactionDiscovery id={id as TransactionDiscoveryId} lang={lang} onState={onState}/>:
             Object.hasOwn(securityDiscoveries,id)?<SecurityDiscovery id={id as SecurityId} lang={lang} onState={onState}/>:

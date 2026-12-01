@@ -40,8 +40,14 @@ export function makeSecurityWorld(scene:T.Scene,objects:WorldObject[]){
   function band(g:T.Group,x:number,y:number,z:number){
     const flag=new T.Group();flag.position.set(x,y,z);g.add(flag)
     box(flag,steel,0,0,0,.34,.27,.05)
-    box(flag,ink,-.056,.02,.03,.062,.024,.012)
-    box(flag,ink,.057,.02,.03,.062,.024,.012)
+    const neutral=new T.Group(), accept=new T.Group(), reject=new T.Group()
+    neutral.name='neutral';accept.name='accept';reject.name='reject'
+    box(neutral,ink,0,0,.033,.136,.021,.012)
+    box(accept,ink,-.042,-.023,.033,.081,.023,.012).rotation.z=-.72
+    box(accept,ink,.033,.009,.033,.142,.023,.012).rotation.z=.72
+    for(const angle of [-.78,.78])box(reject,ink,0,0,.033,.15,.023,.012).rotation.z=angle
+    accept.visible=reject.visible=false
+    flag.add(neutral,accept,reject)
     return flag
   }
   function prepare(index:number){
@@ -52,12 +58,13 @@ export function makeSecurityWorld(scene:T.Scene,objects:WorldObject[]){
     const station=securityFirstStation+index, side=station%2===0?-.49:.49
     room.position.z=stationZ(station)
     bench.position.set(side,.82,0);room.add(bench)
-    box(room,panel,-2.85,1.48,-.04,.14,2.96,4.39)
-    for(let i=0;i<6;i++)box(room,timber,-2.74,1.39,-1.85+i*.72,.15,2.65,.058)
-    box(room,bronze,-2.63,1.78,-.05,.023,.024,4.32)
-    box(bench,ink,0,-.393,0,2.14,.786,1)
-    box(bench,timber,0,0,0,2.24,.077,1.1)
-    box(bench,bronze,0,-.055,.548,2.19,.018,.015)
+    box(room,index===4?timber:panel,-.69,1.33,-1.06,3.97,2.66,.10)
+    if(index===2||index===3){
+      for(const x of [-1.9,-1.2,-.5,.2])box(room,steel,x,1.26,-.987,.082,2.51,.025)
+    }else box(room,bronze,-.67,2.25,-.982,3.29,.026,.018)
+    box(bench,index===4?timber:ink,0,0,0,2.32,.09,1.11)
+    box(bench,timber,-.69,-.4,-.32,.18,.77,.18)
+    box(bench,timber,.69,-.4,-.32,.18,.77,.18)
     let flag:T.Group|undefined
     if(index===0){
       phone(bench,-.45,-.13)
@@ -118,6 +125,9 @@ export function makeSecurityWorld(scene:T.Scene,objects:WorldObject[]){
       if(!flag)return
       flag.rotation.z=state===2?-.14:0
       ;(flag.children[0] as T.Mesh).material=state===1?teal:state===2?orange:steel
+      for(const [index,name] of ['neutral','accept','reject'].entries()){
+        flag.getObjectByName(name)!.visible=index===state
+      }
       motions.set(flag,state===0?.24:state===1?.44:.33)
     },
     animate(elapsed:number){

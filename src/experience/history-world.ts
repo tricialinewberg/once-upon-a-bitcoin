@@ -11,6 +11,7 @@ export function makeHistoryWorld(scene:T.Scene) {
   const panel=standard(0x453b32), blueSteel=standard(0x304749,.8,.18)
   const screen=new T.MeshStandardMaterial({color:0x557270,emissive:0x41645e,emissiveIntensity:.53,roughness:.52})
   const boxGeometry=new T.BoxGeometry(), cylinder=new T.CylinderGeometry(1,1,1,48)
+  const historicalMotion=new Map<number,(amount:number)=>void>()
   const sphere=new T.SphereGeometry(1,24,12)
   const ground=new T.Group()
   const rooms=new Map<number,T.Group>()
@@ -59,22 +60,34 @@ export function makeHistoryWorld(scene:T.Scene) {
     const table=new T.Group()
     table.position.set(index%2===0?-.49:.49,.81,0)
     room.add(table)
-    const backdrop=index<3?panel:index<7?blueSteel:edge
-    box(room,backdrop,-2.85,1.48,-.1,.14,2.96,4.38)
-    box(room,stone,-2.72,1.5,-1.94,.13,3,.24)
-    box(room,brass,-2.64,1.5,-1.80,.017,2.4,.019)
-    if(index<3){
-      for(const y of [.38,1.26,2.16])box(room,timber,-2.73,y,-.03,.15,.049,3.91)
-      for(const z of [-.99,.07,1.13])box(room,timber,-2.73,1.28,z,.12,2.52,.055)
+    if(index===2){
+      box(room,copper,-1.39,1.48,-1.02,2.97,2.96,.10)
+      for(const x of [-2.2,-1.8,-1.4,-1,-.6,-.2])box(room,paper,x,1.55,-.958,.022,1.85,.01)
+      box(table,timber,0,0,0,2.17,.09,1.12)
+      for(const x of [-.85,.85])box(table,edge,x,-.40,-.26,.095,.79,.095)
+    }else if(index===3||index===8){
+      box(room,index===3?panel:blueSteel,-.78,1.39,-1.16,4.1,2.78,.09)
+      for(const y of [.52,1.28,2.04])box(room,index===3?timber:teal,-.76,y,-1.108,3.38,.016,.014)
+      box(table,edge,0,-.06,.04,1.98,.11,.95)
+      box(table,index===3?copper:teal,0,-.43,-.29,.14,.76,.12)
+    }else if(index===4||index===5){
+      box(room,index===4?blueSteel:panel,-.66,1.40,-1.08,4.35,2.8,.08)
+      for(const y of [.58,.94,1.30,1.66,2.02])box(room,index===4?teal:timber,-.65,y,-1.025,3.71,.009,.009)
+      box(table,edge,0,-.048,.09,1.89,.08,.72)
+    }else if(index===6){
+      for(const x of [-1.88,-1.31,-.74])box(room,stone,x,1.34,-1.11,.23,2.68,.19)
+      box(room,blue,-1.03,2.68,-1.07,2.89,.21,.25)
+      box(table,stone,0,-.12,.12,1.69,.2,.81)
+    }else if(index===7){
+      box(room,edge,-.89,1.27,-1.03,3.78,2.54,.15)
+      for(const x of [-2.39,-1.82,-1.25,-.68,-.11,.46])box(room,copper,x,1.27,-.94,.021,2.46,.03)
+      box(table,edge,-.29,-.36,-.13,1.53,.69,.83)
     }else{
-      for(let rib=0;rib<8;rib++)box(room,blueSteel,-2.73,1.41,1.63-rib*.46,.13,2.77,.075)
-      box(room,index===9?teal:brass,-2.62,1.83,-.05,.025,.024,3.81)
-      box(room,edge,-2.48,2.84,-.04,.67,.14,4.38)
+      const ring=new T.Mesh(new T.RingGeometry(.88,.894,48),new T.MeshBasicMaterial({color:0x89b0aa,side:T.DoubleSide}))
+      ring.rotation.x=-Math.PI/2
+      ring.position.y=.038
+      room.add(ring)
     }
-    box(table,edge,0,-.395,0,2.14,.79,1)
-    for(const x of [-.86,0,.86])box(table,timber,x,-.38,.51,.035,.62,.032)
-    box(table,timber,0,0,0,2.2,.075,1.08)
-    box(table,brass,0,-.05,.55,2.19,.017,.012)
     const plaque=new T.Group()
     plaque.position.set(0,-.105,.53)
     table.add(plaque)
@@ -201,13 +214,23 @@ export function makeHistoryWorld(scene:T.Scene) {
         break
       case 4:
       case 5:
+        {
+        const bars:{bar:ReturnType<typeof box>;height:number}[]=[]
         for(let i=0;i<7;i++){
           const x=(i-3)*.24, h=index===4?.13+i*.12:.18+(6-i)*.075
-          box(table,i%2?teal:brass,x,.04+h/2,-.13,.087,h,.27)
+          bars.push({bar:box(table,i%2?teal:brass,x,.04+h/2,-.13,.087,h,.27),height:h})
           box(table,black,x,.072,.27,.115,.06,.16)
           if(i>0)line(table,brass,new T.Vector3(x-.24,.12,.27),new T.Vector3(x,.12,.27),.01)
         }
+        historicalMotion.set(index,amount=>{
+          for(const {bar,height} of bars){
+            const size=height*(index===4?.38+.62*amount:1.32-.32*amount)
+            bar.scale.y=size
+            bar.position.y=.04+size/2
+          }
+        })
         break
+        }
       case 6:
         box(table,ivory,0,.51,-.19,1.33,.8,.045)
         for(const y of [.224,.79])box(table,blue,0,y,-.163,1.3,.208,.013)
@@ -240,6 +263,9 @@ export function makeHistoryWorld(scene:T.Scene) {
         for(let neighbor=index-1;neighbor<=index+1;neighbor++)prepare(neighbor)
       }
       for(const [id,room] of rooms)room.visible=visible&&Math.abs(id-index)<=1
+      for(const [id,animate] of historicalMotion){
+        if(Math.abs(id-index)<=1)animate(T.MathUtils.smoothstep(progress,.17+id*.08,.218+id*.08))
+      }
       if(terminal)terminal.emissiveIntensity=.08+1.05*T.MathUtils.smoothstep(progress,.146,.212)
       if(genesis){
         const reveal=T.MathUtils.smoothstep(progress,.242,.279)

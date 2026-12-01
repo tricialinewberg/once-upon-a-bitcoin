@@ -54,13 +54,14 @@ export function makeTransactionWorld(scene:T.Scene,objects:WorldObject[]){
     const station=23+index, side=station%2===0?-.49:.49
     room.position.z=stationZ(station)
     bench.position.set(side,.82,0);room.add(bench)
-    box(room,gallery,-2.85,1.48,-.07,.14,2.96,4.39)
-    for(let i=0;i<6;i++)box(room,woods,-2.73,1.42,-1.86+i*.72,.14,2.71,.053)
-    box(room,steel,-2.62,1.8,-.06,.023,.024,4.32)
-    box(room,ink,-2.52,2.75,-.04,.58,.14,4.35)
-    box(bench,dark,0,-.393,0,2.14,.786,1)
-    box(bench,woods,0,0,0,2.24,.077,1.1)
-    box(bench,brass,0,-.058,.545,2.19,.017,.017)
+    box(room,ink,-.48,1.36,-1.34,4.24,2.72,.072)
+    for(const y of [.52,.94,1.36,1.78,2.20])box(room,gallery,-.47,y,-1.295,3.87,.013,.012)
+    if(index<2||index===3){
+      box(bench,steel,0,-.04,-.04,2.12,.085,.89)
+      box(bench,ink,0,-.42,-.34,.18,.76,.15)
+    }else{
+      for(const z of [-.22,.32])box(bench,gallery,0,-.031,z,2.36,.016,.018)
+    }
     const id=section.id as TransactionDiscoveryId
     if(index<2){
       const phone=device(bench,-.48,.47,-.06)
@@ -70,15 +71,14 @@ export function makeTransactionWorld(scene:T.Scene,objects:WorldObject[]){
       box(bench,ink,.50,.07,.22,.75,.071,.54)
       states.set(id,state=>{
         bars.forEach((bar,i)=>{bar.material=i===state?pale:teal})
-        targets.set(slip,pt(.50,state>=2?.40:.28,.20))
+        const fraction=state/(bars.length-1)
+        targets.set(slip,pt(.5-.34*fraction,.28+.19*fraction,.20-.19*fraction))
+        slip.rotation.z=(index===0?1:-1)*.24*fraction
       })
     }else if(index===2){
       const peerPositions=[pt(-.47,.40,.0),pt(-.13,.59,-.18),pt(.14,.38,.14)]
       const peerLinks=[[0,1],[0,2],[1,2]].map(([a,b])=>beam(bench,brass,peerPositions[a],peerPositions[b]))
-      const peers=peerPositions.map(p=>{
-        beam(bench,ink,pt(p.x,.04,p.z),p,.018)
-        return node(bench,teal,p,.071)
-      })
+      const peers=peerPositions.map(p=>node(bench,teal,p,.071))
       box(bench,steel,-.84,.11,.2,.28,.15,.31)
       box(bench,ink,.44,.10,.26,.33,.08,.36)
       const chain=[.52,.73,.94].map((x,i)=>box(bench,i?ink:teal,x,.27,-.16,.18,.23,.29))
@@ -104,7 +104,7 @@ export function makeTransactionWorld(scene:T.Scene,objects:WorldObject[]){
       const blocks=direct.map(p=>box(bench,teal,p.x,p.y,p.z,.21,.23,.28))
       const links=[pt(-.76,.48,-.21),pt(-.32,.71,-.28),pt(.16,.49,-.12),pt(.75,.67,-.17)]
       const channels=links.slice(1).map((p,i)=>beam(bench,steel,links[i],p))
-      for(const p of links){beam(bench,ink,pt(p.x,.04,p.z),p,.016);node(bench,pale,p,.073)}
+      for(const p of links)node(bench,pale,p,.073)
       const active=record(bench,-.26,.40,.25);active.scale.setScalar(.52)
       states.set(id,state=>{
         targets.set(active,state?pt(-.32,.82,-.17):pt(-.26,.40,.25))

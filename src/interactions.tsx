@@ -22,7 +22,7 @@ export function Timeline({lang}: Props) {
 }
 
 const valid = (value: string) => /^\d{1,16}$/.test(value) && BigInt(value) <= 2100000000000000n
-export function Calculator({lang, fee = false, embedded = false, onRateChange}: Props & {fee?: boolean; embedded?: boolean; onRateChange?:(rate:number)=>void}) {
+export function Calculator({lang, fee = false, embedded = false, onRateChange, onAmountChange}: Props & {fee?: boolean; embedded?: boolean; onRateChange?:(rate:number)=>void; onAmountChange?:(amount:number)=>void}) {
   const scope=embedded?immersiveActivityPrefix:''
   const [value,setValue] = useActivityState(scope+(fee ? 'fee-amount' : 'satoshis'),fee ? '10000' : '1000')
   const [rate,setRate] = useActivityState(scope+'fee-rate',5)
@@ -31,6 +31,7 @@ export function Calculator({lang, fee = false, embedded = false, onRateChange}: 
   const number = new Intl.NumberFormat(locale(lang))
   const accepted = valid(value) && (!fee || BigInt(value) > 0n)
   const sats = accepted ? BigInt(value) : 0n
+  useEffect(()=>onAmountChange?.(Number(sats)),[sats,onAmountChange])
   const btc = number.format(sats / 100000000n) + t([',','.']) + (sats % 100000000n).toString().padStart(8,'0')
   const charge = BigInt(rate * 140)
   const id = fee ? 'amount' : 'satoshis'

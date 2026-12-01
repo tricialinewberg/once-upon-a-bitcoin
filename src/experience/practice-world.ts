@@ -12,6 +12,7 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
   const sphere=new T.SphereGeometry(1,32,20)
   const rooms=new Map<number,T.Group>()
   const effects=new Map<DiscoveryId,(state:number)=>void>()
+  const destinations=new Map<T.Object3D,T.Vector3>()
   let renderLedger: ((elapsed:number)=>boolean) | undefined
   const floor=new T.Group()
   const v=(x:number,y:number,z:number)=>new T.Vector3(x,y,z)
@@ -29,11 +30,10 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
     link.quaternion.setFromUnitVectors(v(0,1,0),b.clone().sub(a).normalize())
     return link
   }
-  function mark(room:T.Group,id:DiscoveryId,x:number,y:number,z:number,w:number,h:number,d:number,markerOffset=0){
+  function mark(room:T.Group,id:DiscoveryId,x:number,y:number,z:number,w:number,h:number,d:number){
     room.updateMatrixWorld(true)
     const anchor=room.localToWorld(v(x,y,z))
     const hit=new T.Box3().setFromCenterAndSize(anchor,v(w,h,d))
-    anchor.y+=markerOffset
     objects.push({id,anchor,hit})
   }
   box(floor,dark,0,-.13,-58.7,10,.26,26)
@@ -94,7 +94,7 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
         return state!==0&&elapsed<900
       }
       effects.set('ledger',value=>{state=value;elapsed=0;renderLedger?.(0)})
-      mark(room,'ledger',0,1.07,.32,.45,.46,.43,-.34)
+      mark(room,'ledger',0,1.07,.32,.45,.46,.43)
       scene.add(room);rooms.set(index,room)
       effects.get('ledger')?.(0)
       performance.measure('experience-practice-build',{start,end:performance.now()})
@@ -103,12 +103,16 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
     const work=new T.Group()
     work.position.set(side,.78,0)
     room.add(work)
-    box(work,dark,0,-.37,0,2.12,.74,1)
-    box(work,wood,0,0,0,2.21,.065,1.08)
-    box(work,brass,0,-.052,.55,2.17,.015,.017)
-    box(room,blue,-2.85,1.48,-.07,.14,2.96,4.37)
-    for(let i=0;i<6;i++)box(room,index===6?wood:dark,-2.73,1.44,-1.81+i*.69,.16,2.77,.063)
-    box(room,brass,-2.61,1.73,-.065,.017,.024,4.3)
+    if(index===0||index===6){
+      box(work,index===6?wood:dark,0,-.043,0,2.13,.086,1.01)
+      box(work,dark,0,-.41,-.28,.17,.76,.17)
+    }else if(index===3||index===4){
+      box(work,blue,0,-.036,.07,2.01,.074,.96)
+    }
+    if(index!==5){
+      box(room,index===6?dark:blue,-.72,1.43,-1.19,3.97,2.86,.076)
+      for(const y of [.58,1.15,1.72,2.29])box(room,index===6?wood:teal,-.70,y,-1.145,3.24,.012,.012)
+    }
     if(index===0){
       for(const x of [-.46,.44]){
         const receipt=new T.Group()
@@ -128,8 +132,12 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
       const units=Array.from({length:4},(_,i)=>disc(work,brass,.62,.12+i*.076,-.2,.22,.058))
       effects.set('issuance',step=>{
         proposal.material=step===0?teal:dark
+        destinations.set(proposal,v(step===0?-.71:-.54,step===0?.5:.35,-.17))
         chain[2].material=step===0?wood:teal
-        units.forEach((unit,i)=>{unit.visible=step!==2||i<2})
+        units.forEach((unit,i)=>{
+          unit.visible=step!==2||i<2
+          destinations.set(unit,v(step===2?.81:.62,.12+i*.076,-.2))
+        })
       })
       effects.get('issuance')?.(0)
       mark(room,'issuance',side,1.16,.13,1.7,.7,.73)
@@ -141,10 +149,18 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
       relief.rotation.x=Math.PI/2
       for(const x of [-.57,-.49])box(work,brass,x,.48,.145,.034,.27,.011)
       for(const y of [.39,.48,.57])box(work,brass,-.53,y,.149,.16,.03,.015)
+      const tiles:ReturnType<typeof disc>[]=[]
       for(let row=0;row<7;row++)for(let col=0;col<7;col++){
         const x=.08+col*.117,z=-.30+row*.111
-        disc(work,(row+col)%5===0?paper:brass,x,.085,z,.035,.074)
+        tiles.push(disc(work,dark,x,.085,z,.035,.074))
       }
+      effects.set('coin',amount=>{
+        const count=amount>0?Math.min(49,1+Math.floor(Math.log10(amount)*3)):0
+        tiles.forEach((tile,i)=>{
+          tile.material=i<count?brass:dark
+          destinations.set(tile,v(tile.position.x,i<count?.15:.085,tile.position.z))
+        })
+      })
       mark(room,'coin',side-.43,1.23,.1,1.06,.72,.65)
     }
     if(index===4){
@@ -181,7 +197,8 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
       box(key,brass,0,-.19,0,.052,.24,.039)
       box(key,brass,.054,-.277,0,.09,.042,.04)
       work.add(key)
-      effects.set('keys',step=>{key.position.set(step===0?-.52:.5,.75,.39)})
+      key.position.set(-.52,.75,.39)
+      effects.set('keys',step=>{destinations.set(key,v(step===0?-.52:.5,.75,.39))})
       effects.get('keys')?.(0)
       mark(room,'keys',side,1.2,.22,1.63,.84,.7)
     }
@@ -194,7 +211,15 @@ export function makePracticeWorld(scene:T.Scene,objects:WorldObject[]) {
       if(visible)for(let near=index-1;near<=index+1;near++)prepare(near)
       for(const [id,room] of rooms)room.visible=visible&&Math.abs(id-index)<=1
     },
-    animate(elapsed:number){return renderLedger?.(elapsed)??false},
+    animate(elapsed:number){
+      for(const [object,target] of destinations){
+        object.position.lerp(target,1-Math.exp(-elapsed/90))
+        if(object.position.distanceToSquared(target)<.000006){
+          object.position.copy(target);destinations.delete(object)
+        }
+      }
+      return (renderLedger?.(elapsed)??false)||destinations.size>0
+    },
     simulate(id:DiscoveryId,state:number){effects.get(id)?.(state)},
   }
 }

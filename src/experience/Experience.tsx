@@ -304,14 +304,16 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         <span aria-hidden="true">◈</span>{t(discoveries[cue.discovery].label)}
       </button>}
       {cue.end&&<section className="experience-finale" aria-labelledby="experience-finale-heading">
+        <div className="experience-closing-message">
+          <h2 id="experience-finale-heading">{t(['A sua história está apenas começando.','Your story is just beginning.'])}</h2>
+          <p>{t(['Continue descobrindo o universo do Bitcoin.','Keep exploring the world of Bitcoin.'])}</p>
+        </div>
         <div className="experience-creator">
           <p>{t(['Idealizado, projetado e desenvolvido por','Conceived, designed and developed by'])}</p>
           <strong>Trícia Linewberg</strong>
           <p>Product Designer · UX/UI Designer</p>
           <a href="https://tricia-linewberg-portfolio.vercel.app/" target="_blank" rel="noreferrer">{t(['Conheça meu trabalho','Explore my work'])}</a>
         </div>
-        <h2 id="experience-finale-heading">{t(['A sua história está apenas começando.','Your story is just beginning.'])}</h2>
-        <p>{t(['Continue descobrindo o universo do Bitcoin.','Keep exploring the world of Bitcoin.'])}</p>
         <div className="experience-finale-actions">
           <Link className="experience-finale-primary" to="/#chapter-journey">{t(['Explorar os capítulos','Explore the chapters'])}</Link>
           <button type="button" onClick={restart}>{t(['Reviver a experiência','Experience it again'])}</button>

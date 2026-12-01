@@ -19,6 +19,14 @@ const smooth = (t:number) => T.MathUtils.smoothstep(t,0,1)
 const firstStation=stationZ(0)
 const lastSecurity=securityFirstStation+securityStory.length-1
 const closingZ=stationZ(lastSecurity+2)
+const stationViews:Partial<Record<number,readonly [number,number,number]>>={
+  2:[-.42,.32,.26],3:[.18,-.10,-.17],4:[-.72,.24,.52],5:[-.72,.24,.52],
+  6:[-.54,.21,.62],7:[-.15,-.08,-.27],8:[.18,-.10,-.17],9:[-.54,.21,.62],
+  10:[-.42,.32,.26],12:[-.72,.24,.52],13:[-.15,-.08,-.27],14:[.18,-.10,-.17],15:[-.54,.21,.62],16:[-.15,-.08,-.27],
+  17:[-.30,.10,.39],18:[-.42,.32,.26],19:[-.48,.32,.46],20:[-.42,.32,.26],21:[-.15,-.08,-.27],22:[-.30,.10,.39],
+  23:[.18,-.10,-.17],24:[-.15,-.08,-.27],25:[-.72,.24,.52],26:[-.30,.10,.39],27:[-.54,.21,.62],
+  28:[-.15,-.08,-.27],29:[.18,-.10,-.17],30:[-.48,.32,.46],31:[-.30,.10,.39],
+}
 
 export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void,
   onActivate:(id:DiscoveryId)=>void,onProjection:(value:Projection)=>void) {
@@ -62,6 +70,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   scene.add(contact)
   const dusk=new T.Color(0x3c2921), archive=new T.Color(0x625040), digital=new T.Color(0x304747), workbench=new T.Color(0x4d4137)
   const genesisAtmosphere=new T.Color(0x203034)
+  const historyMoods=[0x805448,0x524b42,0x394d50,0x493b43,0x586774,0x37333e,0x315051,0x324e4b].map(color=>new T.Color(color))
   const atmosphere=dusk.clone()
   const fog=new T.FogExp2(atmosphere,.105)
   scene.background=atmosphere
@@ -225,6 +234,14 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       const withdraw=index===9?.48*smooth(local):0
       position.set(1.72-withdraw*.38,1.51+withdraw*.28,z+2.46-approach*(1-moving)+withdraw)
       target.set(T.MathUtils.lerp(side,-side,moving),1.06,z)
+      const angle=stationViews[index]
+      if(angle&&!returning){
+        const shot=smooth(local/.24)*(1-smooth((local-.59)/.41))
+        position.x+=angle[0]*shot
+        position.y+=angle[1]*shot
+        position.z+=angle[2]*shot
+        target.y+=angle[1]*shot*.25
+      }
       if(index===10){
         position.lerpVectors(new T.Vector3(1.72-.48*.38,1.51+.48*.28,stationZ(9)+2.94),position,entry)
         target.lerpVectors(new T.Vector3(.49,1.06,stationZ(9)),target,entry)
@@ -287,6 +304,12 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     atmosphere.lerp(digital,smooth((view-transactionStart)/.32))
     atmosphere.lerp(workbench,smooth((view-securityStart)/.38)*.62)
     atmosphere.lerp(dusk,smooth(passage/.65))
+    const chapterLook=smooth(local/.25)*(1-smooth((local-.62)/.38))
+    if(index>=2&&index<=9)atmosphere.lerp(historyMoods[index-2],chapterLook*.9)
+    if(!returning&&(index===12||index===15||(index>=23&&index<=27))){
+      atmosphere.lerp(genesisAtmosphere,chapterLook*.66)
+      fill.color.lerp(coolFill,chapterLook*.65)
+    }
     fog.color.copy(atmosphere)
     world?.show(Math.min(9,index+(moving>.48?1:0)),view>.112&&index<=10,view)
     practice?.show(Math.max(0,Math.min(6,index-10+(moving>.48?1:0))),view>practicalStart&&index<=17)
@@ -364,7 +387,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     restart(){
       inspecting=false;inspection=undefined;inspectionMix=0;illustratedStage=-1
       interaction.lock(false)
-      for(const id of ['ledger','issuance','scale','keys'] as const)practice?.simulate(id,0)
+      for(const id of ['ledger','issuance','coin','scale','keys'] as const)practice?.simulate(id,0)
       for(const id of walletStory.map(section=>section.id)) wallet?.simulate(id,-1)
       for(const id of transactionStory.map(section=>section.id)) transaction?.simulate(id,id==='fees'?5:0)
       for(const id of securityStory.map(section=>section.id)) security?.simulate(id,0)
