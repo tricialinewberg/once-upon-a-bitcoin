@@ -10,9 +10,9 @@ for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
     try {
       const page=await context.newPage()
       const prefix=width===390?'mobile':width===1280?'desktop-1280':width===1440?'desktop':'tablet'
-      if(prefix) await mkdir(output,{recursive:true})
+      if(process.env.CAPTURE_TEST_EVIDENCE==='1') await mkdir(output,{recursive:true})
       async function capture(selector:string,name:string) {
-        if(!prefix) return
+        if(process.env.CAPTURE_TEST_EVIDENCE!=='1') return
         const element=page.locator(selector)
         const bounds=(await element.boundingBox())!
         const header=(await page.locator('.site-header').boundingBox())!
@@ -39,7 +39,7 @@ for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
           const table=page.locator('.comparison table')
           await expect(table).toHaveCSS('border-top-left-radius','16px')
           await expect(page.locator('.comparison')).toHaveCSS('border-top-width','0px')
-          await expect(page.locator('.comparison p').nth(1)).toHaveCSS('max-width','none')
+          await expect(page.locator('.comparison > .prose')).toHaveCSS('max-width','none')
           await expect(page.locator('.chapter-summary > p')).toHaveCSS('max-width','none')
           await expect(page.locator('.peer-stage img')).toBeVisible()
           await capture('.chapter-intro','intro')
@@ -47,7 +47,7 @@ for(const [width,height] of [[390,844],[768,1024],[1280,720],[1440,900]]) {
           const blockTops = await page.locator('.chapter-summary .block-art img').evaluateAll(images=>images.map(image=>image.getBoundingClientRect().top))
           expect(Math.max(...blockTops)-Math.min(...blockTops)).toBeLessThanOrEqual(1)
           await capture('.chapter-summary','summary')
-          if(prefix==='mobile'||prefix==='desktop') {
+          if(process.env.CAPTURE_TEST_EVIDENCE==='1'&&(prefix==='mobile'||prefix==='desktop')) {
             for(const year of ['2008','2009','2010','2012','2017','2018','2021','2022','2024']) {
               await page.getByRole('button',{name:year,exact:true}).click()
               await capture('.history-event[aria-hidden="false"]','timeline-'+year)

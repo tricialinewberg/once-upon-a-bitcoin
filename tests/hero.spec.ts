@@ -17,13 +17,14 @@ test('capture the opening sequence and verify the header in desktop and mobile',
     try {
       let releaseAnimation!: () => void
       const animationGate = new Promise<void>(resolve => { releaseAnimation = resolve })
-      if (process.env.CAPTURE_HERO_STILL !== '1') {
-        await page.route(/\/src\/hero-scene\.ts(?:\?|$)/,async route => {
+      const captureStill = process.env.CAPTURE_HERO_STILL === '1'
+      if (!captureStill) {
+        await page.route(/hero\.worker|hero-runtime/,async route => {
           await animationGate
           await route.continue()
         })
       }
-      await page.addInitScript(() => {
+      if(captureStill) await page.addInitScript(() => {
         Object.defineProperty(HTMLCanvasElement.prototype,'transferControlToOffscreen',{value:undefined})
         const clock = {threshold:0,paused:false}
         Object.assign(window,{heroCapture:clock})
@@ -73,7 +74,7 @@ test('capture the opening sequence and verify the header in desktop and mobile',
         await expect(primary).toBeInViewport()
       }
       const visual = page.locator('.hero-visual')
-      if (process.env.CAPTURE_HERO_STILL !== '1') {
+      if (!captureStill) {
         const still = visual.locator('img')
         await expect(still).toHaveCSS('opacity','1')
         await expect.poll(() => still.evaluate((img:HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(100)
@@ -81,7 +82,8 @@ test('capture the opening sequence and verify the header in desktop and mobile',
       }
       releaseAnimation()
       await expect(visual.locator('canvas')).toBeVisible({timeout:25000})
-      for (const [name,threshold] of [['beginning',0],['end',1]] as const) {
+      if(!captureStill)await expect(visual).toHaveAttribute('data-phase','end',{timeout:30000})
+      if(captureStill)for (const [name,threshold] of [['beginning',0],['end',1]] as const) {
         if (threshold > 0) await page.evaluate(value => {
           const clock = (window as Window & {heroCapture?:{threshold:number;paused:boolean}}).heroCapture!
           clock.threshold = value
@@ -92,8 +94,8 @@ test('capture the opening sequence and verify the header in desktop and mobile',
           const png = await visual.locator('canvas').evaluate(el => (el as HTMLCanvasElement).toDataURL('image/webp',.94))
           await writeFile('public/hero-closed.webp',Buffer.from(png.split(',')[1],'base64'))
         }
-        if (name === 'end' && process.env.CAPTURE_TEST_EVIDENCE === '1') await page.screenshot({path:`screenshots/correction-02f-${width}x${height}.png`,scale:'css'})
       }
+      if (process.env.CAPTURE_TEST_EVIDENCE === '1') await page.screenshot({path:`screenshots/correction-02f-${width}x${height}.png`,scale:'css'})
       for (const top of [0,140,490,1050]) {
         await page.evaluate(value => window.scrollTo(0,value),top)
         const header = (await page.locator('.site-header').boundingBox())!
