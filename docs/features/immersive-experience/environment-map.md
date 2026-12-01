@@ -36,7 +36,7 @@ The camera follows one route from the opening book into Bitcoin’s history. Scr
 | Payment review | Two records highlight a mismatched payment request. | Live |
 | Everyday protection | A phone, masked physical backup and cabinet hold seven approved habits. | Live |
 | Reflection | An open folio holds the optional checklist and prepares the return to the book. | Live |
-| Return | Camera draws back, the same book closes, and the key becomes the final visual. Present the invitation to the original chapters and localized credits. | Planned |
+| Return | The camera leaves the folio and approaches the same book used in the opening. The cover closes in reverse-scrollable motion. A brass key and restrained credits frame the final actions. | Live |
 
 Geometry loads near the active position and shares a continuous ground plane, lighting and camera. A native modal is reserved for evidence attached to a visible object. The transcript has all live narrative and date-specific links. Reduced motion and unavailable WebGL use the same scroll cues and accessible actions.
 

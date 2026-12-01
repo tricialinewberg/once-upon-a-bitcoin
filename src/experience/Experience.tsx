@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { pick, type Copy, type Language } from '../content'
+import { educationNotice, pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
+import { resetImmersiveActivities } from '../activity-state'
 import { earlyEconomySource, history, historyPosition, historyStart, historyStep, invitation, opening, practiceStart } from './history-story'
 import { practical, practicalPosition, practicalStep } from './practice-story'
 import { walletPosition, walletStep, walletStory } from './wallet-story'
 import { transactionPosition, transactionStep, transactionStory } from './transaction-story'
-import { securityEnd as journeyEnd, securityPosition, securityStep, securityStory } from './security-story'
+import { securityPosition, securityStep, securityStory } from './security-story'
+import { creditsAt, finaleEnd as journeyEnd, finaleLines, finaleSpan, finaleStart, finaleTitle } from './finale-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import type { mountMarket } from './market'
@@ -16,7 +18,7 @@ import './experience.css'
 type Director = ReturnType<typeof mountMarket>
 type Visual = 'loading' | 'ready' | 'fallback'
 const reducedQuery = '(prefers-reduced-motion: reduce)'
-type Beat = {at:number;line:Copy;event?:typeof history[number];title?:Copy}
+type Beat = {at:number;line:Copy;event?:typeof history[number];title?:Copy;finale?:number}
 const beats:Beat[] = [
   ...opening.map((line,index)=>({at:index*historyStart/opening.length,line})),
   ...history.flatMap((event,index)=>event.narration.map((line,part)=>({
@@ -35,6 +37,7 @@ const beats:Beat[] = [
   ...securityStory.flatMap((section,index)=>section.lines.map((line,part)=>({
     at:securityPosition(index)+part*securityStep/section.lines.length,line,title:section.title,
   }))),
+  ...finaleLines.map((line,index)=>({at:finaleStart+index*finaleSpan/finaleLines.length,line,finale:index})),
 ]
 const getBeat=(progress:number)=>beats.reduce((active,candidate)=>progress>=candidate.at?candidate:active,beats[0])
 
@@ -95,7 +98,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const next=Math.max(0,Math.min(1,-bounds.top/length))
       const nextBeat=getBeat(next*journeyEnd)
       const discovery=discoveryAt(next*journeyEnd)
-      const end=next>=.985
+      const end=next*journeyEnd>=creditsAt
       if(nextBeat!==cueRef.current.beat)stop.current()
       if(nextBeat!==cueRef.current.beat||discovery!==cueRef.current.discovery||end!==cueRef.current.end){
         cueRef.current={beat:nextBeat,discovery,end}
@@ -148,7 +151,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   },[reduced])
 
   const title=t(['Além das Páginas','Beyond the Pages'])
-  const currentLine=t(beat.line)
+  const currentLine=t(beat.finale!==undefined&&playback?finaleLines[speech.index]:beat.line)
   const prologue=beat.at<historyStart
   function openDiscovery(id:DiscoveryId,invoker:HTMLElement|null){
     if(saved.current||cueRef.current.discovery!==id)return
@@ -176,20 +179,35 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   function narration() {
     if(speech.status==='playing')speech.pause()
     else if(speech.status==='paused')speech.resume()
+    else if(beat.finale!==undefined)speech.play(finaleLines.map(t),beat.finale)
     else speech.play([currentLine])
   }
   function restart() {
     speech.stop()
+    resetImmersiveActivities()
+    saved.current=null
+    setSelected(null)
+    position.current=0
+    cueRef.current={beat:beats[0],discovery:null,end:false}
+    setCue(cueRef.current)
+    if(progressBar.current)progressBar.current.value=0
+    root.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details=>{details.open=false})
+    director.current?.restart()
     window.scrollTo({top:0,behavior:'instant'})
+    requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}))
   }
 
   return <main id="main" ref={root} className="experience" style={{minHeight:`${100+1030*journeyEnd}svh`}} tabIndex={-1}>
-    <div className="experience-viewport" data-visual={reduced?'still':visual}>
+    <div className="experience-viewport" data-visual={reduced?'still':visual} data-finale={cue.end?'credits':beat.finale!==undefined?'return':undefined}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
         {prologue?<img src="/hero-closed.webp" alt="" width="1344" height="646" />:beat.event&&
           <div className="experience-reading-title"><span>{beat.event.year}</span><strong>{t(beat.event.title)}</strong></div>}
         {beat.title&&<div className="experience-reading-title"><strong>{t(beat.title)}</strong></div>}
+        {beat.finale!==undefined&&<div className="experience-finale-still">
+          {beat.finale>=10?<img className="experience-finale-still-key" src="/finale-book.jpg" alt="" width="755" height="530"/>:
+            <img src={beat.finale<7?'/hero-opening.webp':'/hero-closed.webp'} alt="" width="1344" height="646"/>}
+        </div>}
       </div>}
       <div className="experience-top">
         <span className="experience-brand">once upon a <strong>bitcoin.</strong></span>
@@ -207,6 +225,24 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         onClick={event=>openDiscovery(cue.discovery!,event.currentTarget)}>
         <span aria-hidden="true">◈</span>{t(discoveries[cue.discovery].label)}
       </button>}
+      {cue.end&&<section className="experience-finale" aria-labelledby="experience-finale-heading">
+        <div className="experience-creator">
+          <p>{t(['Idealizado, projetado e desenvolvido por','Conceived, designed and developed by'])}</p>
+          <strong>Trícia Linewberg</strong>
+          <p>Product Designer · UX/UI Designer</p>
+          <a href="https://tricia-linewberg-portfolio.vercel.app/" target="_blank" rel="noreferrer">{t(['Conheça meu trabalho','Explore my work'])}</a>
+        </div>
+        <h2 id="experience-finale-heading">{t(['A sua história está apenas começando.','Your story is just beginning.'])}</h2>
+        <p>{t(['Continue descobrindo o universo do Bitcoin.','Keep exploring the world of Bitcoin.'])}</p>
+        <div className="experience-finale-actions">
+          <Link className="experience-finale-primary" to="/#chapter-journey">{t(['Explorar os capítulos','Explore the chapters'])}</Link>
+          <button type="button" onClick={restart}>{t(['Reviver a experiência','Experience it again'])}</button>
+        </div>
+        <details className="experience-finale-notice">
+          <summary>{t(['Sobre esta experiência','About this experience'])}</summary>
+          <div><p>{t(['Projeto independente de educação sobre Bitcoin e autocustódia.','An independent educational project about Bitcoin and self-custody.'])}</p><p>{t(educationNotice)}</p></div>
+        </details>
+      </section>}
       <div className="experience-bottom">
         {captions&&<p className="experience-caption">{beat.event&&<span className="experience-caption-year">{beat.event.year}</span>}{currentLine}</p>}
         <p className="experience-status" role="status">{speech.status==='unavailable'?t(['Voz local indisponível. A transcrição está disponível.','Local voice unavailable. The transcript is available.']):
@@ -248,11 +284,12 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
               {securityStory.map(section=><section key={section.id}><h2>{t(section.title)}</h2>
                 {section.lines.map(line=><p key={line[0]}>{t(line)}</p>)}
               </section>)}
+              <section><h2>{t(finaleTitle)}</h2>{finaleLines.map(line=><p key={line[0]}>{t(line)}</p>)}</section>
             </div>
           </details>
         </div>
         <progress ref={progressBar} max={100} value={0} aria-label={t(['Progresso da experiência','Experience progress'])} />
-        <span className="experience-scroll-hint">{cue.end?<Link to="/chapter/1">{t(['Explore os capítulos','Explore the chapters'])}</Link>:<>{t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></>}</span>
+        {!cue.end&&<span className="experience-scroll-hint">{t(['Role para explorar','Scroll to explore'])}<span aria-hidden="true"> ↓</span></span>}
       </div>
     </div>
     {selected&&<DiscoveryDialog id={selected} lang={lang} onDismiss={dismissDiscovery}

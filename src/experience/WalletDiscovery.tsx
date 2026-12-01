@@ -67,9 +67,23 @@ export function WalletDiscovery({id,lang,onState}:{id:WalletDiscoveryId;lang:Lan
     {id==='wallet'&&<details className="discovery-details">
       <summary>{t(['O exemplo pessoal da Trícia','Trícia’s personal example'])}</summary>
       <p>{product[3]}</p><p>{product[4]}</p>
+      <p>{t(['A Bitkit é uma carteira móvel de autocustódia e código aberto para Android e iOS. Você pode guardar, receber e enviar bitcoin na rede principal e usar a Lightning com conexões compatíveis.',
+        'Bitkit is an open-source mobile self-custody wallet for Android and iOS. You can hold, receive and send bitcoin on the main network and use Lightning with compatible connections.'])}</p>
       <p><a href="https://bitkit.to/">{t(['Site oficial da Bitkit','Official Bitkit site'])}</a></p>
       <p><a href="https://help.bitkit.to/hc/help-center/articles/1702498810-how-can-i-restore-my-wallet">{t(['Guia oficial de recuperação','Official recovery guide'])}</a></p>
     </details>}
     {id==='setup'&&<p className="note">{t(['Demonstração · nenhuma credencial real','Demo · no real credentials'])}</p>}
+    {id==='setup'&&<details className="discovery-details" data-bitkit-setup>
+      <summary>{t(['Exemplo opcional · preparar a Bitkit','Optional example · setting up Bitkit'])}</summary>
+      <ol>
+        <li>{t(['Encontre a versão do seu aparelho no site oficial.','Find the version for your device on the official site.'])}</li>
+        <li>{t(['No aplicativo, leia os termos e escolha criar uma nova carteira.','In the app, read the terms and select the new-wallet option.'])}</li>
+        <li>{t(['Em local privado, registre as 12 palavras geradas pela Bitkit em um suporte físico protegido, na ordem exibida.','In private, record the 12 words Bitkit generates on protected physical material in the order shown.'])}</li>
+        <li>{t(['Confira a grafia e use a verificação do backup no próprio aplicativo.','Check the spelling and use the backup verification in the app.'])}</li>
+        <li>{t(['Proteja o celular e configure o PIN da carteira. Use biometria se disponível e se preferir.','Secure your phone and set the wallet PIN. Use biometrics if available and you prefer them.'])}</li>
+        <li>{t(['Conheça as opções de saldo, recebimento e envio no seu ritmo. Você pode explorar sem comprar bitcoin.','Explore the balance, receive and send options at your pace. You can explore without buying bitcoin.'])}</li>
+      </ol>
+      <p><a href="https://help.bitkit.to/hc/help-center/en/categories/creating-your-wallet">{t(['Instruções oficiais da Bitkit','Official Bitkit instructions'])}</a></p>
+    </details>}
   </>
 }

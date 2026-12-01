@@ -118,7 +118,7 @@ function App() {
     const target = document.getElementById(location.hash.slice(1))
     if (target && restored === undefined) {
       target.scrollIntoView({behavior:'instant'})
-      const focusTarget = target.querySelector<HTMLElement>(':scope > h2[tabindex]') ?? target
+      const focusTarget = target.querySelector<HTMLElement>(':scope > h2[tabindex], :scope > summary') ?? target
       focusTarget.focus({preventScroll:true})
     } else {
       window.scrollTo({top:restored ?? 0,left:0,behavior:'instant'})
@@ -347,7 +347,7 @@ function App() {
               <h3>{label || t(lessonLabels[i])}</h3><span className="pillar-detail">{detail}</span>
             </Link></li>)}
           </ul>
-          <details className="journey-contents editorial-disclosure"><summary>{t(['Explore os capítulos','Explore the chapters'])}<span className="disclosure-chevron" aria-hidden="true" /></summary>
+          <details id="chapter-journey" className="journey-contents editorial-disclosure" open={location.hash==='#chapter-journey'||undefined}><summary>{t(['Explore os capítulos','Explore the chapters'])}<span className="disclosure-chevron" aria-hidden="true" /></summary>
             <div className="index-rows">{chapters.map((_,i) => chapterLink(i,'index'))}</div>
           </details>
         </div>

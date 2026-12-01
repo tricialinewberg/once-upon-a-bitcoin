@@ -1,6 +1,6 @@
 # Além das Páginas · roteiro PT-BR
 
-As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira e as transações fictícias estão em execução. Segurança e reflexão estão em execução. O encerramento está roteirizado para produção futura.
+As divisões abaixo são instruções de produção. A experiência segue sem capítulos visíveis. A abertura, a história e a jornada até a primeira carteira estão no ar localmente. A oficina da carteira e as transações fictícias estão em execução. Segurança e reflexão estão em execução. O encerramento e os créditos estão em execução.
 
 ## Abertura
 
@@ -244,23 +244,47 @@ A experiência é educativa. Nenhuma carteira é conectada, nenhum segredo é so
 
 A reflexão opcional usa os dez itens originais. As onze respostas aparecem junto aos [objetos relacionados](interaction-inventory.md).
 
-## Retorno e créditos
+## Retorno e créditos · em execução
 
-A câmera recua, o livro se fecha e a chave permanece.
+E assim, chegamos ao final da nossa jornada.
 
-E agora? Você já se sente preparado para ter sua primeira carteira de Bitcoin?
+De uma ideia apresentada ao mundo em 2008 a uma rede que conecta pessoas em diferentes partes do planeta, você descobriu que Bitcoin é muito mais do que seu preço.
 
-Espero que esta jornada tenha ajudado você a compreender que o primeiro passo não precisa ser comprar Bitcoin. Pode ser simplesmente aprender.
+Aprendeu sobre sua história, seu funcionamento, suas possibilidades e as responsabilidades que acompanham a liberdade de cuidar do próprio dinheiro.
+
+E agora?
+
+Você já se sente preparado para ter sua primeira carteira de Bitcoin?
+
+Espero que esta experiência tenha ajudado você a perceber que o primeiro passo não precisa ser comprar Bitcoin.
+
+O primeiro passo pode ser simplesmente aprender.
+
+E lembre-se: toda liberdade vem acompanhada de responsabilidade.
+
+A sua jornada não precisa terminar aqui.
+
+Se ainda não explorou os capítulos do Once Upon a Bitcoin, convido você a continuar aprendendo, no seu próprio ritmo.
+
+Porque o conhecimento é a chave.
+
+Once Upon a Bitcoin.
 
 Knowledge is the key.
 
-Idealizado, projetado e desenvolvido por Trícia Linewberg.
+Idealizado, projetado e desenvolvido por
+
+Trícia Linewberg
 
 Product Designer · UX/UI Designer
 
-Se ainda não conhece o percurso original, explore os capítulos originais.
+[Conheça meu trabalho](https://tricia-linewberg-portfolio.vercel.app/)
 
-[Portfolio](https://tricia-linewberg-portfolio.vercel.app/)
+A sua história está apenas começando.
+
+Continue descobrindo o universo do Bitcoin.
+
+Ações: Explorar os capítulos; Reviver a experiência.
 
 ## Texto complementar por objetivo
 

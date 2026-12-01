@@ -12,9 +12,13 @@ import { transactionStart, transactionStep, transactionStory } from './transacti
 import type { makeTransactionWorld } from './transaction-world'
 import { securityFirstStation, securityStart, securityStep, securityStory } from './security-story'
 import type { makeSecurityWorld } from './security-world'
+import { finaleSpan, finaleStart } from './finale-story'
+import type { makeFinaleWorld } from './finale-world'
 
 const smooth = (t:number) => T.MathUtils.smoothstep(t,0,1)
 const firstStation=stationZ(0)
+const lastSecurity=securityFirstStation+securityStory.length-1
+const closingZ=stationZ(lastSecurity+2)
 
 export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void,
   onActivate:(id:DiscoveryId)=>void,onProjection:(value:Projection)=>void) {
@@ -76,11 +80,13 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   let wallet:ReturnType<typeof makeWalletWorld>|undefined
   let transaction:ReturnType<typeof makeTransactionWorld>|undefined
   let security:ReturnType<typeof makeSecurityWorld>|undefined
+  let finale:ReturnType<typeof makeFinaleWorld>|undefined
   let requested=false,disposed=false
   let practiceRequested=false
   let walletRequested=false
   let transactionRequested=false, illustratedStage=-1
   let securityRequested=false
+  let finaleRequested=false
 
   function schedule() {
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(draw)
@@ -136,6 +142,17 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       schedule()
     }).catch(()=>{if(!disposed)onLost()})
   }
+  function loadFinale(){
+    if(!security||finaleRequested)return
+    finaleRequested=true
+    void import('./finale-world').then(({makeFinaleWorld})=>{
+      if(disposed)return
+      const started=performance.now()
+      finale=makeFinaleWorld(scene,closingZ)
+      performance.measure('experience-finale-build',{start:started,end:performance.now()})
+      schedule()
+    }).catch(()=>{if(!disposed)onLost()})
+  }
   function draw(now:number) {
     frame=0
     if(document.hidden || !visible){lastDraw=0;return}
@@ -147,15 +164,22 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     if(desired>walletStart-.032)loadWallet()
     if(desired>transactionStart-.032)loadTransaction()
     if(desired>securityStart-.032)loadSecurity()
-    const loadedEnd = !world ? .105 : !practice ? 1 : !wallet ? walletStart : !transaction ? transactionStart : !security ? securityStart : Infinity
+    if(desired>finaleStart-.038)loadFinale()
+    const loadedEnd = !world ? .105 : !practice ? 1 : !wallet ? walletStart : !transaction ? transactionStart :
+      !security ? securityStart : !finale ? finaleStart : Infinity
     const view=Math.min(current,loadedEnd)
-    const open=smooth((view-.009)/.077)
+    const returning=view>finaleStart
+    const passage=Math.max(0,Math.min(1,(view-finaleStart)/finaleSpan))
+    const open=returning?1-smooth((passage-.34)/.40):smooth((view-.009)/.077)
     hinge.rotation.z=-Math.PI*(1-open)
     hinge.position.y=.39*(1-open)
     book.position.x=-.55*(1-open)
-    book.visible=view<historyStart+.013
+    book.position.z=returning?closingZ:0
+    book.visible=view<historyStart+.013||returning
     contact.visible=book.visible
     contact.position.x=-.3*(1-open)
+    contact.position.z=book.position.z
+    finale?.update(passage,returning)
 
     const historical=Math.max(0,(view-historyStart)/historyStep)
     const extension=Math.max(0,(view-practicalStart)/practicalStep)
@@ -172,7 +196,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     const local=index===9?T.MathUtils.clamp((view-practiceStart)/(1-practiceStart),0,1):
       index>=securityFirstStation?Math.min(1,securityProgress-securityIndex):index>=23?Math.min(1,transactionProgress-transactionIndex):
         index>=17?Math.min(1,walletProgress-walletIndex):index>=10?Math.min(1,extension-(index-10)):historical-index
-    const moving=[9,16,22,27,securityFirstStation+securityStory.length-1].includes(index)?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
+    const moving=[9,16,22,27,lastSecurity].includes(index)?0:index<9?smooth((local-.69)/.31):smooth((local-.71)/.29)
     if(view<=historyStart){
       openingRoute.getPoint(view/historyStart,camera.position)
       openingGaze.getPoint(view/historyStart,gaze)
@@ -205,16 +229,26 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       camera.position.copy(position)
       gaze.copy(target)
     }
+    if(returning){
+      const travel=smooth(passage/.48)
+      const settle=smooth((passage-.54)/.31)
+      const mobile=camera.aspect<.76
+      position.set(mobile?1.3:1.76,2.35+.44*settle,closingZ+3.85+.48*settle)
+      target.set(mobile?.24*(1-settle):.94,mobile?-.40-.25*settle:.14,closingZ+.06)
+      camera.position.lerp(position,travel)
+      gaze.lerp(target,travel)
+    }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
     atmosphere.lerp(workbench,smooth((view-walletStart)/.16))
     atmosphere.lerp(digital,smooth((view-transactionStart)/.32))
     atmosphere.lerp(workbench,smooth((view-securityStart)/.38)*.62)
+    atmosphere.lerp(dusk,smooth(passage/.65))
     fog.color.copy(atmosphere)
     world?.show(Math.min(9,index+(moving>.48?1:0)),view>.118&&index<=10)
     practice?.show(Math.max(0,Math.min(6,index-10+(moving>.48?1:0))),view>practicalStart&&index<=17)
     wallet?.show(Math.max(0,Math.min(walletStory.length-1,index-17+(moving>.48?1:0))),index>=17&&index<=23)
     transaction?.show(Math.max(0,Math.min(transactionStory.length-1,index-23+(moving>.48?1:0))),index>=23&&index<=securityFirstStation)
-    security?.show(Math.max(0,index-securityFirstStation+(moving>.48?1:0)),index>=securityFirstStation)
+    security?.show(Math.max(0,index-securityFirstStation+(moving>.48?1:0)),index>=securityFirstStation&&passage<.40)
     if(index===25&&!inspecting){
       const stage=Math.min(6,Math.floor(local*9))
       if(stage!==illustratedStage){transaction?.simulate('journey',stage);illustratedStage=stage}
@@ -232,12 +266,15 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     const openingFov=camera.aspect<.76?56:36
     const historyFov=camera.aspect<.76?69:39
     camera.fov=T.MathUtils.lerp(openingFov,historyFov,smooth((view-.103)/.067))
+    if(returning&&camera.aspect<.76)camera.fov+=8*smooth(passage/.27)*(1-smooth((passage-.52)/.24))
     camera.updateProjectionMatrix()
     camera.lookAt(gaze)
     const renderStart=first?performance.now():0
     renderer.render(scene,camera)
     interaction.project(view)
     canvas.dataset.progress=view.toFixed(3)
+    if(returning)canvas.dataset.bookClosure=(1-open).toFixed(2)
+    else delete canvas.dataset.bookClosure
     if(first){
       performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
       first=false;onFirstFrame()
@@ -278,6 +315,15 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   }
   return {
     update(next:number){if(!inspecting){desired=next;schedule()}},
+    restart(){
+      inspecting=false;inspection=undefined;inspectionMix=0;illustratedStage=-1
+      interaction.lock(false)
+      for(const id of ['ledger','issuance','scale','keys'] as const)practice?.simulate(id,0)
+      for(const id of walletStory.map(section=>section.id)) wallet?.simulate(id,-1)
+      for(const id of transactionStory.map(section=>section.id)) transaction?.simulate(id,id==='fees'?5:0)
+      for(const id of securityStory.map(section=>section.id)) security?.simulate(id,0)
+      current=desired=0;schedule()
+    },
     inspect(id:DiscoveryId){inspection=interaction.target(id);inspecting=true;desired=current;interaction.lock(true);practice?.simulate(id,0);wallet?.simulate(id,-1);transaction?.simulate(id,id==='fees'?5:0);security?.simulate(id,0);schedule()},
     restore(){inspecting=false;illustratedStage=-1;interaction.lock(false);schedule()},
     simulate(id:DiscoveryId,value:number){practice?.simulate(id,value);wallet?.simulate(id,value);transaction?.simulate(id,value);security?.simulate(id,value);schedule()},

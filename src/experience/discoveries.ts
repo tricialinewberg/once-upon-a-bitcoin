@@ -6,7 +6,7 @@ import { walletDiscoveries, type WalletDiscoveryId } from './WalletDiscovery'
 import { transactionDiscoveries, type TransactionDiscoveryId } from './TransactionDiscovery'
 import { transactionPosition, transactionStart, transactionStep, transactionStory } from './transaction-story'
 import { securityDiscoveries } from './SecurityDiscovery'
-import { securityPosition, securityStart, securityStep, securityStory, type SecurityId } from './security-story'
+import { securityEnd, securityPosition, securityStart, securityStep, securityStory, type SecurityId } from './security-story'
 
 export type DiscoveryId = 'receipts' | 'archive' | 'ledger' | 'issuance' | 'coin' | 'scale' | 'keys' | WalletDiscoveryId | TransactionDiscoveryId | SecurityId
 
@@ -52,6 +52,7 @@ export const discoveries = {
 } satisfies Record<DiscoveryId,{label:Copy;title:Copy;description:Copy}>
 
 export function discoveryAt(progress:number): DiscoveryId|null {
+  if(progress>=securityEnd)return null
   if(progress>=historyStart+.014 && progress<=historyStart+historyStep-.012)return 'archive'
   if(progress>=securityStart){
     const index=Math.min(securityStory.length-1,Math.floor((progress-securityStart)/securityStep))

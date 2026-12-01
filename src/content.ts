@@ -2,6 +2,8 @@ import master from '../Documento-Mestre-Bitcoin-Autocustodia-PT-EN.md?raw'
 
 export type Language = 'pt' | 'en'
 export type Copy = [string, string]
+export const educationNotice: Copy = ['Este website possui finalidade exclusivamente educacional. Não oferece aconselhamento financeiro personalizado, não realiza transações e nunca solicita chaves privadas ou palavras de recuperação.',
+  'This website is for educational purposes only. It provides no personalized financial advice, conducts no transactions, and never asks for private keys or recovery words.']
 export const locale = (lang: Language) => lang === 'pt' ? 'pt-BR' : 'en'
 export const pick = (lang: Language, copy: Copy) => copy[lang === 'pt' ? 0 : 1]
 

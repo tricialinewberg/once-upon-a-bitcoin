@@ -40,6 +40,44 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .experience-transcript-copy h2 { font-size: 1.2rem; margin: .7rem 0 .3rem; }
 .experience-transcript-copy p { margin-block: .35rem; }
 .experience-load { min-height: 100svh; display: grid; place-items: center; padding: 1rem; background: #211b17; color: var(--canvas); }
+.experience-finale {
+  position: absolute; z-index: 2; inset: auto .7rem 5.6rem;
+  display: grid; gap: .25rem; justify-items: center; text-align: center;
+  color: #fbf3e6; padding: .5rem .55rem;
+  background: #211710ed; border: 1px solid #c8a88069; border-radius: .58rem;
+}
+.experience-finale h2 { font: 620 clamp(1.25rem,5vw,2.8rem)/1.1 var(--heading); letter-spacing: -.035em; margin: .08rem 0; }
+.experience-finale p { font-size: .78rem; margin: 0; }
+.experience-creator { display: grid; justify-items: center; gap: .07rem; }
+.experience-creator strong { font: 620 1.08rem/1.18 var(--heading); }
+.experience-creator p { color: #edd9bd; font-size: .72rem; }
+.experience-finale a,.experience-finale summary,.experience-finale button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: inherit;
+  font: 650 .75rem/1.24 var(--sans); padding: .28rem .45rem; text-underline-offset: .19em;
+}
+.experience-finale button { background: transparent; border: 0; text-decoration: underline; cursor: pointer; }
+.experience-finale summary { cursor: pointer; color: #ffdeb7; }
+.experience-finale :is(a,button,summary):focus-visible { outline: 2px solid #ffc783; outline-offset: 2px; }
+.experience-finale-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
+.experience-finale .experience-finale-primary { color: #202020; background: var(--brand); border-radius: 100px; text-decoration: none; padding-inline: .72rem; }
+.experience-finale .experience-finale-primary:focus-visible { outline-color: #f7e4c2; }
+.experience-finale-notice > div {
+  position: absolute; inset: auto .35rem calc(100% + .3rem); padding: .65rem;
+  background: #211710; border: 1px solid #c8a880; border-radius: .4rem;
+}
+.experience-finale-notice p + p { margin-top: .4rem; }
+.experience-viewport[data-finale="credits"] .experience-caption { color: #ffdeb7; font-family: var(--heading); }
+.experience-finale-still { position: relative; align-self: center; width: min(90vw,56rem); aspect-ratio: 2.15; }
+.experience-finale-still img { width: 100%; height: 100%; }
+.experience-finale-still .experience-finale-still-key { height: auto; max-height: 27svh; object-fit: contain; mask-image: radial-gradient(ellipse, #000 59%, transparent 77%); }
+.experience-viewport[data-finale="credits"] .experience-finale-still { align-self: start; margin-top: min(8svh,4rem); }
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) {
+  .experience-finale { inset: 50% clamp(2rem,6vw,7rem) auto auto; transform: translateY(-50%); width: min(32vw,25rem); padding: 1.2rem; gap: .48rem; }
+  .experience-finale p { font-size: .87rem; }
+  .experience-finale h2 { font-size: clamp(1.55rem,3vw,2.6rem); }
+  .experience-viewport[data-finale="credits"] .experience-finale-still { width: min(61vw,57rem); align-self: center; justify-self: start; margin-top: 0; }
+  .experience-finale-still .experience-finale-still-key { max-height: 60svh; }
+}
 .experience-canvas[data-hovered] { cursor: pointer; }
 .experience-discovery {
   position: absolute; z-index: 3; left: clamp(.65rem,3vw,3rem); bottom: 7.25rem;

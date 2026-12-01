@@ -1,6 +1,6 @@
 # Beyond the Pages · English script
 
-These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop and fictional transactions are live. Security and reflection are live. The book-closing finale is scripted for future implementation.
+These headings are production cues. The experience runs without visible chapter breaks. The opening, history and journey up to the first wallet run in the local build. The wallet workshop and fictional transactions are live. Security and reflection are live. The book-closing finale and credits are live.
 
 ## Opening
 
@@ -244,23 +244,47 @@ This experience is educational. It connects no wallets, asks for no secrets and 
 
 The optional reflection uses the ten original items. The eleven answers appear with their [related objects](interaction-inventory.md).
 
-## Return and credits
+## Return and credits · live
 
-The camera draws back, the book closes and the key remains.
+And so, we reach the end of our journey.
 
-And now? Do you feel ready for your first Bitcoin wallet?
+From an idea introduced to the world in 2008 to a network connecting people across the globe, you've discovered that Bitcoin is much more than its price.
 
-I hope this journey has helped you see that the first step does not have to be buying bitcoin. It can simply be learning.
+You've explored its history, how it works, its possibilities, and the responsibilities that come with the freedom to manage your own money.
+
+And now?
+
+Do you feel ready for your first Bitcoin wallet?
+
+I hope this experience has helped you realize that your first step doesn't have to be buying bitcoin.
+
+Your first step can simply be learning.
+
+And remember: freedom comes with responsibility.
+
+Your journey doesn't have to end here.
+
+If you haven't explored the chapters of Once Upon a Bitcoin yet, I invite you to keep learning at your own pace.
+
+Because knowledge is the key.
+
+Once Upon a Bitcoin.
 
 Knowledge is the key.
 
-Conceived, designed and developed by Trícia Linewberg.
+Conceived, designed and developed by
+
+Trícia Linewberg
 
 Product Designer · UX/UI Designer
 
-If this is your first visit, explore the original educational chapters.
+[Explore my work](https://tricia-linewberg-portfolio.vercel.app/)
 
-[Portfolio](https://tricia-linewberg-portfolio.vercel.app/)
+Your story is just beginning.
+
+Keep exploring the world of Bitcoin.
+
+Actions: Explore the chapters; Experience it again.
 
 ## Supplementary copy by objective
 
