@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { educationNotice, pick, type Copy, type Language } from '../content'
+import { educationNotice, locale, pick, type Copy, type Language } from '../content'
 import { useSpeech } from '../speech'
 import { useExperienceSound } from './use-experience-sound'
 import { resetImmersiveActivities } from '../activity-state'
@@ -281,7 +281,14 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
     requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}))
   }
 
-  return <main id="main" ref={root} className="experience" style={{minHeight:`${100+1030*journeyEnd}svh`}} tabIndex={-1}>
+  function switchLanguage() {
+    const next = lang==='pt'?'en':'pt'
+    speech.stop()
+    setCursor({beat,lang:next,index:0})
+    onLanguage(next)
+  }
+
+  return <main id="main" ref={root} className="experience" lang={locale(lang)} translate="no" style={{minHeight:`${100+1030*journeyEnd}svh`}} tabIndex={-1}>
     <div className="experience-viewport" data-visual={reduced?'still':visual} data-finale={cue.end?'credits':beat.finale!==undefined?'return':undefined}>
       <div ref={host} className="experience-canvas" aria-hidden="true" />
       {!ready&&<div className="experience-poster" aria-hidden="true">
@@ -296,7 +303,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       <div className="experience-top">
         <span className="experience-brand">once upon a <strong>bitcoin.</strong></span>
         <div className="experience-top-actions">
-          <button type="button" className="experience-control" onClick={()=>onLanguage(lang==='pt'?'en':'pt')}
+          <button type="button" className="experience-control" onClick={switchLanguage}
             aria-label={t(['EN — Mudar para inglês','PT — Switch to Brazilian Portuguese'])}>{lang==='pt'?'EN':'PT'}</button>
           <Link className="experience-control" to="/chapter/1" onClick={leaveExperience}>{t(['Sair','Exit'])}<span aria-hidden="true"> ↗</span></Link>
         </div>
@@ -331,7 +338,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         </details>
       </section>}
       <div className="experience-bottom" ref={bottom}>
-        {captions&&<p className="experience-caption" data-part={index}
+        {captions&&<p key={lang} className="experience-caption" data-part={index}
           data-emphasized={showEmphasis && emphasis===currentLine || undefined}>{currentLine}</p>}
         <p className="experience-status" role="status">{speech.status==='unavailable'?t([
           'Voz local em português do Brasil indisponível. Use as legendas ou abra a transcrição.',
