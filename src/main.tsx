@@ -296,10 +296,10 @@ function App() {
                 <p className="eyebrow">{t(['Índice dos capítulos','Chapter index'])}</p>
                 <button type="button" className="menu-dismiss" onClick={() => {setMenu(false);menuButton.current?.focus()}}>{t(['Fechar','Close'])} <span aria-hidden="true">×</span></button>
               </div>
+              <Link className="text-link mobile-experience" to="/experience" onClick={navigate}>{t(['Explorar experiência 3D','Explore the 3D experience'])}</Link>
               <div className="index-rows">{chapters.map((_,i) => chapterLink(i,'index'))}</div>
               <div className="index-utilities">
                 <Link className="text-link mobile-custody" to={custodyPath} onClick={navigate}>{t(['Autocustódia','Self-custody'])}</Link>
-                <Link className="text-link mobile-experience" to="/experience" aria-current={experience?'page':undefined} onClick={navigate}>{t(experienceLabel)}</Link>
                 <Link className="text-link" to={faqPath} onClick={navigate}>{t(['Perguntas frequentes','Frequently asked questions'])}</Link>
               </div>
             </nav>
@@ -332,6 +332,7 @@ function App() {
           ])}</p><p className="hero-support">{heroBlocks[3]}</p>
           <div className="hero-actions">
             <SignatureCTA {...touchFeedback} to={chapterPath(0)} onClick={navigate}>{t(['Começar a aprender','Start learning'])}</SignatureCTA>
+            <Link {...touchFeedback} className="text-link hero-secondary hero-experience" to="/experience" onClick={navigate}>{t(['Explorar experiência 3D','Explore the 3D experience'])}</Link>
             <Link {...touchFeedback} className="text-link hero-secondary" to={custodyPath} onClick={navigate}>{t(['Já tenho Bitcoin','I already own bitcoin'])}</Link>
           </div>
           <p className="note hero-note">{heroBlocks.at(-1)}</p>

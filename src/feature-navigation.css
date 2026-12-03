@@ -29,6 +29,16 @@
 @media (min-width: 48rem) { .audio-mast { grid-template-columns: 3.25rem minmax(0,1fr) auto; } .audio-tools { grid-column: auto; } }
 @media (hover:hover) and (pointer:fine) { .audio-play:hover { background: color-mix(in srgb,var(--brand) 90%,white); } .audio-icon-button:not(:disabled,:focus-visible):hover { outline: 1px solid var(--border); outline-offset: -3px; } }
 .experience-shortcut { display: none; }
+.menu-panel .mobile-experience {
+  display: flex; align-items: center; min-block-size: 44px; width: fit-content;
+  margin-inline: .6rem; font-weight: 650; text-underline-offset: .2em;
+}
+.hero-actions .hero-experience { font-weight: 650; }
+@media (max-width: 40rem) {
+  .hero-actions { display: grid; grid-template-columns: repeat(2,minmax(0,auto)); gap: .2rem .75rem; justify-items: center; }
+  .hero-actions > .cta-signature { grid-column: 1 / -1; }
+  .hero-actions .hero-secondary { min-block-size: 44px; display: inline-grid; place-items: center; font-size: .875rem; text-wrap: balance; }
+}
 @media (width > 48rem) {
   .experience-shortcut { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: .9375rem; font-weight: 620; }
   .experience-shortcut:is(:hover,[aria-current=page]) { text-decoration: underline; }

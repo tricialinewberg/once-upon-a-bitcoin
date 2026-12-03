@@ -37,7 +37,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   const renderer=new T.WebGLRenderer({antialias:!constrained,powerPreference:'low-power'})
   performance.measure('experience-renderer',{start:rendererStart,end:performance.now()})
   const coarse=matchMedia('(pointer: coarse)').matches
-  let pixelRatio=Math.min(devicePixelRatio,coarse?1.05:1.45)
+  let pixelRatio=Math.min(devicePixelRatio,coarse?(constrained?1:1.05):1.45)
   renderer.setPixelRatio(pixelRatio)
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.16
@@ -302,6 +302,15 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
       target.set(mobile?.24*(1-settle):.94,mobile?-.40-.25*settle:.14,closingZ+.06)
       camera.position.lerp(position,travel)
       gaze.lerp(target,travel)
+    }
+    if(camera.aspect<.76){
+      const narrow=1-smooth((camera.aspect-.34)/.42)
+      const stationFraming=smooth((view-historyStart)/.07)*(1-smooth(passage/.52))
+      // Keep the exhibit away from the control rail. Narrow screens need
+      // a less oblique angle as well as extra horizontal framing room.
+      camera.position.x=T.MathUtils.lerp(camera.position.x,gaze.x,(.28+.2*narrow)*stationFraming)
+      camera.position.z+=narrow*(returning?.20:.38)
+      gaze.y-=.19*stationFraming
     }
     atmosphere.copy(dusk).lerp(archive,smooth((view-.099)/.093)).lerp(digital,smooth((view-.835)/.145))
     const genesisMood=smooth((view-.226)/.038)*(1-smooth((view-.304)/.026))

@@ -230,3 +230,45 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .discovery-details :is(th,td) { padding: .4rem; border: 1px solid var(--border); text-align: start; overflow-wrap: anywhere; }
 @media (min-width: 48rem) { .discovery-dialog { margin: auto clamp(1rem,4vw,4rem) auto auto; width: min(31rem,90vw); max-height: 76svh; } }
 @media (max-height: 420px) { .experience-title { inset-block-start: 3.5rem; } .experience-title h1 { font-size: clamp(1.5rem,5vw,3rem); } }
+
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .experience-viewport { height: 100dvh; }
+  .experience-top {
+    inset-block-start: max(.45rem,env(safe-area-inset-top));
+    inset-inline: max(.75rem,env(safe-area-inset-left)) max(.75rem,env(safe-area-inset-right));
+  }
+  .experience-caption { padding-inline: .45rem; font-size: clamp(1rem,4.2vw,1.15rem); }
+  .experience-dock { flex-wrap: nowrap; gap: 0; }
+  .experience-actions { flex-wrap: nowrap; }
+  .experience-dock .experience-control { padding-inline: .32rem; font-size: .74rem; touch-action: manipulation; }
+  .experience-dock :is(.experience-caption-tools,.experience-transcript-trigger) span {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+  }
+  .experience-emphasis { inset-block-start: max(4rem,calc(env(safe-area-inset-top) + 3.4rem)); }
+  .experience-discovery,.experience-discovery[data-projected] {
+    inset: auto auto var(--hud-height,8.5rem) 50%;
+    transform: translateX(-50%); max-width: calc(100% - 2rem);
+    min-block-size: 48px; justify-content: center; padding-inline: 1rem; text-align: center;
+  }
+  .experience-bottom .experience-transcript-copy {
+    inset-inline: 0; width: auto; max-height: min(36rem,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5rem));
+    scroll-padding-block-start: 3.4rem; padding-inline: .9rem;
+  }
+  .discovery-dialog {
+    inset-inline: max(.5rem,env(safe-area-inset-left)) max(.5rem,env(safe-area-inset-right));
+    width: auto; margin-inline: 0;
+    max-height: min(42rem,calc(86dvh - env(safe-area-inset-bottom)));
+    scroll-padding-block-start: 4rem;
+  }
+  .discovery-dialog[data-discovery="ledger"] { max-height: min(19rem,56dvh); }
+  .discovery-header {
+    position: sticky; top: 0; z-index: 1; background: var(--canvas);
+    margin-block-start: -.3rem; padding-block: .35rem; border-bottom: 1px solid var(--border);
+  }
+  .experience-finale {
+    inset-inline: max(.7rem,env(safe-area-inset-left)) max(.7rem,env(safe-area-inset-right));
+    max-block-size: calc(100dvh - var(--finale-bottom) - env(safe-area-inset-top) - 3.5rem);
+    overflow: auto; overscroll-behavior: contain;
+  }
+  .experience-finale-notice > div { position: static; }
+}
