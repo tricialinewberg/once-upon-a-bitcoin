@@ -31,10 +31,14 @@ const stationViews:Partial<Record<number,readonly [number,number,number]>>={
 export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,onFirstFrame:()=>void,
   onActivate:(id:DiscoveryId)=>void,onProjection:(value:Projection)=>void) {
   const rendererStart=performance.now()
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+  // The scene paints an opaque background. Avoid multisampling the full scene
+  // on low-core devices, where resolving that buffer competes with scroll work.
+  const constrained=navigator.hardwareConcurrency<=4
+  const renderer=new T.WebGLRenderer({antialias:!constrained,powerPreference:'low-power'})
   performance.measure('experience-renderer',{start:rendererStart,end:performance.now()})
   const coarse=matchMedia('(pointer: coarse)').matches
-  renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.05:1.45))
+  let pixelRatio=Math.min(devicePixelRatio,coarse?1.05:1.45)
+  renderer.setPixelRatio(pixelRatio)
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.16
   const canvas=renderer.domElement
@@ -96,7 +100,7 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
   ].map(({at,eye,look})=>({at,eye:new T.Vector3().fromArray(eye),look:new T.Vector3().fromArray(look)}))
   const position=new T.Vector3(), target=new T.Vector3()
   const networkEye=new T.Vector3(), networkGaze=new T.Vector3()
-  let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0
+  let desired=initial,current=initial,frame=0,first=true,visible=true,lastDraw=0,slowFrames=0
   let inspection:WorldObject|undefined,inspectionMix=0,inspecting=false
   let world:ReturnType<typeof makeHistoryWorld>|undefined
   let practice:ReturnType<typeof makePracticeWorld>|undefined
@@ -184,6 +188,12 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     frame=0
     if(document.hidden || !visible){lastDraw=0;return}
     const elapsed = lastDraw ? Math.min(240,now-lastDraw) : 16
+    slowFrames=lastDraw && elapsed>28 ? slowFrames+1 : 0
+    if(slowFrames>=4 && pixelRatio>.7){
+      pixelRatio=Math.max(.7,pixelRatio*(elapsed>60?.68:.84))
+      renderer.setPixelRatio(pixelRatio)
+      slowFrames=0
+    }
     lastDraw=now
     current=Math.abs(current-desired)<.0008?desired:T.MathUtils.lerp(current,desired,1-Math.exp(-elapsed/(coarse?42:63)))
     if(desired>.018&&!first)loadHistory()
@@ -206,7 +216,8 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     contact.visible=book.visible
     contact.position.x=-.3*(1-open)
     contact.position.z=book.position.z
-    finale?.update(passage,returning)
+    if(returning||wasReturning)finale?.update(passage,returning)
+    wasReturning=returning
 
     const historical=Math.max(0,(view-historyStart)/historyStep)
     const extension=Math.max(0,(view-practicalStart)/practicalStep)
@@ -333,24 +344,28 @@ export function mountMarket(host:HTMLDivElement,initial:number,onLost:()=>void,o
     }else if(!inspecting)inspection=undefined
     const openingFov=camera.aspect<.76?56:36
     const historyFov=camera.aspect<.76?69:39
-    camera.fov=T.MathUtils.lerp(openingFov,historyFov,smooth((view-.103)/.067))
-    if(camera.aspect<.76)camera.fov-=11*smooth((view-.14)/.04)*(1-smooth((view-.30)/.03))
-    if(returning&&camera.aspect<.76)camera.fov+=8*smooth(passage/.27)*(1-smooth((passage-.52)/.24))
-    camera.updateProjectionMatrix()
+    let fov=T.MathUtils.lerp(openingFov,historyFov,smooth((view-.103)/.067))
+    if(camera.aspect<.76)fov-=11*smooth((view-.14)/.04)*(1-smooth((view-.30)/.03))
+    if(returning&&camera.aspect<.76)fov+=8*smooth(passage/.27)*(1-smooth((passage-.52)/.24))
+    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
     camera.lookAt(gaze)
     const renderStart=first?performance.now():0
     renderer.render(scene,camera)
     interaction.project(view)
-    canvas.dataset.progress=view.toFixed(3)
-    if(returning)canvas.dataset.bookClosure=(1-open).toFixed(2)
-    else delete canvas.dataset.bookClosure
+    const progress=view.toFixed(3)
+    if(canvas.dataset.progress!==progress)canvas.dataset.progress=progress
+    if(returning){
+      const closure=(1-open).toFixed(2)
+      if(canvas.dataset.bookClosure!==closure)canvas.dataset.bookClosure=closure
+    }else if(canvas.dataset.bookClosure!==undefined)delete canvas.dataset.bookClosure
     if(first){
       performance.measure('experience-first-submit',{start:renderStart,end:performance.now()})
       first=false;onFirstFrame()
     }
-    if(current!==desired||inspectionMix!==targetMix||walletAnimating||ledgerAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
+    if(view!==Math.min(desired,loadedEnd)||inspectionMix!==targetMix||walletAnimating||ledgerAnimating||transactionAnimating||securityAnimating||(!requested&&desired>.018))schedule()
     else lastDraw=0
   }
+  let wasReturning=false
   let width=0,height=0
   function sizeCanvas(){
     const nextWidth=host.clientWidth,nextHeight=host.clientHeight

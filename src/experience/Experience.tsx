@@ -9,7 +9,7 @@ import { practical, practicalPosition, practicalStep } from './practice-story'
 import { walletPosition, walletStep, walletStory } from './wallet-story'
 import { transactionPosition, transactionStep, transactionStory } from './transaction-story'
 import { securityPosition, securityStep, securityStory } from './security-story'
-import { creditsAt, finaleEnd as journeyEnd, finaleLines, finaleSpan, finaleStart, finaleTitle } from './finale-story'
+import { creditsAt, finaleEnd as journeyEnd, finaleLines, finaleSpan, finaleStart, finaleTitle, mottoFadeAt } from './finale-story'
 import { DiscoveryDialog } from './DiscoveryDialog'
 import { discoveries, discoveryAt, type DiscoveryId } from './discoveries'
 import { captionDuration, segmentCaption } from './captions'
@@ -118,6 +118,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   useEffect(() => {
     const element = root.current!
     let frame=0
+    let mottoOpacity=1
     const update=()=>{
       frame=0
       if(saved.current)return
@@ -127,6 +128,11 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       const nextBeat=getBeat(next*journeyEnd)
       const discovery=discoveryAt(next*journeyEnd)
       const end=next*journeyEnd>=creditsAt
+      const opacity=Math.max(0,Math.min(1,(creditsAt-next*journeyEnd)/(creditsAt-mottoFadeAt)))
+      if(opacity!==mottoOpacity){
+        mottoOpacity=opacity
+        element.style.setProperty('--motto-opacity',String(opacity))
+      }
       if(nextBeat!==cueRef.current.beat){
         stop.current()
         setCursor({beat:nextBeat,lang:language.current,index:0})
@@ -188,7 +194,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
   const prologue=beat.at<historyStart
   const emphasis = beat.event ? String(beat.event.year)
     : beat.line[0].includes('limite aproximado de 21 milhões') ? t(['21 milhões','21 million'])
-    : beat.finale===3 || beat.finale===12 ? t(beat.line) : null
+    : beat.finale===3 || (beat.finale===12 && !cue.end) ? t(beat.line) : null
   const showEmphasis = !!emphasis && (ready || !beat.event)
 
   function changeCaption(next: number) {
@@ -311,7 +317,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
       <div className={beat===beats[0]?'experience-title':'sr-only'}>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
       </div>
-      {showEmphasis&&<p className="experience-emphasis" data-end={cue.end||undefined} aria-hidden="true">{emphasis}</p>}
+      {showEmphasis&&<p className="experience-emphasis" data-motto={beat.finale===12||undefined} aria-hidden="true">{emphasis}</p>}
       {cue.discovery&&<button ref={marker} type="button" className="experience-discovery" data-discovery={cue.discovery}
         aria-haspopup="dialog" aria-expanded={selected===cue.discovery}
         onClick={event=>openDiscovery(cue.discovery!,event.currentTarget)}>

@@ -42,6 +42,9 @@ html:has(.experience) { scrollbar-gutter: auto; }
   letter-spacing: -.04em; text-align: center; pointer-events: none;
 }
 .experience-reading-title { display: grid; gap: .45rem; place-items: center; max-width: 22ch; text-align: center; font: 550 clamp(1.18rem,3vw,2rem)/1.14 var(--heading); }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-emphasis[data-motto] { opacity: var(--motto-opacity,1); }
+}
 .experience-reading-title span { color: #ffd09b; font-size: clamp(2.8rem,10vw,7rem); line-height: 1; letter-spacing: -.045em; }
 .experience-status { text-align: center; font-size: .75rem; color: #ffdeb7; background: #211710; width: fit-content; max-width: 100%; margin-inline: auto; }
 .experience-status:not(:empty) { padding: .1rem .4rem; }

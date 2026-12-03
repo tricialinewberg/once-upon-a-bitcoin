@@ -4,7 +4,8 @@ import { securityEnd } from './security-story'
 export const finaleStart=securityEnd
 export const finaleSpan=.88
 export const finaleEnd=finaleStart+finaleSpan
-export const creditsAt=finaleStart+finaleSpan*.846
+export const mottoFadeAt=finaleStart+finaleSpan*.95
+export const creditsAt=finaleStart+finaleSpan*.985
 export const finaleTitle:Copy=['De volta ao livro','Back to the book']
 export const finaleLines:Copy[]=[
   ['E assim, chegamos ao final da nossa jornada.','And so, we reach the end of our journey.'],
