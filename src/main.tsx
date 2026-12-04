@@ -162,6 +162,12 @@ function App() {
     }
   },[])
 
+  useLayoutEffect(() => {
+    if (!menu) return
+    const close = panel.current?.querySelector<HTMLButtonElement>('.menu-dismiss')
+    close?.focus({preventScroll:true})
+  },[menu])
+
   useEffect(() => {
     if (!menu) return
     function dismiss(e: KeyboardEvent) {
@@ -291,7 +297,7 @@ function App() {
               {current >= 0 && <span className="current-numeral" aria-hidden="true">{chapters[current].numeral}</span>}
               <span className="menu-chevron" aria-hidden="true" />
             </button>
-            <nav className="menu-panel" id="chapter-index" aria-label={t(['Índice dos capítulos','Chapter index'])} aria-hidden={!menu} inert={!menu} ref={panel}>
+            <nav className="menu-panel" id="chapter-index" aria-label={t(['Índice dos capítulos','Chapter index'])} aria-hidden={!menu} hidden={!menu} inert={!menu} ref={panel}>
               <div className="index-panel-head">
                 <p className="eyebrow">{t(['Índice dos capítulos','Chapter index'])}</p>
                 <button type="button" className="menu-dismiss" onClick={() => {setMenu(false);menuButton.current?.focus()}}>{t(['Fechar','Close'])} <span aria-hidden="true">×</span></button>
