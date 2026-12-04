@@ -20,7 +20,13 @@
     "dev": "vite --host 127.0.0.1 --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "playwright test"
+    "test": "playwright test",
+    "storybook:setup": "npm install --no-save --package-lock=false storybook@10.3.0 @storybook/react-vite@10.3.0 @storybook/addon-docs@10.3.0 @storybook/addon-a11y@10.3.0 typescript@5.9.3",
+    "storybook": "storybook dev -p 6006 --host 127.0.0.1",
+    "storybook:build": "storybook build -o storybook-static",
+    "storybook:test": "playwright test -c storybook.playwright.config.ts",
+    "design-system:qa": "playwright test -c design-system.playwright.config.ts",
+    "storybook:serve": "node scripts/serve-storybook.mjs"
   },
   "private": true,
   "engines": {

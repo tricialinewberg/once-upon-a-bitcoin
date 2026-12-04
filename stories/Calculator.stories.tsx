@@ -1,0 +1,13 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Calculator } from '../src/interactions'
+import { ChapterContext } from './fixtures'
+import { expect, userEvent, within } from 'storybook/test'
+const meta={title:'Learning/Calculator',component:Calculator,args:{lang:'pt',fee:false},render:args=><ChapterContext lang={args.lang} index={args.fee?5:2}><div className={args.fee?'wallet-chapter':'chapter-two-split'}><div className={args.fee?'wallet-fees':''}><Calculator {...args}/></div></div></ChapterContext>} satisfies Meta<typeof Calculator>
+export default meta
+type Story=StoryObj<typeof meta>
+export const ConverterPT:Story={play:async ({canvasElement})=>{const c=within(canvasElement);await userEvent.clear(c.getByLabelText('Satoshis (sats)'));await userEvent.type(c.getByLabelText('Satoshis (sats)'),'100000');await expect(c.getByText('0,00100000 BTC')).toBeVisible()}}
+export const ConverterEN:Story={args:{lang:'en'},play:async ({canvasElement})=>{const c=within(canvasElement);await userEvent.clear(c.getByLabelText('Satoshis (sats)'));await userEvent.type(c.getByLabelText('Satoshis (sats)'),'100000');await expect(c.getByText('0.00100000 BTC')).toBeVisible()}}
+export const ConverterInvalid:Story={play:async ({canvasElement})=>{const c=within(canvasElement);const input=c.getByLabelText('Satoshis (sats)');await userEvent.clear(input);await userEvent.type(input,'-50');await expect(input).toHaveAttribute('aria-invalid','true');await expect(c.getByText('Use um número inteiro entre 0 e 2.100.000.000.000.000 sats.')).toBeVisible()}}
+export const FeePT:Story={args:{fee:true},play:async ({canvasElement})=>{const c=within(canvasElement);const input=c.getByLabelText('Quanto deseja enviar? (satoshis)');await userEvent.clear(input);await userEvent.type(input,'10000');await userEvent.click(c.getByRole('button',{name:'Maior · 20'}));await expect(c.getByText('2.800 sats')).toBeVisible();await expect(c.getByText('12.800 sats')).toBeVisible()}}
+export const FeeEN:Story={args:{fee:true,lang:'en'},play:async ({canvasElement})=>{const c=within(canvasElement);const input=c.getByLabelText('How much would you like to send? (satoshis)');await userEvent.clear(input);await userEvent.type(input,'10000');await userEvent.click(c.getByRole('button',{name:'Higher · 20'}));await expect(c.getByText('12,800 sats')).toBeVisible()}}
+export const FeeInvalid:Story={args:{fee:true},play:async ({canvasElement})=>{const c=within(canvasElement);const input=c.getByLabelText('Quanto deseja enviar? (satoshis)');await userEvent.clear(input);await userEvent.type(input,'0');await expect(input).toHaveAttribute('aria-invalid','true');await expect(c.getByText('Use um inteiro positivo em sats.')).toBeVisible()}}
