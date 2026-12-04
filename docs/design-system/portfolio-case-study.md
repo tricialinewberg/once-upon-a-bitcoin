@@ -27,3 +27,5 @@ Manual screen reader, zoom/reflow, physical-device performance and current revis
 **Conhecimento é a chave.** Uma experiência educacional bilíngue que transforma conceitos abstratos de Bitcoin e autocustódia em uma jornada editorial, visual e prática. O sistema conecta a identidade original, tokens contextuais, componentes reutilizáveis e simulações seguras a um produto publicado. O case evidencia decisões de arquitetura, acessibilidade, responsividade e colaboração entre design e desenvolvimento, sem atribuir resultados de negócio ou de aprendizado não medidos.
 
 Visual evidence: use the project's approved capture pack and original artwork, not invented screenshots. Compare the same route, locale, state and viewport (390/1440) when preparing the presentation.
+
+[Public Storybook catalog](https://once-upon-a-bitcoin-storybook.vercel.app/) — confirmed by the creator on December 4, 2026. The catalog provides executable examples and controls; it is not a claim of exhaustive visual parity.
