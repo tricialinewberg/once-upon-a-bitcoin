@@ -23,6 +23,7 @@ for(const lang of ['pt','en'] as const)for(const route of routes){
       const result=await (window as any).axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})
       return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:headings[0],headingSkips:skips,smallTargetCandidates:small,violations:result.violations.map((v:any)=>({id:v.id,impact:v.impact,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map((v:any)=>({id:v.id,count:v.nodes.length}))}
     })
+    console.log('ROUTE_AUDIT '+JSON.stringify({route,lang,...report}))
     await info.attach('route-observation',{body:JSON.stringify({route,lang,...report},null,2),contentType:'application/json'})
     await info.attach('viewport',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'})
     // The structured observations deliberately retain all failures/candidates for triage.
