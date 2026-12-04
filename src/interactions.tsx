@@ -112,7 +112,7 @@ export function Checklist({lang,embedded=false}: Props&{embedded?:boolean}) {
     try {sessionStorage.setItem('learning-checklist',JSON.stringify(next))} catch { /* In-memory state remains available. */ }
   }
   return <section className="checklist" data-position="checklist">
-    {!embedded&&<Prose copy={copy.split('\n- ')[0]} />}
+    {!embedded&&<Prose copy={copy.split('\n- ')[0]} promoteHeadings />}
     <label htmlFor="learn-progress">{t([`${n} de 10 conceitos`,`${n} of 10 concepts`])}</label>
     <progress id="learn-progress" value={n} max={10} />
     <div>{items.map((item,i) => <label key={i} className="choice"><input type="checkbox" checked={checked[i]} onChange={() => update(checked.map((v,j) => j === i ? !v : v))} />{item}</label>)}</div>

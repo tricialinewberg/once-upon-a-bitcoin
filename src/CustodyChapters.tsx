@@ -19,7 +19,7 @@ function SecurityIcon({ secure = false }: { secure?: boolean }) {
 
 function Guidance({ title, secure, avoid, children }: { title: string; secure?: boolean; avoid?: boolean; children: React.ReactNode }) {
   return <div className={secure ? 'security-group protected' : 'security-group'} data-feedback={avoid ? 'error' : undefined}>
-    <h4>{avoid ? <FeedbackIcon kind="shield-x" /> : <SecurityIcon secure={secure} />}{title}</h4>
+    <h3 className="lesson-subheading">{avoid ? <FeedbackIcon kind="shield-x" /> : <SecurityIcon secure={secure} />}{title}</h3>
     {children}
   </div>
 }
@@ -50,7 +50,7 @@ function CustodyDemo({lang}: Props) {
   const active = models[model] ?? models[0]
   const title = t(['Quem controla a chave?','Who controls the key?'])
   return <section className="custody-demo lesson-panel" aria-labelledby="custody-demo-title" data-position="custody-demo">
-    <h3 id="custody-demo-title">{title}</h3>
+    <h2 className="lesson-title" id="custody-demo-title">{title}</h2>
     <p>{t(['Experimente os dois modelos e descubra quem pode autorizar movimentações.','Try both models to see who can authorize transactions.'])}</p>
     <div className="custody-demo-layout">
       <div className="custody-experiment">
@@ -65,7 +65,7 @@ function CustodyDemo({lang}: Props) {
         </figure>
       </div>
       <div className="custody-explanation" id="custody-explanation" aria-live="polite" aria-atomic="true">
-        <h4>{t(active.title)}</h4>
+        <h3 className="lesson-subheading">{t(active.title)}</h3>
         {active.details.map((copy,index) => <p key={index}>{inline(t(copy))}</p>)}
       </div>
     </div>
@@ -85,21 +85,21 @@ export function ChapterThree({lang}: Props) {
   </div>
   return <div className="chapter-lesson">
     <section id="enxergar" tabIndex={-1} className="lesson-section" data-position="network">
-      <h3><Emphasis text={heading(intro)} phrase={t(['rede','network'])} /></h3>
+      <h2 className="lesson-title"><Emphasis text={heading(intro)} phrase={t(['rede','network'])} /></h2>
       <div className="lesson-split network-intro">
         <Prose copy={body.join('\n\n')} />
         <Network lang={lang} />
       </div>
-      <Prose copy={wallet} />
+      <Prose copy={wallet} promoteHeadings />
     </section>
     <section id="autocustodia" tabIndex={-1} className="lesson-section comparison" data-position="custody">
-      <h3>{heading(comparisonTitle)}</h3>
+      <h2 className="lesson-title">{heading(comparisonTitle)}</h2>
       <Prose copy={table} />
       <p>{context}</p>
       <p className="lesson-statement">{conclusion.slice(2,-2)}</p>
     </section>
     <section className="lesson-section" data-position="sharing">
-      <h3>{heading(shareTitle)}</h3>
+      <h2 className="lesson-title">{heading(shareTitle)}</h2>
       <div className="lesson-grid">
         <Guidance title={t(['Pode compartilhar','Safe to share'])}><dl>{information(address)}</dl></Guidance>
         <Guidance secure title={t(['Nunca compartilhe','Never share'])}><dl>{secrets.map(information)}</dl></Guidance>
@@ -126,7 +126,7 @@ export function ChapterFour({lang}: Props) {
   const [compromiseTitle,...response] = compromise.split('\n\n')
   return <div className="chapter-lesson">
     <section className="lesson-section" data-position="backup">
-      <h3><Emphasis text={heading(introTitle)} phrase={t(['bitcoins','bitcoin'])} /></h3>
+      <h2 className="lesson-title"><Emphasis text={heading(introTitle)} phrase={t(['bitcoins','bitcoin'])} /></h2>
       <div className="lesson-split backup-intro">
         <Prose copy={body.join('\n\n')} />
         <figure className="backup-figure" data-reveal>
@@ -143,7 +143,7 @@ export function ChapterFour({lang}: Props) {
       </div>
     </section>
     <section className="lesson-section" data-position="creation">
-      <h3>{heading(creationTitle)}</h3>
+      <h2 className="lesson-title">{heading(creationTitle)}</h2>
       <Prose copy={creationCopy.slice(0,3).join('\n\n')} />
       <ol className="creation-process" data-reveal>
         {creationSteps.map((step,index) => <li key={index}>
@@ -155,13 +155,13 @@ export function ChapterFour({lang}: Props) {
       <a className="text-link" href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">{t(['Especificação BIP39','BIP39 specification'])}</a>
     </section>
     <section className="lesson-section" data-position="storage">
-      <h3>{heading(storageTitle)}</h3>
+      <h2 className="lesson-title">{heading(storageTitle)}</h2>
       <Prose copy={storageCopy} />
       <div className="lesson-grid materials">
         {materials.split('\n').map((item,index) => {
           const [label,detail] = labeled(item)
           return <div key={label}><div className={index ? 'material-sample metal' : 'material-sample'} aria-hidden="true" />
-            <h4>{label}</h4><p>{sentence(detail)}</p></div>
+            <h3 className="lesson-subheading">{label}</h3><p>{sentence(detail)}</p></div>
         })}
       </div>
       <div className="lesson-grid">
@@ -174,11 +174,11 @@ export function ChapterFour({lang}: Props) {
       </div>
     </section>
     <section className="lesson-section" data-position="copies">
-      <h3>{heading(copiesTitle)}</h3>
+      <h2 className="lesson-title">{heading(copiesTitle)}</h2>
       <p>{copiesCopy}</p>
     </section>
     <section className="lesson-section lesson-panel compromise" data-position="compromise">
-      <h3><SecurityIcon secure />{heading(compromiseTitle)}</h3>
+      <h2 className="lesson-title"><SecurityIcon secure />{heading(compromiseTitle)}</h2>
       <Prose copy={response.join('\n\n')} />
     </section>
   </div>

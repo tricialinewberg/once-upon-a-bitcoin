@@ -28,7 +28,7 @@ export function inline(copy: string): ReactNode {
     part.startsWith('`') ? <code key={i}>{part.slice(1,-1)}</code> : part)
 }
 
-export function Prose({copy}: {copy: string}) {
+export function Prose({copy, promoteHeadings=false}: {copy: string; promoteHeadings?: boolean}) {
   return <div className="prose">{copy.trim().split(/\n\n+/).filter(Boolean).map((paragraph, i) => {
     const lines = paragraph.split('\n')
     if (paragraph.startsWith('|')) {
@@ -42,8 +42,8 @@ export function Prose({copy}: {copy: string}) {
       return <Fragment key={i}>{firstItem > 0 && <p>{inline(lines.slice(0,firstItem).join(' '))}</p>}
         <List>{lines.slice(firstItem).map((line,j) => <li key={j}>{inline(line.replace(/^(- |\d+\. )/,''))}</li>)}</List></Fragment>
     }
-    if (paragraph.startsWith('## ')) return <h3 key={i}><Emphasis text={paragraph.slice(3)} /></h3>
-    if (paragraph.startsWith('### ')) return <h4 key={i}>{inline(paragraph.slice(4))}</h4>
+    if (paragraph.startsWith('## ')) return promoteHeadings ? <h2 className="prose-heading" key={i}><Emphasis text={paragraph.slice(3)} /></h2> : <h3 key={i}><Emphasis text={paragraph.slice(3)} /></h3>
+    if (paragraph.startsWith('### ')) return promoteHeadings ? <h3 className="prose-subheading" key={i}>{inline(paragraph.slice(4))}</h3> : <h4 key={i}>{inline(paragraph.slice(4))}</h4>
     return <p key={i}>{inline(paragraph)}</p>
   })}</div>
 }

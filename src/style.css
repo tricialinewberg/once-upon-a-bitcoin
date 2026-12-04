@@ -45,8 +45,8 @@
   h1,h2,h3,h4 { font-family: var(--heading); font-weight: 600; line-height: 1.09; text-wrap: balance; }
   h1 { font-size: clamp(2.625rem, 5.1vw, 4.75rem); font-weight: 700; letter-spacing: -.052em; }
   h2, .chapter-head h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -.037em; }
-  h3 { font-size: clamp(1.625rem, 2.6vw, 1.875rem); letter-spacing: -.022em; }
-  h4 { font-size: 1.375rem; font-weight: 550; }
+  h3, .prose-heading { font-size: clamp(1.625rem, 2.6vw, 1.875rem); font-weight: 600; letter-spacing: -.022em; }
+  h4, .prose-subheading, .lesson-subheading { font-size: 1.375rem; font-weight: 550; letter-spacing: normal; }
   img { display: block; max-width: 100%; height: auto; }
   a { color: var(--action); text-underline-offset: .24em; }
   button,input { font: inherit; }
@@ -225,8 +225,8 @@
   }
 
   .prose { max-width: 42rem; display: flow-root; }
-  .prose :where(h3,h4) { margin-block: 1.6em .65em; }
-  .prose :where(h3,h4):first-child { margin-top: 0; }
+  .prose :where(h3,h4,.prose-heading) { margin-block: 1.6em .65em; }
+  .prose :where(h3,h4,.prose-heading):first-child { margin-top: 0; }
   .prose p + p, .prose + .prose { margin-top: 1rem; }
   .prose li + li { margin-top: .5em; }
   .prose :where(ul,ol) { padding-inline-start: 1.4em; }

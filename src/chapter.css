@@ -276,7 +276,7 @@
 .chapter :is(.chapter-band,.split,.chapter-two-split) :is(.prose,.lab),
 .chapter .chapter-band > p { width: 100%; max-width: none; margin-inline: 0; }
 .chapter .chapter-subsection > .prose:has(+ .custody-layout) { margin-block-end: 1.5rem; }
-.chapter .chapter-subsection > .prose:has(+ .custody-layout) > :is(h3,h4) { max-width: none; }
+.chapter .chapter-subsection > .prose:has(+ .custody-layout) > :is(h3,h4,.prose-heading) { max-width: none; }
 .chapter :is(.split,.chapter-intro,.chapter-two-split) > * { min-width: 0; }
 .chapter .split > :is(.scene,.chapter-art) { justify-self: center; }
 .chapter .custody-layout { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; }
@@ -332,12 +332,12 @@
 .scene-coin [data-coin-ready] > .chapter-art { opacity: 0; }
 
 /* Give standalone headings the editorial frame while keeping their prose readable. */
-.chapter .prose:has(> :is(h3,h4)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) { width: 100%; }
-.chapter .prose:has(> :is(h3,h4)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) > :is(ul,ol) {
+.chapter .prose:has(> :is(h3,h4,.prose-heading)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) { width: 100%; }
+.chapter .prose:has(> :is(h3,h4,.prose-heading)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) > :is(ul,ol) {
   max-width: var(--chapter-reading-measure);
   margin-inline: auto;
 }
-.chapter .prose:has(> :is(h3,h4)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) > :is(h3,h4) {
+.chapter .prose:has(> :is(h3,h4,.prose-heading)):not(.split .prose,.chapter-band .prose,.chapter-two-split .prose) > :is(h3,h4,.prose-heading) {
   text-wrap: wrap;
 }
 
@@ -354,8 +354,8 @@
   margin-inline: 0;
 }
 .lesson-section.comparison > .prose + p { margin-block-start: 1rem; }
-.chapter .network-intro + .prose > h4 { width: auto; margin-inline: 0; text-align: start; }
-.chapter .lesson-section h3,.chapter .lesson-panel h3 {
+.chapter .network-intro + .prose > :is(h4,.prose-subheading) { width: auto; margin-inline: 0; text-align: start; }
+.chapter .lesson-section :is(h3:not(.lesson-subheading,.prose-subheading),.lesson-title,.prose-heading),.chapter .lesson-panel :is(h3:not(.lesson-subheading,.prose-subheading),.lesson-title) {
   margin: 0 0 1rem;
   font-size: clamp(1.65rem,3.3vw,2.85rem);
   font-weight: 650;
@@ -389,14 +389,14 @@
 }
 .security-group { background: #eef2e8; border-color: #cdd7c7; }
 .security-group.protected,.compromise { background: #fcf1e3; border-color: #e2c7a8; }
-.security-group h4,.compromise h3 {
+.security-group :is(h4,.lesson-subheading),.compromise .lesson-title {
   display: flex;
   align-items: baseline;
   gap: .6rem;
 }
 .security-icon { flex: none; align-self: center; color: #385541; }
 :is(.protected,.compromise) .security-icon { color: var(--action); }
-.security-group :is(h4,dd,dl,ul),.materials :is(h4,p) { margin: 0; }
+.security-group :is(h4,.lesson-subheading,dd,dl,ul),.materials :is(h4,.lesson-subheading,p) { margin: 0; }
 .security-group :is(dl,ul) { margin-block-start: .8rem; }
 .security-group dl { display: grid; gap: .8rem; }
 .security-group dt { font-weight: 700; margin-block-end: .2rem; }
@@ -442,7 +442,7 @@
 .custody-scene[data-model="1"] > img { inset-inline-start: 75%; }
 .custody-scene div > img { width: min(100%,13rem); margin-inline: auto; }
 .custody-scene span { display: block; font-size: .9rem; font-weight: 650; }
-.custody-explanation h4 { color: var(--action); font-size: clamp(1.15rem,2vw,1.6rem); margin: 0; }
+.custody-explanation :is(h4,.lesson-subheading) { color: var(--action); font-size: clamp(1.15rem,2vw,1.6rem); margin: 0; }
 .custody-explanation p { margin: .7rem 0 0; }
 .backup-intro .prose strong,.lesson-section > .prose p strong { color: var(--action); }
 .backup-figure { margin: 0; }
@@ -556,7 +556,7 @@
   background: var(--feedback-surface);
   border-color: var(--feedback-border);
 }
-.security-group[data-feedback="error"] :is(h4,svg) { color: var(--feedback-ink); }
+.security-group[data-feedback="error"] :is(h4,.lesson-subheading,svg) { color: var(--feedback-ink); }
 .security-group[data-feedback="error"] ul { list-style: none; padding-inline-start: 0; }
 .security-group[data-feedback="error"] li { display: flex; align-items: baseline; gap: .4rem; }
 .security-group[data-feedback="error"] li svg { width: 1rem; height: 1rem; flex: none; align-self: center; }
@@ -728,7 +728,7 @@
 
 /* Chapter V editorial lesson and practice tools */
 .wallet-chapter { min-width: 0; }
-.wallet-chapter h2 {
+.wallet-chapter h2:not(.prose-heading) {
   margin-block: 0 1.05rem;
   font-size: clamp(1.8rem,3.55vw,3.1rem);
   line-height: 1.12;
