@@ -23,7 +23,7 @@ for(const lang of ['pt','en'] as const)for(const route of routes){
       const headings=[...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6')].filter(visible).map(e=>({level:Number(e.tagName.slice(1)),text:e.textContent?.trim().slice(0,100)}))
       const skips=headings.filter((h,i)=>i>0&&h.level>headings[i-1].level+1)
       const result=await (window as any).axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})
-      return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:headings[0],headingSkips:skips,smallTargetCandidates:small,violations:result.violations.map((v:any)=>({id:v.id,impact:v.impact,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map((v:any)=>({id:v.id,count:v.nodes.length}))}
+      return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:headings[0],headingSkips:skips,smallTargetCandidates:small,violations:result.violations.map((v:any)=>({id:v.id,impact:v.impact,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map((v:any)=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary??null}))}))}
     })
     console.log('ROUTE_AUDIT '+JSON.stringify({route,lang,...report}))
     const dir=resolve(process.cwd(),'qa-results/routes')
