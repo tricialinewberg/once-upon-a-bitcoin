@@ -33,7 +33,10 @@ for(const lang of ['pt','en'] as const)for(const route of routes){
     await page.screenshot({path:resolve(dir,stem+'.png'),animations:'disabled'})
     await info.attach('route-observation',{body:JSON.stringify({route,lang,...report},null,2),contentType:'application/json'})
     await info.attach('viewport',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'})
-    // The structured observations deliberately retain all failures/candidates for triage.
+    // Keep browser-detected WCAG and best-practice findings as release regressions.
+    expect(report.scrollWidth).toBeLessThanOrEqual(report.width+1)
+    expect(report.headingSkips).toEqual([])
+    expect(report.violations).toEqual([])
     // Candidate size alone is not WCAG 2.5.8 failure: spacing and inline exceptions apply.
   })
 }

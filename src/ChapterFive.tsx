@@ -146,7 +146,7 @@ export function ChapterFive({lang}: {lang:Language}) {
     </section>
     <TransferGuide lang={lang} receive={receiveSteps} send={sendSteps} />
     <section className="wallet-spread wallet-fees" data-position="wallet-fees">
-      <div><h2><Emphasis text={feeTitle} /></h2><Prose copy={feeDetails.join('\n\n')} /></div>
+      <div><h2><Emphasis text={feeTitle} /></h2><Prose copy={feeDetails.join('\n\n')} promoteHeadings /></div>
       <Calculator lang={lang} fee />
     </section>
   </div>
