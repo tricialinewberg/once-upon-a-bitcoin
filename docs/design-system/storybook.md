@@ -1,6 +1,6 @@
-# Storybook · release candidate
+# Storybook · public catalog
 
-Figma: [Once Upon a Bitcoin Design System v2.0](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System). Production: [live app](https://once-upon-a-bitcoin.vercel.app/).
+Figma: [Once Upon a Bitcoin Design System v2.0](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System). Production: [live app](https://once-upon-a-bitcoin.vercel.app/). Catalog: [public Storybook](https://once-upon-a-bitcoin-storybook.vercel.app/). The creator confirmed the public domain displays the catalog.
 
 Run with Node 24 and npm 10+: `bash scripts/storybook.sh dev` (port 6006) or `bash scripts/storybook.sh build` (storybook-static). Initial integration installs Storybook 10.6.10 in the local node_modules without editing production dependencies or lockfile. Direct Storybook dependencies are pinned to the validated 10.6.10 version; the production lockfile is not modified. Transitive tooling is not fully lockfile-pinned. CI runs a static build, production build and targeted Chromium checks at 390 and 1440. CI artifacts are not a public deployment.
 
@@ -13,7 +13,10 @@ Run with Node 24 and npm 10+: `bash scripts/storybook.sh dev` (port 6006) or `ba
 - Editorial / Prose — editorial.tsx; Prose and Emphasis
 - Feedback / Icons — FeedbackIcon.tsx
 - Learning / Chapter Compositions — FinalChapters.tsx; security and FAQ/readiness
+- Motion / Production visuals — HeroVisual, Network, ScenePanel; real motion and reduced-motion fallback
+- Artwork / Timeline illustrations — TimelineArt; localized historical illustrations
+- Audio / Chapter player — ChapterAudio; synthetic reading fixture, actual controls
 
 Actual source imports; no duplicated component markup. CSS follows the production import order; the isolated canvas is not full route parity. PT/EN are covered by props and viewport presets. Open individual stories in fresh iframe/browser contexts for state isolation. WebGL, audio, full route navigation, manual assistive technology and physical-device testing are separate gates. No product code modified.
 
-Status: Storybook 10.6.10 and production builds succeeded; eight targeted Chromium tests passed at 390 and 1440 in [run 47343485669](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47343485669). Full visual parity, manual accessibility and publication are separate gates.
+Status: Storybook 10.6.10 and production builds succeeded; eight targeted Chromium tests passed at 390 and 1440 in [run 47343485669](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47343485669). Full visual parity and manual accessibility remain separate gates. The public catalog has been confirmed by the creator; see [hosting deployment](https://vercel.com/tricia5/once-upon-a-bitcoin-storybook/5DrSn8qg1yAS8tCNztUeRM1NjzAG).

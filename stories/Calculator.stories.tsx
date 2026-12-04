@@ -4,6 +4,7 @@ import { expect, userEvent, within } from 'storybook/test'
 
 const meta = { title: 'Learning/Satoshi Converter', component: Calculator,
   args: { lang: 'pt', fee: false },
+  render: args => args.fee ? <div className="chapter chapter-5 wallet-chapter"><div className="wallet-fees"><Calculator {...args}/></div></div> : <div className="chapter chapter-2"><div className="chapter-two-split"><Calculator {...args}/></div></div>,
   argTypes: { lang: { control: 'inline-radio', options: ['pt', 'en'] } },
   parameters: { docs: { description: { component: 'Real converter and fee simulation. Synthetic quantities only. Activity state persists within a document; open individual stories in a fresh iframe for independent QA.' } } },
 } satisfies Meta<typeof Calculator>
