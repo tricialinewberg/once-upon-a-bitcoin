@@ -17,3 +17,7 @@ Actions, feedback, calculator, three scenarios, checklist, chapter audio, all se
 ## Evidence gate
 
 Build and test results must be recorded from actual CI/local execution. No result is inferred from story source. The route QA matrix covers eight core routes × two locales × three widths, targeted contrast/label rules and keyboard disclosure; immersive fallback checks cover two widths and two locales. Manual screen-reader, zoom/reflow, contrast in scene overlays and physical device testing remain mandatory before broad accessibility claims. This workshop is not a full visual-regression comparator; compare screenshots against the approved reference pack at 390/1440 in both Figma and browser.
+
+## QA correction · 2026-12-04
+
+First CI run 47333479519: product build passed; 53 product route tests passed; Storybook build exited zero but React preset failed to load (`react-docgen-typescript` expects the legacy TypeScript API; production uses TypeScript 7). All 26 Storybook smoke tests timed out. Workshop setup now installs TypeScript 5.9.3 temporarily, after the unchanged production build. Run the Storybook build before `npm run storybook:test`; the tests serve the built output and check the actual story index. Reinstallation via `npm ci` restores the production dependency graph. Second-run outcomes require actual CI evidence.

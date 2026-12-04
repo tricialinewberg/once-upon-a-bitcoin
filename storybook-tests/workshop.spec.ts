@@ -16,8 +16,16 @@ const examples=[
 ] as const
 for (const width of [390,1440]) for(const [id,copy] of examples) test(id+' '+width,async({page})=>{
   await page.setViewportSize({width,height:width===390?844:900})
+  const index=await page.request.get('/index.json')
+  expect(index.ok()).toBeTruthy()
+  const entries=(await index.json()).entries
+  expect(entries[id], 'Story must exist in built index: '+id).toBeTruthy()
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
   await page.goto('/iframe.html?id='+id+'&viewMode=story')
+  try {
   await expect(page.getByText(copy,{exact:true}).first()).toBeVisible({timeout:30000})
+  } catch(error) { console.error('Story runtime:',errors,await page.locator('body').innerText());throw error }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2)
   expect(overflow).toBe(false)
 })

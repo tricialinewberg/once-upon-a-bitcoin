@@ -28,8 +28,16 @@ jobs:
       - run: npm run build
       - run: npm run storybook:setup
       - run: npm run storybook:build
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
       - run: npx playwright install --with-deps chromium
       - run: npm run storybook:test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: storybook-test-evidence
+          path: test-results/storybook/
+          if-no-files-found: ignore
       - run: npm run design-system:qa
         if: ${{ !cancelled() }}
       - uses: actions/upload-artifact@v4
