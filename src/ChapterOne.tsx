@@ -28,7 +28,7 @@ function Benefits({lang,copy}: {lang:Language;copy:string}) {
         <div className="benefit-detail" id={`benefit-${index}`} hidden={!expanded.includes(index)}><div className="chapter-object"><SymbolArt kind={benefitArt[index]} motion={expanded.includes(index)} /></div><p>{body}</p></div>
       </div>)}</div>
       <div className="benefit-desktop">
-        <div className="benefit-selectors" aria-label={pick(lang,['Benefícios','Benefits'])}>{entries.map(([,title],index) =>
+        <div className="benefit-selectors" role="group" aria-label={pick(lang,['Benefícios','Benefits'])}>{entries.map(([,title],index) =>
           <button key={index} type="button" aria-pressed={selected===index} onClick={() => setSelected(index)}>{title}</button>)}</div>
         <div className="benefit-feature" aria-live="polite"><div className="benefit-feature-inner" key={selected}>
           <div className="chapter-object"><SymbolArt kind={benefitArt[selected]} motion /></div>
