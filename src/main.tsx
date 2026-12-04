@@ -162,6 +162,12 @@ function App() {
     }
   },[])
 
+  useLayoutEffect(() => {
+    if (menu && document.activeElement === menuButton.current) {
+      panel.current?.querySelector<HTMLButtonElement>('.menu-dismiss')?.focus({preventScroll:true})
+    }
+  },[menu])
+
   useEffect(() => {
     if (!menu) return
     function dismiss(e: KeyboardEvent) {
