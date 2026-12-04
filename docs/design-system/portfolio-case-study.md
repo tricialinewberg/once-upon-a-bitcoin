@@ -1,31 +1,43 @@
-# Once Upon a Bitcoin — Product & Design System case study
+# Once Upon a Bitcoin — From product vision to design system
 
-**Designed and developed by Trícia Linewberg.** Human-led product strategy, content, design, art direction and visual review, supported by AI-assisted implementation.
+**Product Design · UX/UI · Design Systems · Interaction Design**  
+Human-led concept, visual direction, educational experience and review; AI-assisted design and implementation. Individual product project. No measured user-learning or business outcomes are claimed.
 
-## Problem
-Bitcoin and self-custody introduce unfamiliar vocabulary, fragmented information and security-sensitive choices. The design challenge is to make concepts understandable, visible and safely practicable for beginners, with particular motivation to reduce barriers for women entering the ecosystem. This is a design hypothesis, not a measured demographic outcome.
+## The challenge
+Bitcoin and self-custody introduce unfamiliar terminology and decisions with real consequences. The design goal was to make foundational concepts understandable and safely practicable for beginners, including people who may feel excluded by traditional technical materials. The intended audience and learning approach are design hypotheses, not findings from formal user research.
 
-## Approach
-Understand → Visualize → Practice. Seven independently navigable bilingual chapters combine editorial reading, original illustration and educational simulations. Beyond the Pages adds an immersive narrative. Fictional inputs and explicit limitations protect the learning context: no real transactions, connected wallets or private keys.
+## Design decisions and trade-offs
+- **Understand → Visualize → Practice:** seven independently navigable chapters use plain language, original illustration and fictional simulations. No real transactions, connected wallets or private keys are needed.
+- **Knowledge is the key:** the book, coin and key motifs connect editorial identity to autonomy and self-custody. Warm reading surfaces contrast with the darker immersive experience; this is a contextual design system, not an arbitrary global dark mode.
+- **One system, multiple contexts:** primitive colors and dimensions feed semantic roles, contextual aliases and component-level roles. Production CSS and computed browser values remain the implementation reference; local exceptions are documented rather than falsely presented as global tokens.
+- **States and feedback:** the converter communicates invalid input and recovery, the custody and loss scenarios explain choices, and the checklist supports review and reset. The bilingual experience preserves meaning rather than forcing identical string lengths.
+- **Design to code:** reusable Figma families and responsive specimens map to real React components and patterns. Storybook isolates representative controls; Playwright tests compare actual CSS and interactions. The full immersive runtime remains a separate verification scope.
+- **Accessibility as refinement:** corrected missing fonts, color bindings, heading hierarchy, narration labels and menu keyboard focus. The mobile menu uses a 44px close target and internal scrolling. Immediate hiding on close prioritizes predictable focus behavior over the former closing animation.
 
-## System architecture
-Source CSS and computed browser samples are the implementation reference. Figma variables and contextual semantic aliases document brand, canvas, ink, accents, type and layout without pretending every local CSS value is a global production token. Inter and Manrope define the editorial hierarchy; warm neutrals and dark surfaces support reading and immersion. See [tokens](tokens.json) and [foundations](foundations.md).
+## Verified technical outcomes
+| Indicator | Initial audit | Current verified inventory / baseline |
+|---|---:|---:|
+| Figma pages | 6 | 14 |
+| Main component nodes (including variants) | 332 | 398 |
+| Variant sets | 56 | 62 |
+| Figma variables | 252 | 269 |
+| Missing-font nodes | 155 | 0 |
+| Storybook | Planned | 11 families, 32 named stories |
+| Automated checks | Earlier scoped evidence | 100/100 at the verified QA baseline |
 
-Use real examples: chapter navigation and CTA; the satoshi converter's valid/invalid state; the custody/loss scenarios; transaction fee controls; checklist and FAQ. Desktop and mobile compositions demonstrate responsive behavior rather than treating layout as a separate brand. [Figma library](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System).
+In the current Figma inspection, 906 instance references resolved and no duplicate variant signatures were found. Module 09: 434/434 visible solid fills bound, including 246 corrected. There were 1,312 bound solid fills across inspected masters and 676 eligible solid-background text pairs above their contrast threshold. These counts have specific scopes and are not a blanket accessibility certification.
 
-## Evidence and outcomes
-- [Published product](https://once-upon-a-bitcoin.vercel.app/) and seven educational chapters in PT/EN.
-- Figma cover records 11 construction modules, 332 core components/variants and 20 core screen excerpts; later immersive modules are tracked separately.
-- Figma audit on 2026-12-04 observed 0 missing-font nodes across 13 pages, with original image fills present in components, learning patterns, desktop/mobile and references.
-- Historical Correction 21: sampled normal-text accent improved from 2.111:1 to 5.135:1; targeted axe contrast and label-in-name checks reported zero violations across eight routes and both locales at that baseline. See [accessibility evidence](accessibility.md). Not a WCAG conformance claim.
-- [Storybook integration](storybook.md) uses real components; eight targeted Chromium tests passed at mobile and desktop sizes, and both Storybook and production builds succeeded ([CI evidence](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47343485669)). A follow-up linked 246 previously unbound Module 09 documentation fills to existing semantic variables without altering their colors. No invented usability, conversion, adoption or business impact.
+[78 product and parity checks](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47372438083) and [22 catalog checks](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47372438170) passed. The 54 route observations cover nine routes, PT/EN and widths of 320, 390 and 1440px, with zero detected axe violations, heading skips or page overflow. 200 contrast observations were inconclusive; manual assistive technology, physical devices, actual zoom and full screenshot parity remain unverified. Historical Chapter II blocking requires renewed measurement. No user adoption, learning or business KPI is invented.
 
-## What remains to validate
-Manual screen reader, zoom/reflow, physical-device performance and current revision parity are open. Prior Chapter II main-thread blocking remains documented. See [limitations](known-limitations.md).
+## Public presentation
+- [Product](https://once-upon-a-bitcoin.vercel.app/)
+- [GitHub source](https://github.com/tricialinewberg/once-upon-a-bitcoin)
+- [Storybook](https://once-upon-a-bitcoin-storybook.vercel.app/) — previously published; latest deploy not yet confirmed.
+- [Design System working file](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619) — use view-only access only after rights review; no Figma Community publication.
+- [Visual case study](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=128-3)
+- [QA evidence and limits](qa-closure-2026-12-04.md)
 
-## Portfolio narrative (PT-BR)
-**Conhecimento é a chave.** Uma experiência educacional bilíngue que transforma conceitos abstratos de Bitcoin e autocustódia em uma jornada editorial, visual e prática. O sistema conecta a identidade original, tokens contextuais, componentes reutilizáveis e simulações seguras a um produto publicado. O case evidencia decisões de arquitetura, acessibilidade, responsividade e colaboração entre design e desenvolvimento, sem atribuir resultados de negócio ou de aprendizado não medidos.
+Use original project art and first-party browser captures only. Do not reproduce Bitkit or other third-party reference screenshots without permission. The working library is not approved for unrestricted sharing merely because its cover and case use original art.
 
-Visual evidence: use the project's approved capture pack and original artwork, not invented screenshots. Compare the same route, locale, state and viewport (390/1440) when preparing the presentation.
-
-[Public Storybook catalog](https://once-upon-a-bitcoin-storybook.vercel.app/) — confirmed by the creator on December 4, 2026. The catalog provides executable examples and controls; it is not a claim of exhaustive visual parity.
+## Portfolio copy (PT-BR)
+**Conhecimento é a chave.** Uma experiência educacional bilíngue que aproxima iniciantes dos conceitos de Bitcoin e autocustódia por meio de narrativa, visualizações e simulações seguras. O projeto conecta identidade visual própria, Design System, componentes React, Storybook e testes automatizados. O case apresenta decisões de design e resultados técnicos comprovados, com transparência sobre as validações ainda necessárias.
