@@ -5,6 +5,7 @@ for (const lang of ['portuguese','english']) {
     await page.goto('/iframe.html?id=learning-satoshi-converter--'+lang+'&viewMode=story')
     const input = page.getByRole('textbox')
     await expect(input).toBeVisible()
+    await expect(page.locator('.lab')).toHaveCSS('background-color', 'rgb(247, 147, 26)')
     await input.focus()
     await expect(input).toBeFocused()
     await input.fill('abc')

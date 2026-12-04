@@ -21,11 +21,12 @@ const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
+    docs: { story: { inline: false } },
     viewport: { options: {
       mobile: { name: 'Mobile · 390', styles: { width: '390px', height: '844px' } },
       desktop: { name: 'Desktop · 1440', styles: { width: '1440px', height: '900px' } },
     } },
   },
-  decorators: [(Story, ctx) => <MemoryRouter><LocaleFrame lang={ctx.args.lang === 'pt' ? 'pt' : 'en'}><Story /></LocaleFrame></MemoryRouter>],
+  decorators: [(Story, ctx) => <MemoryRouter><LocaleFrame lang={ctx.args.lang === 'pt' || ctx.parameters.locale === 'pt' ? 'pt' : 'en'}><Story /></LocaleFrame></MemoryRouter>],
 }
 export default preview

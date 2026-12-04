@@ -1,0 +1,51 @@
+import {test,expect} from '@playwright/test'
+for(const lang of ['portuguese','english']){
+  test('checklist '+lang+' · progress, reload and reset',async({page})=>{
+    await page.goto('/iframe.html?id=learning-readiness-checklist--'+lang+'&viewMode=story')
+    const checks=page.getByRole('checkbox')
+    await expect(checks).toHaveCount(10)
+    await checks.first().check()
+    await expect(page.getByRole('progressbar')).toHaveAttribute('value','1')
+    await page.reload()
+    await expect(checks.first()).toBeChecked()
+    await page.getByRole('button',{name:lang==='portuguese'?'Reiniciar checklist':'Reset checklist'}).click()
+    await expect(checks.first()).not.toBeChecked()
+  })
+}
+test('scenario · native keyboard selection, feedback and retry',async({page})=>{
+  await page.goto('/iframe.html?id=learning-scenarios--device-loss&viewMode=story')
+  const radios=page.getByRole('radio')
+  await radios.first().focus()
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('status')).toContainText('Resposta correta')
+  await page.getByRole('button',{name:'Tentar novamente'}).click()
+  await expect(radios.first()).toBeFocused()
+  await expect(radios.first()).not.toBeChecked()
+})
+test('audio · disclosure opens with localized accessible controls',async({page})=>{
+  await page.goto('/iframe.html?id=audio-chapter-player--english&viewMode=story')
+  const trigger=page.getByRole('button',{name:'Listen to chapter'})
+  await trigger.click()
+  await expect(trigger).toHaveAttribute('aria-expanded','true')
+  await expect(page.getByRole('button',{name:'Play',exact:true})).toBeEnabled()
+  await expect(page.getByRole('combobox',{name:'Speed'})).toBeVisible()
+  await trigger.click()
+  await expect(trigger).toHaveAttribute('aria-expanded','false')
+})
+test('hero · reduced-motion artwork fallback',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/iframe.html?id=motion-production-visuals--hero&viewMode=story')
+  const hero=page.getByRole('img',{name:'Original Bitcoin book illustration'})
+  await expect(hero).toHaveAttribute('data-fallback','')
+  await expect.poll(()=>hero.locator('img').evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0)
+})
+test('network · reduced-motion caption and artwork',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/iframe.html?id=motion-production-visuals--network-english&viewMode=story')
+  await expect(page.getByText('Each node receives and shares information with its peers.')).toBeVisible()
+  await expect.poll(()=>page.locator('.peer-stage img').evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0)
+})
+test('halving · localized numeric copy',async({page})=>{
+  await page.goto('/iframe.html?id=artwork-timeline-illustrations--halving-portuguese&viewMode=story')
+  await expect(page.getByText('3,125 BTC',{exact:true})).toBeVisible()
+})
