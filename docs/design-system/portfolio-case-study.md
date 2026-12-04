@@ -18,7 +18,7 @@ Use real examples: chapter navigation and CTA; the satoshi converter's valid/inv
 - Figma cover records 11 construction modules, 332 core components/variants and 20 core screen excerpts; later immersive modules are tracked separately.
 - Figma audit on 2026-12-04 observed 0 missing-font nodes across 13 pages, with original image fills present in components, learning patterns, desktop/mobile and references.
 - Historical Correction 21: sampled normal-text accent improved from 2.111:1 to 5.135:1; targeted axe contrast and label-in-name checks reported zero violations across eight routes and both locales at that baseline. See [accessibility evidence](accessibility.md). Not a WCAG conformance claim.
-- [Storybook integration](storybook.md) uses real components; release status depends on build/test evidence. No invented usability, conversion, adoption or business impact.
+- [Storybook integration](storybook.md) uses real components; eight targeted Chromium tests passed at mobile and desktop sizes, and both Storybook and production builds succeeded ([CI evidence](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47343485669)). A follow-up linked 246 previously unbound Module 09 documentation fills to existing semantic variables without altering their colors. No invented usability, conversion, adoption or business impact.
 
 ## What remains to validate
 Manual screen reader, zoom/reflow, physical-device performance and current revision parity are open. Prior Chapter II main-thread blocking remains documented. See [limitations](known-limitations.md).
