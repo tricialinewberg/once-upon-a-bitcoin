@@ -357,7 +357,7 @@ export default function Experience({lang,onLanguage}: {lang:Language;onLanguage:
         <div className="experience-dock">
           <div className="experience-actions">
             <button type="button" className="experience-control" onClick={narration}
-              aria-label={speech.status==='playing'?t(['Pausar narração','Pause narration']):speech.status==='paused'?t(['Continuar narração','Resume narration']):t(['Reproduzir narração','Play narration'])}>
+              aria-label={speech.status==='playing'?t(['Pausar narração','Pause narration']):speech.status==='paused'?t(['Continuar narração','Resume narration']):t(['Narrar','Narrate'])}>
               <ExperienceIcon kind={speech.status==='playing'?'pause':'play'} />
               <span>{speech.status==='playing'?t(['Pausar','Pause']):speech.status==='paused'?t(['Continuar','Resume']):t(['Narrar','Narrate'])}</span>
             </button>

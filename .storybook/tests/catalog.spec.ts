@@ -25,7 +25,7 @@ for (const lang of ['portuguese','english']) {
 }
 test('CTA focus and real navigation target', async ({page})=>{
   await page.goto('/iframe.html?id=actions-signature-cta--portuguese&viewMode=story')
-  const link = page.getByRole('link',{name:'Começar a jornada'})
+  const link = page.getByRole('link',{name:'Começar a aprender'})
   await expect(link).toHaveAttribute('href','/chapter/1')
   await link.focus()
   await expect(link).toBeFocused()
