@@ -87,6 +87,7 @@ The Design System inventory documents the approved production implementation and
 - [Figma mapping](docs/design-system/figma-mapping.md) and [developer handoff](docs/design-system/handoff-mapping.md)
 
 - [Figma Design System](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System)
+- [Public Storybook](https://once-upon-a-bitcoin-storybook.vercel.app/)
 - [Storybook and QA evidence](docs/design-system/storybook.md)
 - [Portfolio case study](docs/design-system/portfolio-case-study.md)
 
