@@ -85,6 +85,7 @@
 .history-all :is(ol,ul) { max-width: 68ch; margin: .5rem 0 1rem; padding-inline-start: 1.45rem; }
 .history-all li { margin: .65rem 0; }
 .history-all a { color: #ffc18b; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.history-all ul > li > a { display: inline-block; min-block-size: 24px; max-inline-size: 100%; }
 .history-all h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
 .history-all p { margin: 0 0 1.1rem; }
 .chapter-summary { border-top: none; }

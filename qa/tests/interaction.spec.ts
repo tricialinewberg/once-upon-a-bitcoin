@@ -1,0 +1,40 @@
+import {test,expect} from '@playwright/test'
+for(const lang of ['pt','en'] as const){
+  test('navigation '+lang+' · skip, menu keyboard focus and locale persistence',async({page})=>{
+    await page.addInitScript(l=>{if(!localStorage.getItem('language'))localStorage.setItem('language',l)},lang)
+    await page.goto('/')
+    await page.keyboard.press('Tab')
+    const skip=page.locator('.skip')
+    await expect(skip).toBeFocused()
+    const box=await skip.boundingBox()
+    expect(box!.height).toBeGreaterThanOrEqual(24)
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main')).toBeFocused()
+    const menu=page.locator('.menu-toggle')
+    await menu.focus()
+    await page.keyboard.press('Enter')
+    await expect(menu).toHaveAttribute('aria-expanded','true')
+    await expect(page.locator('#chapter-index')).not.toHaveAttribute('inert','')
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#chapter-index :focus')).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeFocused()
+    await expect(menu).toHaveAttribute('aria-expanded','false')
+    const next=lang==='pt'?'en':'pt'
+    await page.locator('.language button[lang="'+(next==='pt'?'pt-BR':'en')+'"]').click()
+    await expect(page.locator('html')).toHaveAttribute('lang',next==='pt'?'pt-BR':'en')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang',next==='pt'?'pt-BR':'en')
+  })
+  test('history '+lang+' · expanded source link targets',async({page})=>{
+    await page.addInitScript(l=>localStorage.setItem('language',l),lang)
+    await page.goto('/chapter/1')
+    const details=page.locator('.history-all').last()
+    await details.locator('summary').click()
+    const links=details.locator('ul > li > a')
+    expect(await links.count()).toBeGreaterThan(0)
+    const boxes=await links.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height}}))
+    for(const box of boxes){expect(box.width).toBeGreaterThanOrEqual(24);expect(box.height).toBeGreaterThanOrEqual(24)}
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy()
+  })
+}
