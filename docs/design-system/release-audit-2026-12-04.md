@@ -26,3 +26,7 @@ Follow-up: all 246 previously unbound Module 09 documentation solid fills were b
 | Portfolio | Editable visual case, real components/art, public URLs and technical evidence | No measured user adoption, learning outcomes or business impact claimed |
 
 This package is ready for independent review. It is not a blanket WCAG conformance, full pixel-parity, or product performance certification. The next audit should report findings by scope rather than reopen already verified tasks.
+
+## Latest verified baseline (supersedes earlier QA figures)
+
+Second audit: 14 pages, 398 main component nodes including variants, 62 sets, 906 resolved instances, 269 variables, 88 text styles, seven effect styles, zero missing-font nodes. 1,312/1,312 inspected solid master fills bound; Module 09 434/434. 100/100 checks passed: [78 product/QA](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47372438083) and [22 Storybook](https://github.com/tricialinewberg/once-upon-a-bitcoin/actions/runs/47372438170). 54 route observations with zero detected axe violations, 200 inconclusive contrast occurrences. See [closure report](qa-closure-2026-12-04.md). The latest Storybook deployment remains blocked by the Vercel build-rate limit. Historical figures above describe earlier revisions, not the current state. No blanket WCAG or pixel-parity claim.
