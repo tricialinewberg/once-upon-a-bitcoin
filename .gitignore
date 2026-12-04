@@ -24,3 +24,6 @@ playwright/.cache/
 screenshots/
 .codex/
 .agents/
+
+# Design system workshop outputs
+storybook-static/
