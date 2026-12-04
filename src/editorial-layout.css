@@ -11,6 +11,7 @@
     transition: opacity var(--menu-motion) var(--motion-easing),
       transform var(--menu-motion) var(--motion-easing), visibility 0s;
   }
+  .menu-panel[hidden] { display: none !important; }
   .menu-panel[aria-hidden="true"] {
     visibility: hidden;
     opacity: 0;
