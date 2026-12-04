@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test'
 import axe from 'axe-core'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 const routes=['/',...Array.from({length:7},(_,i)=>'/chapter/'+(i+1)),'/experience']
 for(const lang of ['pt','en'] as const)for(const route of routes){
   test(lang+' '+route+' · route QA',async({page},info)=>{
@@ -24,6 +26,11 @@ for(const lang of ['pt','en'] as const)for(const route of routes){
       return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:headings[0],headingSkips:skips,smallTargetCandidates:small,violations:result.violations.map((v:any)=>({id:v.id,impact:v.impact,nodes:v.nodes.map((n:any)=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map((v:any)=>({id:v.id,count:v.nodes.length}))}
     })
     console.log('ROUTE_AUDIT '+JSON.stringify({route,lang,...report}))
+    const dir=resolve(process.cwd(),'qa-results/routes')
+    await mkdir(dir,{recursive:true})
+    const stem=lang+'-'+(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'-'+info.project.name
+    await writeFile(resolve(dir,stem+'.json'),JSON.stringify({route,lang,...report},null,2))
+    await page.screenshot({path:resolve(dir,stem+'.png'),animations:'disabled'})
     await info.attach('route-observation',{body:JSON.stringify({route,lang,...report},null,2),contentType:'application/json'})
     await info.attach('viewport',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'})
     // The structured observations deliberately retain all failures/candidates for triage.
