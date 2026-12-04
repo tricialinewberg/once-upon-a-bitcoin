@@ -7,5 +7,5 @@ const meta = { title: 'Actions/Signature CTA', component: SignatureCTA,
 } satisfies Meta<typeof SignatureCTA>
 export default meta
 type Story = StoryObj<typeof meta>
-export const Portuguese: Story = {}
+export const Portuguese: Story = { parameters: { locale: 'pt' } }
 export const English: Story = { args: { children: 'Start the journey' } }
