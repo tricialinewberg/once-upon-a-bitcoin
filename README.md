@@ -78,13 +78,17 @@ The visual identity uses Bitcoin Orange, warm neutral surfaces, charcoal tones, 
 
 ## Design System & Documentation
 
-The Design System inventory documents the approved production implementation and provides the foundation for future Figma library construction, Storybook, and developer handoff.
+The Design System inventory documents the approved production implementation and connects the Figma v2.0 working library with production components, Storybook and developer handoff.
 
 - [Design System overview](docs/design-system/README.md)
 - [Foundations](docs/design-system/foundations.md) and [design tokens](docs/design-system/tokens.json)
 - [Component inventory](docs/design-system/component-inventory.md)
 - [Motion system](docs/design-system/motion.md) and [accessibility](docs/design-system/accessibility.md)
 - [Figma mapping](docs/design-system/figma-mapping.md) and [developer handoff](docs/design-system/handoff-mapping.md)
+
+- [Figma Design System](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System)
+- [Storybook and QA evidence](docs/design-system/storybook.md)
+- [Portfolio case study](docs/design-system/portfolio-case-study.md)
 
 ## Technology stack
 

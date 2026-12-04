@@ -15,3 +15,10 @@ Designer Trícia Linewberg. Baseline `b7d9835372ec7275dcd2b3b4273ff65b8476650f`.
 Use the source selectors beside each finding to resolve cascade and route context. Authored declarations may be overridden or dormant. Computed values describe exact samples and vary with viewport, locale, zoom and user preferences. Figma and Storybook recommendations are planning specifications.
 
 [Production](https://once-upon-a-bitcoin.vercel.app/) · [Baseline commit](https://github.com/tricialinewberg/once-upon-a-bitcoin/commit/b7d9835372ec7275dcd2b3b4273ff65b8476650f)
+
+## Design System v2.0 release materials
+
+- [Storybook implementation and QA evidence](storybook.md)
+- [Release audit](release-audit-2026-12-04.md)
+- [Portfolio case study](portfolio-case-study.md)
+- [Figma working library](https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/Once-Upon-a-Bitcoin-%E2%80%94-Design-System)
