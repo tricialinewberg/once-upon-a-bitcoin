@@ -11,6 +11,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Hero: Story = {}
-export const NetworkPortuguese: Story = { render: () => <Network lang="pt" /> }
+export const NetworkPortuguese: Story = { render: () => <Network lang="pt" />, parameters: { locale: 'pt' } }
 export const NetworkEnglish: Story = { render: () => <Network lang="en" /> }
 export const Coin: Story = { render: () => <ScenePanel kind="coin" lang="en" fallback="coin" /> }
