@@ -162,10 +162,15 @@ function App() {
     }
   },[])
 
-  useLayoutEffect(() => {
-    if (menu && document.activeElement === menuButton.current) {
-      panel.current?.querySelector<HTMLButtonElement>('.menu-dismiss')?.focus({preventScroll:true})
-    }
+  useEffect(() => {
+    if (!menu) return
+    // Let the expanded visibility/inert state settle before transferring focus.
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === menuButton.current) {
+        panel.current?.querySelector<HTMLButtonElement>('.menu-dismiss')?.focus({preventScroll:true})
+      }
+    })
+    return () => cancelAnimationFrame(frame)
   },[menu])
 
   useEffect(() => {
@@ -291,17 +296,7 @@ function App() {
           <img className="art art-logo" src={orangeLogo} width={255} height={126} alt="" />
         </Link>
         <nav aria-label={t(['Principal','Main'])} className="main-nav">
-          <div className="chapter-menu" onKeyDown={event => {
-            if (!menu || event.key !== 'Tab' || !panel.current) return
-            const items = Array.from(panel.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')).filter(element =>
-              element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible')
-            const active = document.activeElement
-            const index = items.findIndex(element => element === active)
-            const next = active === menuButton.current && !event.shiftKey ? items[0]
-              : index >= 0 && event.shiftKey ? (index === 0 ? menuButton.current : items[index - 1])
-              : index >= 0 ? items[index + 1] : undefined
-            if (next) { event.preventDefault(); next.focus() }
-          }}>
+          <div className="chapter-menu">
             <button ref={menuButton} className="menu-toggle" aria-expanded={menu} aria-controls="chapter-index" onClick={() => setMenu(!menu)}>
               {t(['Capítulos','Chapters'])}
               {current >= 0 && <span className="current-numeral" aria-hidden="true">{chapters[current].numeral}</span>}
